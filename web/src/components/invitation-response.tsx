@@ -14,7 +14,7 @@ import {
   words,
   type Locale,
 } from '@/features/invitation/content';
-import { Flourish } from './invitation-sections';
+import { Flourish, WaxSealCrest } from './invitation-sections';
 import { useRsvpDeadline } from './use-rsvp-deadline';
 import s from './jamdani.module.css';
 
@@ -38,7 +38,6 @@ export type ResponseTransport = {
 };
 
 export function InvitationResponse({ invitation, guest, events, locale, update, remote }: Props) {
-  const stationery = invitation.templateId === 'garden' || invitation.templateId === 'ivory';
   const [eventId, setEventId] = useState(
     events.find((event) => event.id === 'reception')?.id ?? events[0]?.id,
   );
@@ -166,6 +165,7 @@ export function InvitationResponse({ invitation, guest, events, locale, update, 
       setSaving(false);
     }
   }
+  const names = localNames(invitation, locale);
   return (
     <>
       <section id="rsvp" className={s.rsvp} aria-labelledby="rsvp-title" tabIndex={-1}>
@@ -175,27 +175,11 @@ export function InvitationResponse({ invitation, guest, events, locale, update, 
           </span>
           <span className={s.kicker}>{t.rsvpLabel}</span>
           <h2 id="rsvp-title">
-            {stationery ? (
-              locale === 'bn' ? (
-                'আপনার উত্তর'
-              ) : (
-                'Kindly reply'
-              )
-            ) : (
-              <>
-                {t.rsvpTitle}
-                <br />
-                <em>{t.rsvpEm}</em>
-              </>
-            )}
+            {t.rsvpTitle}
+            <br />
+            <em>{t.rsvpEm}</em>
           </h2>
-          <p>
-            {stationery
-              ? locale === 'bn'
-                ? 'আপনি আসবেন কি না, জানিয়ে রাখুন।'
-                : 'We would love to celebrate with you. Please let us know if you can join us.'
-              : t.rsvpNote}
-          </p>
+          <p>{t.rsvpNote}</p>
           <Flourish />
           <div className={s.replyIdentity}>
             <span className={s.kicker}>{t.replyAs}</span>
@@ -206,192 +190,198 @@ export function InvitationResponse({ invitation, guest, events, locale, update, 
           </div>
         </div>
         <div className={s.formPaper}>
-          {events.length > 1 ? (
-            <label>
-              {t.forEvent}
-              <select
-                value={active?.id}
-                onChange={(e) => {
-                  drafts.current[draftKey] = { choice, adults, children, note, confirmed };
-                  setEventId(e.target.value as 'nikah' | 'reception');
-                }}
-              >
-                {events.map((event) => (
-                  <option value={event.id} key={event.id}>
-                    {eventText(event, locale).title}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <div className={s.singleEvent}>
-              <span>{t.forEvent}</span>
-              <strong>{active ? eventText(active, locale).title : ''}</strong>
-            </div>
-          )}
-          {closed && (
-            <p className={s.feedback} role="status">
-              {t.closed}
-            </p>
-          )}
-          {confirmed ? (
-            <div className={s.receipt} role="status">
-              <span>
-                <Check size={27} />
-              </span>
-              <h3 ref={receiptRef} tabIndex={-1}>
-                {t.saved}
-              </h3>
-              <p>{choice === 'accepted' ? t.accepted : t.declined}</p>
-              {choice === 'accepted' && (
-                <strong>
-                  {number((parseCount(adults) ?? 0) + (parseCount(children) ?? 0), locale)} {t.people}
-                </strong>
-              )}
-              <small>
-                {remote?.demo
-                  ? locale === 'bn'
-                    ? 'এটা নমুনা, উত্তর সংরক্ষণ হয়নি'
-                    : 'This is a sample; your reply was not saved.'
-                  : remote
-                    ? locale === 'bn'
-                      ? 'সার্ভারে আপনার উত্তর সংরক্ষিত হয়েছে।'
-                      : 'Your reply is confirmed on the server.'
-                    : t.localSaved}
-              </small>
-              {!closed && (
-                <button className={s.textButton} onClick={() => setConfirmed(false)}>
-                  {t.edit}
-                  <ArrowRight size={16} />
-                </button>
-              )}
-            </div>
-          ) : (
-            <form action={submit} className={s.form}>
-              <fieldset disabled={closed || saving} aria-describedby={error ? 'rsvp-error' : undefined}>
-                <fieldset className={s.choices}>
-                  <legend>{t.attend}</legend>
-                  <label className={choice === 'accepted' ? s.chosen : ''}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      checked={choice === 'accepted'}
-                      onChange={() => {
-                        edited.current = true;
-                        setChoice('accepted');
-                      }}
-                    />
-                    <Check size={16} />
-                    {t.yes}
-                  </label>
-                  <label className={choice === 'declined' ? s.chosen : ''}>
-                    <input
-                      type="radio"
-                      name="attendance"
-                      checked={choice === 'declined'}
-                      onChange={() => {
-                        edited.current = true;
-                        setChoice('declined');
-                      }}
-                    />
-                    <Heart size={16} />
-                    {t.no}
-                  </label>
-                </fieldset>
-                {choice === 'accepted' && (
-                  <div className={s.countFields}>
-                    <label>
-                      {t.adults}
-                      <input
-                        inputMode="numeric"
-                        value={adults}
-                        onChange={(e) => {
-                          edited.current = true;
-                          setAdults(e.target.value);
-                        }}
-                        maxLength={3}
-                        required
-                      />
-                    </label>
-                    <label>
-                      {t.children}
-                      <input
-                        inputMode="numeric"
-                        value={children}
-                        onChange={(e) => {
-                          edited.current = true;
-                          setChildren(e.target.value);
-                        }}
-                        maxLength={3}
-                        required
-                      />
-                    </label>
-                  </div>
-                )}
-                <label>
-                  {t.note} <small>{t.optional}</small>
-                  <textarea
-                    name="note"
-                    maxLength={1000}
-                    rows={3}
-                    value={note}
-                    onChange={(e) => {
-                      edited.current = true;
-                      setNote(e.target.value);
-                    }}
+            {events.length > 1 ? (
+              <label>
+                {t.forEvent}
+                <select
+                  value={active?.id}
+                  onChange={(e) => {
+                    drafts.current[draftKey] = { choice, adults, children, note, confirmed };
+                    setEventId(e.target.value as 'nikah' | 'reception');
+                  }}
+                >
+                  {events.map((event) => (
+                    <option value={event.id} key={event.id}>
+                      {eventText(event, locale).title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <div className={s.singleEvent}>
+                <span>{t.forEvent}</span>
+                <strong>{active ? eventText(active, locale).title : ''}</strong>
+              </div>
+            )}
+            {closed && (
+              <p className={s.feedback} role="status">
+                {t.closed}
+              </p>
+            )}
+            {confirmed ? (
+              <div className={s.receipt} role="status">
+                <div className={s.sealStampWrap}>
+                  <WaxSealCrest
+                    className={s.sealStamp}
+                    initials={[names[0].slice(0, 1), names[1].slice(0, 1)]}
                   />
-                </label>
-                {error && (
-                  <p ref={errorRef} id="rsvp-error" className={s.error} role="alert" tabIndex={-1}>
-                    {t[error]}
-                  </p>
+                </div>
+                <span className={s.receiptBadge}>
+                  <Check size={24} />
+                </span>
+                <h3 ref={receiptRef} tabIndex={-1}>
+                  {t.saved}
+                </h3>
+                <p>{choice === 'accepted' ? t.accepted : t.declined}</p>
+                {choice === 'accepted' && (
+                  <strong>
+                    {number((parseCount(adults) ?? 0) + (parseCount(children) ?? 0), locale)} {t.people}
+                  </strong>
                 )}
-                {remoteError && (
-                  <div className={s.error} role="alert">
-                    <p>{remoteError}</p>
-                    <p>
-                      {locale === 'bn'
-                        ? 'আপনার লেখা এই ফর্মেই আছে। সর্বশেষ সংরক্ষিত উত্তর দেখে আবার জমা দিন।'
-                        : 'Your edits are still in this form. Load the latest saved reply, review it, then submit again.'}
-                    </p>
-                    {answer && (
-                      <p>
-                        {answer.attendance} · {answer.adults + answer.children} {t.people}
-                      </p>
-                    )}
-                    <button
-                      type="button"
-                      className={s.textButton}
-                      onClick={async () => {
-                        try {
-                          await remote?.refresh();
-                          setRemoteError(
-                            locale === 'bn'
-                              ? 'সর্বশেষ তথ্য এসেছে। ফর্মের লেখা যাচাই করে জমা দিন।'
-                              : 'Latest details loaded. Review your retained edits before submitting.',
-                          );
-                        } catch (e) {
-                          setRemoteError((e as Error).message);
-                        }
-                      }}
-                    >
-                      {locale === 'bn' ? 'সর্বশেষ তথ্য আনুন' : 'Load latest details'}
-                    </button>
-                  </div>
-                )}
-                <button type="submit" className={s.primary}>
-                  {saving ? t.saving : t.submit}
-                  <Send size={16} />
-                </button>
                 <small>
-                  {remote
+                  {remote?.demo
                     ? locale === 'bn'
-                      ? 'আপনার উত্তর শুধু দম্পতি ও তাঁদের পরিবারের জন্য।'
-                      : 'Your reply is private to the couple and their families.'
-                    : t.privacy}
+                      ? 'এটা নমুনা, উত্তর সংরক্ষণ হয়নি'
+                      : 'This is a sample; your reply was not saved.'
+                    : remote
+                      ? locale === 'bn'
+                        ? 'সার্ভারে আপনার উত্তর সংরক্ষিত হয়েছে।'
+                        : 'Your reply is confirmed on the server.'
+                      : t.localSaved}
                 </small>
-              </fieldset>
-            </form>
+                {!closed && (
+                  <button className={s.textButton} onClick={() => setConfirmed(false)}>
+                    {t.edit}
+                    <ArrowRight size={16} />
+                  </button>
+                )}
+              </div>
+            ) : (
+              <form action={submit} className={s.form}>
+                <fieldset disabled={closed || saving} aria-describedby={error ? 'rsvp-error' : undefined}>
+                  <fieldset className={s.choices}>
+                    <legend>{t.attend}</legend>
+                    <label className={choice === 'accepted' ? s.chosen : ''} data-lit="">
+                      <input
+                        type="radio"
+                        name="attendance"
+                        checked={choice === 'accepted'}
+                        onChange={() => {
+                          edited.current = true;
+                          setChoice('accepted');
+                        }}
+                      />
+                      <Check size={16} />
+                      {t.yes}
+                    </label>
+                    <label className={choice === 'declined' ? s.chosen : ''} data-lit="">
+                      <input
+                        type="radio"
+                        name="attendance"
+                        checked={choice === 'declined'}
+                        onChange={() => {
+                          edited.current = true;
+                          setChoice('declined');
+                        }}
+                      />
+                      <Heart size={16} />
+                      {t.no}
+                    </label>
+                  </fieldset>
+                  {choice === 'accepted' && (
+                    <div className={s.countFields}>
+                      <label>
+                        {t.adults}
+                        <input
+                          inputMode="numeric"
+                          value={adults}
+                          onChange={(e) => {
+                            edited.current = true;
+                            setAdults(e.target.value);
+                          }}
+                          maxLength={3}
+                          required
+                        />
+                      </label>
+                      <label>
+                        {t.children}
+                        <input
+                          inputMode="numeric"
+                          value={children}
+                          onChange={(e) => {
+                            edited.current = true;
+                            setChildren(e.target.value);
+                          }}
+                          maxLength={3}
+                          required
+                        />
+                      </label>
+                    </div>
+                  )}
+                  <label>
+                    {t.note} <small>{t.optional}</small>
+                    <textarea
+                      name="note"
+                      maxLength={1000}
+                      rows={3}
+                      value={note}
+                      onChange={(e) => {
+                        edited.current = true;
+                        setNote(e.target.value);
+                      }}
+                    />
+                  </label>
+                  {error && (
+                    <p ref={errorRef} id="rsvp-error" className={s.error} role="alert" tabIndex={-1}>
+                      {t[error]}
+                    </p>
+                  )}
+                  {remoteError && (
+                    <div className={s.error} role="alert">
+                      <p>{remoteError}</p>
+                      <p>
+                        {locale === 'bn'
+                          ? 'আপনার লেখা এই ফর্মেই আছে। সর্বশেষ সংরক্ষিত উত্তর দেখে আবার জমা দিন।'
+                          : 'Your edits are still in this form. Load the latest saved reply, review it, then submit again.'}
+                      </p>
+                      {answer && (
+                        <p>
+                          {answer.attendance} · {answer.adults + answer.children} {t.people}
+                        </p>
+                      )}
+                      <button
+                        type="button"
+                        className={s.textButton}
+                        onClick={async () => {
+                          try {
+                            await remote?.refresh();
+                            setRemoteError(
+                              locale === 'bn'
+                                ? 'সর্বশেষ তথ্য এসেছে। ফর্মের লেখা যাচাই করে জমা দিন।'
+                                : 'Latest details loaded. Review your retained edits before submitting.',
+                            );
+                          } catch (e) {
+                            setRemoteError((e as Error).message);
+                          }
+                        }}
+                      >
+                        {locale === 'bn' ? 'সর্বশেষ তথ্য আনুন' : 'Load latest details'}
+                      </button>
+                    </div>
+                  )}
+                  <button type="submit" className={s.primary} data-lit="">
+                    {saving ? t.saving : t.submit}
+                    <Send size={16} />
+                  </button>
+                  <small>
+                    {remote
+                      ? locale === 'bn'
+                        ? 'আপনার উত্তর শুধু দম্পতি ও তাঁদের পরিবারের জন্য।'
+                        : 'Your reply is private to the couple and their families.'
+                      : t.privacy}
+                  </small>
+                </fieldset>
+              </form>
           )}
         </div>
       </section>
@@ -506,7 +496,7 @@ function PrivateWish({
               {remoteError}
             </p>
           )}
-          <button type="submit" className={s.outline} disabled={saving}>
+          <button type="submit" className={s.outline} data-lit="" disabled={saving}>
             {saving ? t.saving : t.wishSend}
             <Heart size={16} />
           </button>

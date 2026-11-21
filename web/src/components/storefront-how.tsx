@@ -87,8 +87,8 @@ export function HowItWorks() {
     {
       title: t('নকশা বেছে নিন', 'Pick a design'),
       body: t(
-        'ছয়টি নকশা থেকে পছন্দেরটা বাছুন। নিজেদের নাম লিখে দেখে নিন কেমন লাগে।',
-        'Choose from six designs. Type your own names to see how it looks.',
+        'চারটি নকশা থেকে পছন্দেরটা বাছুন। নিজেদের নাম লিখে দেখে নিন কেমন লাগে।',
+        'Choose from four designs. Type your own names to see how it looks.',
       ),
     },
     {

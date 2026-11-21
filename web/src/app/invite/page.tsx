@@ -27,7 +27,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     );
   return (
     <>
-      <link rel="preload" as="image" href="/artwork/jamdani-vine-v5.webp" fetchPriority="high" />
       <InvitationEntry />
     </>
   );

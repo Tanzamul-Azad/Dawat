@@ -1,75 +1,58 @@
-export const templateIds = ['jamdani', 'ivory', 'holud', 'garden', 'midnight', 'rose'] as const;
+/** Designs on sale. Every one is a painted scene the invitation lives inside. */
+export const templateIds = ['garden', 'midnight', 'ivory', 'holud'] as const;
 export type TemplateId = (typeof templateIds)[number];
+/** Retired designs may still be stored on older orders and drafts; they open in the closest current one. */
+const retired = { jamdani: 'ivory', rose: 'garden' } as const;
+export const storedTemplateIds = [...templateIds, 'jamdani', 'rose'] as const;
 export const templates = [
   {
-    id: 'jamdani',
-    name: 'জামদানি',
-    en: 'Jamdani',
-    tier: 'normal',
-    mood: 'ঐতিহ্যের মায়া',
-    moodEn: 'Woven in tradition',
-    color: '#587d98',
-    paper: '#faf7ef',
-    art: '/brand/template-jamdani-reference.webp',
-  },
-  {
-    id: 'ivory',
-    name: 'শুভ্র',
-    en: 'Ivory',
-    tier: 'normal',
-    mood: 'সাদামাটা, চিরসুন্দর',
-    moodEn: 'Quietly timeless',
-    color: '#48443b',
-    paper: '#faf8ef',
-    art: '/brand/template-ivory-match.webp',
-  },
-  {
-    id: 'holud',
-    name: 'হলুদ সন্ধ্যা',
-    en: 'Golden Hour',
-    tier: 'normal',
-    mood: 'উৎসবের উষ্ণতায়',
-    moodEn: 'A warm celebration',
-    color: '#e7c48e',
-    paper: '#360d11',
-    art: '/brand/template-holud-reference.webp',
-  },
-  {
     id: 'garden',
-    name: 'মায়াবন',
+    name: 'মায়াবন',
     en: 'Garden Vows',
     tier: 'premium',
-    mood: 'সবুজে লেখা ভালোবাসা',
-    moodEn: 'Love in full bloom',
-    color: '#345344',
-    paper: '#f5f3e9',
-    art: '/brand/template-garden.webp',
+    mood: 'প্রাসাদ-বাগানে লেখা ভালোবাসা',
+    moodEn: 'Love in a palace garden',
+    color: '#f6e7bd',
+    paper: '#143b2e',
+    art: '/artwork/scene-garden-card-640.webp',
   },
   {
     id: 'midnight',
     name: 'চাঁদের আলো',
     en: 'Moonlit',
     tier: 'premium',
-    mood: 'রাজকীয় এক সন্ধ্যা',
-    moodEn: 'An evening to remember',
-    color: '#f3eee1',
-    paper: '#071e30',
-    art: '/brand/template-midnight-reference.webp',
+    mood: 'তারাভরা রাজকীয় সন্ধ্যা',
+    moodEn: 'A royal evening under the stars',
+    color: '#f3e6c4',
+    paper: '#0a1b3a',
+    art: '/artwork/scene-midnight-640.webp',
   },
   {
-    id: 'rose',
-    name: 'গোলাপের চিঠি',
-    en: 'Rose Letter',
-    tier: 'premium',
-    mood: 'কোমলতায় আপনার গল্প',
-    moodEn: 'A softer kind of romance',
-    color: '#7d1d36',
-    paper: '#faf6ef',
-    art: '/brand/template-rose-reference.webp',
+    id: 'ivory',
+    name: 'শুভ্র',
+    en: 'Ivory',
+    tier: 'normal',
+    mood: 'হ্রদের ধারে শান্ত সকাল',
+    moodEn: 'A quiet morning by the lake',
+    color: '#8a4a4f',
+    paper: '#fbf3e6',
+    art: '/artwork/scene-ivory-640.webp',
+  },
+  {
+    id: 'holud',
+    name: 'হলুদ সন্ধ্যা',
+    en: 'Golden Hour',
+    tier: 'normal',
+    mood: 'সিঁদুর আর সোনায় উৎসব',
+    moodEn: 'A celebration in vermilion and gold',
+    color: '#f6d58f',
+    paper: '#a8330f',
+    art: '/artwork/scene-holud-640.webp',
   },
 ] as const;
 export function findTemplate(value: unknown) {
-  return templates.find((t) => t.id === value) ?? templates[0];
+  const id = typeof value === 'string' && value in retired ? retired[value as keyof typeof retired] : value;
+  return templates.find((t) => t.id === id) ?? templates[0];
 }
 export const prices = { normal: 500, premium: 750, custom: 1500 } as const;
 /** Package names (owner decision B). Ids and prices above stay the same; only the labels people see change. */

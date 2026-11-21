@@ -29,9 +29,13 @@ export function useInvitationMotion(enabled: boolean) {
           reveals.unobserve(entry.target);
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.05, rootMargin: '0px 0px 10% 0px' },
     );
-    root.querySelectorAll('[data-reveal]').forEach((element) => reveals.observe(element));
+    root.querySelectorAll('[data-reveal]').forEach((element) => {
+      // Only pieces the observer is watching may wait off-stage; anything rendered later stays visible.
+      if (!media?.matches) element.setAttribute('data-armed', '');
+      reveals.observe(element);
+    });
     const cover = root.querySelector('[data-phase]');
     if (cover) reveals.observe(cover);
     const chapters = new IntersectionObserver(

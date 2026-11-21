@@ -4,7 +4,8 @@ import { templates, prices } from './catalog';
 it('keeps every database auto-quote price and hosting term aligned with the public catalog', () => {
   const sql = readFileSync('supabase/migrations/20261028120000_access_simplify.sql', 'utf8');
   const entries = [...sql.matchAll(/\('([^']+)','([^']+)',(\d+),(\d+),(true|false)\)/g)];
-  expect(entries).toHaveLength(templates.length + 1);
+  // Retired designs keep their rows so older orders still price correctly.
+  expect(entries.length).toBeGreaterThanOrEqual(templates.length + 1);
   for (const template of templates) {
     const entry = entries.find(row => row[1] === template.id)!;
     expect(Number(entry[3])).toBe(prices[template.tier] * 100);

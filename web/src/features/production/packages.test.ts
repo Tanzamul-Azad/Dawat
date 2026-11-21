@@ -12,9 +12,9 @@ test('maps designs and "custom" to the owner-approved package names and prices',
 });
 
 test('labels a request by its design, or by the custom package', () => {
-  expect(choiceLabel('jamdani', 'bn')).toBe('জামদানি');
-  expect(choiceLabel('jamdani', 'en')).toBe('Jamdani');
+  expect(choiceLabel('ivory', 'bn')).toBe('শুভ্র');
+  expect(choiceLabel('ivory', 'en')).toBe('Ivory');
   expect(choiceLabel('custom', 'bn')).toBe('নিজের মতো');
-  expect(quotePackageName('jamdani')).toBe('ক্লাসিক · জামদানি');
+  expect(quotePackageName('ivory')).toBe('ক্লাসিক · শুভ্র');
   expect(quotePackageName('custom')).toBe('নিজের মতো');
 });

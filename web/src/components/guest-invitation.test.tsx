@@ -148,7 +148,7 @@ describe('personal invitation and explicit opening contract', () => {
     const names = document.getElementById('couple-names');
     const replyField = screen.getByLabelText(words.bn.adults);
     replyField.focus();
-    act(() => vi.advanceTimersByTime(850));
+    act(() => vi.advanceTimersByTime(1950));
     expect(container.querySelector('[data-phase]')!.getAttribute('data-phase')).toBe('open');
     expect(document.getElementById('couple-names')).toBe(names);
     expect(document.activeElement).toBe(replyField);
@@ -442,7 +442,7 @@ describe('personal invitation and explicit opening contract', () => {
   it('keeps core content available after a failed cover image and explicit opening', () => {
     const { container } = render(<Harness />);
     open();
-    const image = container.querySelector('picture img')!;
+    const image = container.querySelector('img')!;
     fireEvent.error(image);
     expect((image as HTMLImageElement).style.visibility).toBe('hidden');
     expect(screen.getByRole('button', { name: words.bn.submit })).toBeTruthy();

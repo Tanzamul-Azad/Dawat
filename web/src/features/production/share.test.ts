@@ -28,7 +28,7 @@ it('APP_ORIGIN drives the absolute metadata base', () => {
   expect(appOrigin('not a url').origin).toBe('http://127.0.0.1:3000');
 });
 
-it('uses each template’s own art for its sample preview and falls back to Jamdani', () => {
+it('uses each template’s own art for its sample preview and falls back to the first design', () => {
   for (const t of templates) {
     const meta = templateSampleMetadata(t.id);
     expect(meta.openGraph).toMatchObject({
@@ -38,7 +38,7 @@ it('uses each template’s own art for its sample preview and falls back to Jamd
     });
     expect(meta.twitter).toMatchObject({ card: 'summary_large_image' });
   }
-  expect(templateSampleMetadata('<script>').openGraph).toMatchObject({ url: '/invite/?template=jamdani' });
+  expect(templateSampleMetadata('<script>').openGraph).toMatchObject({ url: `/invite/?template=${templates[0].id}` });
 });
 
 it('prefers Bengali names, picks the earliest published date and keeps Latin names off the image', () => {
@@ -47,12 +47,13 @@ it('prefers Bengali names, picks the earliest published date and keeps Latin nam
     names: 'Mehrin ও Arif',
     imageNames: '',
     date: bnDate('2027-02-12'),
-    templateId: 'jamdani',
+    templateId: templates[0].id,
   });
   expect(invitationCard(latin).title).toBe('বিয়ের আমন্ত্রণ');
   const bangla = invitationShare({ ...content, partnerOneBn: 'মেহরিন', partnerTwoBn: 'আরিফ', templateId: 'rose' })!;
   expect(bangla.imageNames).toBe('মেহরিন ও আরিফ');
-  expect(bangla.templateId).toBe('rose');
+  // A retired design opens in the closest current one.
+  expect(bangla.templateId).toBe('garden');
 });
 
 it('drops incomplete or unexpected content instead of previewing it', () => {

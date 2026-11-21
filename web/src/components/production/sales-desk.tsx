@@ -52,7 +52,7 @@ export function SalesDesk({
     brief: string;
     phone: string;
     template: TemplateId | 'custom';
-  } | null>(names ? { name: '', date: '', brief: namesNote, phone: '', template: 'jamdani' } : null);
+  } | null>(names ? { name: '', date: '', brief: namesNote, phone: '', template: templates[0].id } : null);
   const draftKey = `dawat:request-draft:${email}`;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');

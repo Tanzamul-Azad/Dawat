@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { uuid } from './contracts';
-import { templateIds } from './catalog';
+import { storedTemplateIds, templateIds } from './catalog';
 import { manualPayment, orderPaymentReference } from './payment';
 import { parsePhone } from './phone';
 
@@ -45,7 +45,7 @@ export type SalesRequest = {
   customer_email: string;
   customer_phone: string | null;
   customer_name: string;
-  template_id: (typeof templateIds)[number] | 'custom';
+  template_id: (typeof storedTemplateIds)[number] | 'custom';
   event_date: string | null;
   brief: string;
   state: 'requested' | 'quoted' | 'accepted' | 'ordered' | 'cancelled';

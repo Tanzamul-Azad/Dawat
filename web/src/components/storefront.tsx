@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Check, Eye, Flower2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Check, Eye } from 'lucide-react';
 import { useProductLocale } from './production/product-locale';
 import { templates, prices, whatsappLink, packageName } from '@/features/production/catalog';
 import { taka } from '@/features/production/money';
@@ -47,17 +47,13 @@ export function TemplateCard({
     event.currentTarget.style.setProperty('--rx', '0deg');
   };
   const label = bn ? template.name : template.en;
-  // Reference artwork is a real card screenshot with its own names, so no overlay is drawn on it.
-  const baked = template.art.endsWith('-reference.webp');
-  // The 360px reference artwork has no smaller copy.
-  const small = baked ? template.art : template.art.replace('.webp', '-480.webp');
   return (
     <motion.article
       className={s.templateCard}
       layout="position"
       initial={false}
       // StorefrontFrame's MotionConfig drops these for reduced motion, identically on server and client.
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -5 }}
       whileTap={{ scale: 0.99 }}
     >
       <a
@@ -71,16 +67,19 @@ export function TemplateCard({
         {template.art && (
           <img
             className={s.artBg}
-            src={small}
-            srcSet={small === template.art ? undefined : `${small} 480w, ${template.art} 960w`}
-            sizes="(min-width: 1200px) 200px, (min-width: 768px) 30vw, 46vw"
-            width={960}
-            height={1440}
+            src={template.art}
+            width={640}
+            height={960}
             alt=""
             loading={selected ? 'eager' : 'lazy'}
             decoding="async"
           />
         )}
+        <span className={s.cardMotes} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
         <span className={template.tier === 'premium' ? s.tierBadge : `${s.tierBadge} ${s.tierClassic}`}>
           {packageName(template.tier, locale)}
         </span>
@@ -88,26 +87,14 @@ export function TemplateCard({
           <Eye size={13} />
           {bn ? 'লাইভ নমুনা' : 'Live sample'}
         </span>
-        {baked ? (
-          names.first && (
-            <span className={s.nameRibbon}>
-              {names.first} {bn ? 'ও' : '&'} {names.second}
-            </span>
-          )
-        ) : (
-          <div className={s.cardFrame}>
-            <span>بِسْمِ اللَّهِ</span>
-            <Flower2 size={24} />
-            <small>{bn ? 'শুভ বিবাহ' : 'THE WEDDING OF'}</small>
-            <strong>
-              {names.first || (bn ? 'মেহরিন' : 'Mehrin')}
-              <i>&</i>
-              {names.second || (bn ? 'আরিব' : 'Arib')}
-            </strong>
-            <span>{bn ? '১২ . ১২ . ২০২৬' : '12 . 12 . 2026'}</span>
-            <small>{bn ? 'ভালোবাসার আমন্ত্রণ' : 'WITH LOVE, ALWAYS'}</small>
-          </div>
-        )}
+        <div className={s.cardFrame}>
+          <small>{bn ? 'শুভ বিবাহ' : 'THE WEDDING OF'}</small>
+          <strong>
+            {names.first || (bn ? 'মেহরিন' : 'Mehrin')}
+            <i>&amp;</i>
+            {names.second || (bn ? 'আরিব' : 'Arib')}
+          </strong>
+        </div>
       </a>
       <div className={s.cardTitle}>
         <h3>{label}</h3>
@@ -187,10 +174,7 @@ export function TemplateCollection({ full = false }: { full?: boolean }) {
   const [filter, setFilter] = useState('all');
   const [names, setNames] = useState<CoupleNames>(noNames);
   const rail = useRef<HTMLDivElement>(null);
-  const collectionOrder = ['jamdani', 'garden', 'midnight', 'holud', 'rose', 'ivory'];
-  const list = [...templates]
-    .sort((a, b) => collectionOrder.indexOf(a.id) - collectionOrder.indexOf(b.id))
-    .filter((item) => filter === 'all' || item.tier === filter);
+  const list = templates.filter((item) => filter === 'all' || item.tier === filter);
   return (
     <>
       <section className={`${s.collection} ${full ? s.fullCollection : ''}`} id="collection">
@@ -198,7 +182,7 @@ export function TemplateCollection({ full = false }: { full?: boolean }) {
           <div>
             <span className={s.eyebrow}>
               {full
-                ? t('ছয়টি নিজস্ব নকশা', 'SIX ORIGINAL DESIGNS')
+                ? t('চারটি নিজস্ব নকশা', 'FOUR ORIGINAL DESIGNS')
                 : t('আমাদের নকশা', 'THE DAWAT COLLECTION')}
             </span>
             {full ? (

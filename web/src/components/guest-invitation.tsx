@@ -1,12 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Heart, Pause, Play, Volume2, VolumeX, LoaderCircle } from 'lucide-react';
+import { ArrowRight, Heart, Pause, Play, Volume2, VolumeX, LoaderCircle, RotateCcw } from 'lucide-react';
 import { createWorkspace, type Workspace } from '@/features/workspace/model';
 import { useWorkspace } from '@/features/workspace/use-workspace';
 import {
   eventText,
   guestText,
-  formatDate,
   mapUrl,
   localNames,
   resolveLocale,
@@ -15,21 +14,14 @@ import {
 } from '@/features/invitation/content';
 import { CelebrationEvents, Countdown, DateKeepsake, Flourish, PhotoMoments } from './invitation-sections';
 import { InvitationResponse, type ResponseTransport } from './invitation-response';
+import { CompanionWalkStrip, FinaleDioramaStage } from './invitation-motion-art';
 import { useInvitationMotion } from './use-invitation-motion';
 import { useInvitationMusic } from './use-invitation-music';
-import { WaxSeal, WovenPattern } from './stationery-art';
+import { WovenPattern } from './stationery-art';
 import s from './jamdani.module.css';
 import { withTemplateWording } from '@/features/production/template-wording';
 import { findTemplate, type TemplateId } from '@/features/production/catalog';
-import { GardenDate, GardenFolio, GardenWelcome } from './garden-royal';
-import { IvoryDate, IvoryFolio, IvoryWelcome, Orchid } from './ivory-orchid';
-import {
-  ReferenceFolio,
-  ReferenceWelcome,
-  ReferenceDate,
-  ReferenceClosing,
-  isReferenceTemplate,
-} from './reference-invitations';
+import { SceneBackdrop, SceneCover } from './scene';
 
 type Props = {
   workspace: Workspace;
@@ -76,7 +68,6 @@ export function GuestInvitation({
   }, [locale, onLocaleChange, query]);
   const [phase, setPhase] = useState<'closed' | 'opening' | 'open'>('closed');
   const hasOpened = phase !== 'closed';
-  const [coverHeight, setCoverHeight] = useState<number>();
   const [motionOff, setMotionOff] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -160,25 +151,29 @@ export function GuestInvitation({
   }
   function open(quiet = false) {
     if (!quiet && phase !== 'closed') return;
-    if (!hasOpened) {
-      setCoverHeight(seal.current?.closest('section')?.getBoundingClientRect().height);
-      music.onOpen();
-    }
+    if (!hasOpened) music.onOpen();
     if (timer.current) clearTimeout(timer.current);
-    if (
-      quiet ||
-      motionOff ||
-      motionPaused ||
-      invitation?.templateId === 'garden' ||
-      invitation?.templateId === 'ivory'
-    ) {
+    if (quiet || motionOff || motionPaused) {
       setPhase('open');
       return;
     }
     setPhase('opening');
+    // Matches the envelope animation in scene.module.css.
     timer.current = setTimeout(() => {
       setPhase('open');
-    }, 800);
+    }, 1900);
+  }
+  function replayOpening() {
+    if (timer.current) clearTimeout(timer.current);
+    try {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch {
+      /* Scroll reset is optional in headless environments. */
+    }
+    setPhase('closed');
+    requestAnimationFrame(() => {
+      seal.current?.focus();
+    });
   }
   const languageControl = (
     <div className={s.languages} role="group" aria-label={locale === 'bn' ? 'ভাষা' : 'Language'}>
@@ -228,23 +223,8 @@ export function GuestInvitation({
             {languageControl}
           </div>
         </header>
-        <section key="folio" className={s.hero} data-phase="closed" aria-label={t.personal}>
-          <div key="jacket" className={s.jacket}>
-            <div className={s.gateLeft} aria-hidden="true">
-              <WovenPattern />
-            </div>
-            <div className={s.gateRight} aria-hidden="true">
-              <WovenPattern />
-            </div>
-            <div key="preparing" className={s.openingScene}>
-              <span className={s.openingHint} role="status">
-                {t.loading}
-              </span>
-              <span className={s.seal} aria-hidden="true">
-                <WaxSeal />
-              </span>
-            </div>
-          </div>
+        <section key="folio" className={s.loading} data-phase="closed" aria-label={t.personal}>
+          <span role="status">{t.loading}</span>
         </section>
       </div>
     );
@@ -281,30 +261,26 @@ export function GuestInvitation({
   const primaryDate = primaryEvent.date;
   const place = eventText(primaryEvent, locale).address;
   const design = findTemplate(invitation.templateId);
-  const reference = isReferenceTemplate(design.id) ? design.id : null;
   // Upgrade only our bundled fictional photograph; host uploads remain untouched.
-  const photos =
-    design.id === 'garden' || design.id === 'ivory' || reference
-      ? (invitation.photos ?? []).map((photo) =>
-          photo.src === '/artwork/jamdani-couple-v1.webp'
-            ? {
-                ...photo,
-                src: '/artwork/garden-couple-v2-1024.webp',
-                responsiveSrcSet:
-                  '/artwork/garden-couple-v2-640.webp 640w, /artwork/garden-couple-v2-1024.webp 1024w',
-              }
-            : photo,
-        )
-      : invitation.photos;
+  const photos = (invitation.photos ?? []).map((photo) =>
+    photo.src === '/artwork/jamdani-couple-v1.webp'
+      ? {
+          ...photo,
+          src: '/artwork/garden-couple-v2-1024.webp',
+          responsiveSrcSet:
+            '/artwork/garden-couple-v2-640.webp 640w, /artwork/garden-couple-v2-1024.webp 1024w',
+        }
+      : photo,
+  );
   return (
     <div
       ref={page}
       className={`${s.page} ${s[invitation.theme] ?? ''}`}
       lang={locale}
       data-template={design.id}
-      data-suite={reference ?? undefined}
       data-motion={motionOff || motionPaused ? 'quiet' : 'full'}
     >
+      <SceneBackdrop id={design.id} />
       {(query.design || !authority) && <div className={s.demoNote}>{query.design ? t.preview : t.demo}</div>}
       {(sampleMode ? sample.storageError : storageError) && (
         <p className={s.feedback} role="alert">
@@ -317,7 +293,6 @@ export function GuestInvitation({
         </a>
       )}
       <header key="reader" className={s.topbar}>
-        <span>{locale === 'bn' ? `${design.name} সংস্করণ` : `${design.en} edition`}</span>
         <div className={s.readerControls}>
           {musicControl}
           <button
@@ -344,147 +319,17 @@ export function GuestInvitation({
           {music.status === 'blocked' ? t.blockedMusic : t.failedMusic}
         </p>
       )}
-      {design.id === 'garden' ? (
-        <GardenFolio
-          phase={phase}
-          names={names}
-          hosts={hosts}
-          recipient={recipient}
-          date={primaryDate}
-          place={place}
-          locale={locale}
-          open={open}
-          sealRef={seal}
-          photo={photos?.[0]}
-        />
-      ) : design.id === 'ivory' ? (
-        <IvoryFolio
-          phase={phase}
-          names={names}
-          hosts={hosts}
-          recipient={recipient}
-          date={primaryDate}
-          place={place}
-          locale={locale}
-          open={open}
-          sealRef={seal}
-        />
-      ) : reference ? (
-        <ReferenceFolio
-          variant={reference}
-          phase={phase}
-          names={names}
-          hosts={hosts}
-          recipient={recipient}
-          event={primaryEvent}
-          locale={locale}
-          open={open}
-          sealRef={seal}
-          photo={photos?.[0]}
-        />
-      ) : (
-        <section
-          key="folio"
-          className={s.hero}
-          data-phase={phase}
-          style={hasOpened && coverHeight ? { minHeight: coverHeight } : undefined}
-          aria-label={!hasOpened ? t.personal : undefined}
-          aria-labelledby={hasOpened ? 'couple-names' : undefined}
-        >
-          {phase !== 'closed' && (
-            <picture className={s.heroBackdrop} aria-hidden="true">
-              <source
-                srcSet={design.art || '/artwork/jamdani-garden-v5-640.webp'}
-                sizes="(max-width: 680px) 100vw, 680px"
-                type="image/webp"
-              />
-              <img
-                src={design.art || '/artwork/jamdani-garden-v5-1024.webp'}
-                alt=""
-                width={1024}
-                height={1536}
-                fetchPriority="high"
-                onError={(event) => {
-                  event.currentTarget.style.visibility = 'hidden';
-                }}
-              />
-            </picture>
-          )}
-          <div className={s.petals} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className={s.cardContent} aria-hidden={!hasOpened} inert={!hasOpened}>
-            <span className={s.kicker}>{hosts}</span>
-            <div className={s.monogram} aria-hidden="true">
-              <WaxSeal />
-            </div>
-            <h1
-              id="couple-names"
-              tabIndex={-1}
-              className={s.names}
-              data-long={Math.max(...names.map((n) => n.length)) > 22}
-            >
-              <span>{names[0]}</span>
-              <i>&</i>
-              <span>{names[1]}</span>
-            </h1>
-            <p className={s.wedding}>{t.wedding}</p>
-            {recipient && <p className={s.personalGreeting}>{recipient.greeting}</p>}
-            <Flourish />
-            <p className={s.heroDate}>{formatDate(primaryDate, locale)}</p>
-            {place.length <= 80 && <span className={s.heroLocation}>{place}</span>}
-          </div>
-          {phase !== 'open' && (
-            <div key="jacket" className={s.jacket} aria-label={t.personal}>
-              <div className={s.gateLeft} aria-hidden="true">
-                <WovenPattern />
-              </div>
-              <div className={s.gateRight} aria-hidden="true">
-                <WovenPattern />
-              </div>
-              <div key="addressed" className={s.openingScene}>
-                <span className={s.recipientLabel}>{t.addressedTo}</span>
-                <span className={s.recipientName}>{recipient?.name ?? t.forYou}</span>
-                <h2 className={s.openingHeading}>{t.letter}</h2>
-                <button
-                  ref={seal}
-                  className={s.seal}
-                  onClick={() => open()}
-                  aria-disabled={phase === 'opening'}
-                  aria-label={t.open}
-                >
-                  <span aria-hidden="true">
-                    <WaxSeal />
-                  </span>
-                </button>
-                <p className={s.openingHint} aria-live="polite">
-                  {phase === 'opening' ? t.opening : t.open}
-                </p>
-                <button className={s.quietOpen} onClick={() => open(true)}>
-                  {phase === 'opening' ? t.finishOpening : t.openQuietly}
-                </button>
-                <p className={s.fromCouple}>
-                  {t.fromCouple}
-                  <span>
-                    {names[0]} &amp; {names[1]}
-                  </span>
-                </p>
-              </div>
-            </div>
-          )}
-          {hasOpened && (
-            <div className={s.heroBottom}>
-              <a href="#welcome">
-                {t.scroll}
-                <ArrowDown size={17} />
-              </a>
-            </div>
-          )}
-        </section>
-      )}
+      <SceneCover
+        phase={phase}
+        names={[names[0], names[1]]}
+        hosts={hosts}
+        recipient={recipient}
+        date={primaryDate}
+        place={place}
+        locale={locale}
+        open={open}
+        sealRef={seal}
+      />
       {hasOpened && (
         <>
           <nav
@@ -508,78 +353,27 @@ export function GuestInvitation({
               {locale === 'bn' ? 'ম্যাপ' : 'Map'}
             </a>
           </nav>
-          {design.id === 'garden' ? (
-            <GardenWelcome
-              locale={locale}
-              names={names}
-              message={message}
-              messageLang={locale === 'en' && !wording.messageEn ? 'bn' : locale}
-              personalNote={recipient?.message}
-              greeting={recipient?.greeting}
-            />
-          ) : design.id === 'ivory' ? (
-            <IvoryWelcome
-              locale={locale}
-              names={names}
-              message={message}
-              messageLang={locale === 'en' && !wording.messageEn ? 'bn' : locale}
-              personalNote={recipient?.message}
-              greeting={recipient?.greeting}
-            />
-          ) : reference ? (
-            <ReferenceWelcome
-              variant={reference}
-              locale={locale}
-              names={names}
-              message={message}
-              messageLang={locale === 'en' && !wording.messageEn ? 'bn' : locale}
-              greeting={recipient?.greeting}
-              personalNote={recipient?.message}
-              photo={photos?.[0]}
-            />
-          ) : (
-            <section id="welcome" className={s.welcome} data-reveal tabIndex={-1}>
-              <span className={s.chapterNumber} aria-hidden="true">
-                01 / {locale === 'bn' ? 'আমাদের আমন্ত্রণ' : 'THE INVITATION'}
-              </span>
-              <span className={s.kicker}>{t.welcomeLabel}</span>
-              <h2>
-                {t.welcome}
-                <br />
-                <em>{t.welcomeEm}</em>
-              </h2>
-              <p className={s.invitationMessage} lang={locale === 'en' && !wording.messageEn ? 'bn' : locale}>
-                {message}
-              </p>
-              {recipient?.message && <p className={s.personalNote}>{recipient.message}</p>}
-              <span className={s.welcomeFoot}>{t.welcomeNote}</span>
-              <Flourish />
-            </section>
-          )}
-          {design.id === 'garden' ? (
-            <GardenDate date={primaryDate} locale={locale}>
-              <Countdown events={events} locale={locale} />
-            </GardenDate>
-          ) : design.id === 'ivory' ? (
-            <IvoryDate event={primaryEvent} locale={locale}>
-              <Countdown events={events} locale={locale} />
-            </IvoryDate>
-          ) : reference ? (
-            <ReferenceDate variant={reference} event={primaryEvent} locale={locale}>
-              <Countdown events={events} locale={locale} />
-            </ReferenceDate>
-          ) : (
-            <>
-              <DateKeepsake event={primaryEvent} locale={locale} />
-              <Countdown events={events} locale={locale} />
-            </>
-          )}
+          <section id="welcome" className={s.welcome} data-reveal tabIndex={-1}>
+            <span className={s.chapterNumber} aria-hidden="true">
+              01 / {locale === 'bn' ? 'আমাদের আমন্ত্রণ' : 'THE INVITATION'}
+            </span>
+            <span className={s.kicker}>{t.welcomeLabel}</span>
+            <h2>
+              {t.welcome}
+              <br />
+              <em>{t.welcomeEm}</em>
+            </h2>
+            <p className={s.invitationMessage} lang={locale === 'en' && !wording.messageEn ? 'bn' : locale}>
+              {message}
+            </p>
+            {recipient?.message && <p className={s.personalNote}>{recipient.message}</p>}
+            <span className={s.welcomeFoot}>{t.welcomeNote}</span>
+            <Flourish />
+          </section>
+          <DateKeepsake event={primaryEvent} locale={locale} />
+          <Countdown events={events} locale={locale} templateId={design.id} />
           <CelebrationEvents invitation={invitation} events={events} locale={locale} />
-          <PhotoMoments
-            photos={photos}
-            locale={locale}
-            layout={design.id === 'garden' ? 'garden' : design.id === 'ivory' ? 'ivory' : 'reel'}
-          />
+          <PhotoMoments photos={photos} locale={locale} templateId={design.id} />
           {query.design ? (
             <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
               <Heart size={25} />
@@ -593,7 +387,7 @@ export function GuestInvitation({
               ) : (
                 <>
                   <p>{t.previewNote}</p>
-                  <a href={`/order/?template=${design.id}`} className={s.primary}>
+                  <a href={`/order/?template=${design.id}`} className={s.primary} data-lit="">
                     {t.customize}
                     <ArrowRight size={16} />
                   </a>
@@ -659,56 +453,48 @@ export function GuestInvitation({
             </p>
           )}
           <footer className={s.closing}>
-            {reference && <ReferenceClosing variant={reference} />}
-            {design.id === 'ivory' && (
-              <>
-                <Orchid className={s.ivoryClosingLeft} />
-                <Orchid className={s.ivoryClosingRight} />
-              </>
-            )}
-            {design.id === 'garden' && (
-              <img
-                className={s.gardenClosingBlooms}
-                src="/artwork/garden-editorial-blooms-480.webp"
-                width={480}
-                height={320}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-              />
-            )}
+            <FinaleDioramaStage id={design.id} />
             <WovenPattern className={s.closingPattern} />
-            <span className={s.kicker}>{t.closing}</span>
-            <h2>
-              <span>{names[0]}</span>
-              <i>&</i>
-              <span>{names[1]}</span>
-            </h2>
-            <p className={s.familySignature}>{t.signature}</p>
-            <Flourish />
-            <p>{t.closingBn}</p>
-            <details className={s.musicCredit}>
-              <summary>{t.musicCredit}</summary>
-              <p lang="en">
-                “Canon in D Major” —{' '}
-                <a
-                  href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Kevin MacLeod (incompetech.com)
-                </a>
-                .{' '}
-                <a
-                  href="https://creativecommons.org/licenses/by/4.0/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  CC BY 4.0
-                </a>
-                . Two-minute excerpt; compressed with fades.
-              </p>
-            </details>
+            <div className={s.closingStage}>
+              <CompanionWalkStrip />
+              <div className={s.finaleOpen}>
+                <span className={s.kicker}>{t.closing}</span>
+                <h2>
+                  <span>{names[0]}</span>
+                  <i>&amp;</i>
+                  <span>{names[1]}</span>
+                </h2>
+                <p className={s.familySignature}>{t.signature}</p>
+                <Flourish />
+                <p>{t.closingBn}</p>
+                <button type="button" className={s.replayBtn} onClick={replayOpening}>
+                  <RotateCcw size={14} aria-hidden="true" />
+                  {locale === 'bn' ? 'আবার শুরু থেকে দেখুন' : 'Go through this again'}
+                </button>
+              </div>
+              <details className={s.musicCredit}>
+                <summary>{t.musicCredit}</summary>
+                <p lang="en">
+                  “Canon in D Major” —{' '}
+                  <a
+                    href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Kevin MacLeod (incompetech.com)
+                  </a>
+                  .{' '}
+                  <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    CC BY 4.0
+                  </a>
+                  . Two-minute excerpt; compressed with fades.
+                </p>
+              </details>
+            </div>
           </footer>
         </>
       )}
