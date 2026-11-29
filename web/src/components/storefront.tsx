@@ -182,7 +182,7 @@ export function TemplateCollection({ full = false }: { full?: boolean }) {
           <div>
             <span className={s.eyebrow}>
               {full
-                ? t('চারটি নিজস্ব নকশা', 'FOUR ORIGINAL DESIGNS')
+                ? t('ছয়টি নিজস্ব নকশা', 'SIX ORIGINAL DESIGNS')
                 : t('আমাদের নকশা', 'THE DAWAT COLLECTION')}
             </span>
             {full ? (

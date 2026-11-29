@@ -52,8 +52,7 @@ it('prefers Bengali names, picks the earliest published date and keeps Latin nam
   expect(invitationCard(latin).title).toBe('বিয়ের আমন্ত্রণ');
   const bangla = invitationShare({ ...content, partnerOneBn: 'মেহরিন', partnerTwoBn: 'আরিফ', templateId: 'rose' })!;
   expect(bangla.imageNames).toBe('মেহরিন ও আরিফ');
-  // A retired design opens in the closest current one.
-  expect(bangla.templateId).toBe('garden');
+  expect(bangla.templateId).toBe('rose');
 });
 
 it('drops incomplete or unexpected content instead of previewing it', () => {

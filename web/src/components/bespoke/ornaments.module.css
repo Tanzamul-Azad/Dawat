@@ -1,0 +1,202 @@
+/* Column */
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(6px 8px 10px #6b553733);
+}
+.capital {
+  display: block;
+  width: 100%;
+  flex: none;
+  height: auto;
+}
+.shaft {
+  flex: 1;
+  width: 74%;
+  background:
+    repeating-linear-gradient(90deg, #0000 0 8px, #6b55371f 8px 10px, #ffffff59 10px 11px, #0000 11px 13px),
+    linear-gradient(90deg, #bba892, #efe6da 22%, #f8f2e9 42%, #e2d5c3 62%, #f1e9dd 78%, #b19e86);
+  box-shadow:
+    inset 0 6px 6px -4px #6b553740,
+    inset 0 -6px 6px -4px #6b553740;
+}
+.base {
+  display: block;
+  width: 100%;
+  flex: none;
+  height: auto;
+}
+
+/* Vine */
+.vine {
+  display: block;
+}
+
+/* Doves */
+.doves {
+  position: relative;
+  width: min(78vw, 340px);
+  aspect-ratio: 340 / 150;
+}
+.doveL,
+.doveR {
+  position: absolute;
+  top: 0;
+  width: 42%;
+}
+.doveL {
+  left: 0;
+}
+.doveR {
+  right: 0;
+}
+.dove {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px #6b553733);
+}
+.wingFront,
+.wingBack {
+  transform-box: fill-box;
+  animation: flap 520ms ease-in-out infinite alternate;
+}
+.wingFront {
+  transform-origin: 0% 100%;
+}
+.wingBack {
+  transform-origin: 100% 100%;
+  animation-delay: -260ms;
+}
+@keyframes flap {
+  from {
+    transform: scaleY(1) rotate(0deg);
+  }
+  to {
+    transform: scaleY(0.35) rotate(6deg);
+  }
+}
+.garland {
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  top: 34%;
+  width: 44%;
+  height: 40%;
+  overflow: visible;
+}
+
+/* Fountain */
+.fountain {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 14px #6b553740);
+}
+.water path {
+  stroke: #e9f6fa;
+  stroke-width: 2.4;
+  stroke-dasharray: 6 8;
+  animation: pour 900ms linear infinite;
+  opacity: 0.9;
+}
+@keyframes pour {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.ripples ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 3s ease-out infinite;
+  opacity: 0;
+}
+.ripples ellipse:nth-child(2) {
+  animation-delay: -1s;
+}
+.ripples ellipse:nth-child(3) {
+  animation-delay: -2s;
+}
+@keyframes ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Frame */
+.frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.frame:before,
+.frame:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.frame:before {
+  inset: 14px;
+  border: 1px solid #b8a487;
+}
+.frame:after {
+  inset: 20px;
+  border: 0.6px solid #cdbda5;
+}
+.strip {
+  position: absolute;
+}
+.top,
+.bottom {
+  left: 40px;
+  right: 40px;
+  width: calc(100% - 80px);
+  height: 34px;
+}
+.top {
+  top: 0;
+}
+.bottom {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.left,
+.right {
+  top: 40px;
+  bottom: 40px;
+  width: 34px;
+  height: calc(100% - 80px);
+}
+.left {
+  left: 0;
+}
+.right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* Garden */
+.diorama {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wingFront,
+  .wingBack,
+  .water path,
+  .ripples ellipse {
+    animation: none;
+  }
+}

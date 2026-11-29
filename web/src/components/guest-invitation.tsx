@@ -12,7 +12,8 @@ import {
   words,
   type Locale,
 } from '@/features/invitation/content';
-import { CelebrationEvents, Countdown, DateKeepsake, Flourish, PhotoMoments } from './invitation-sections';
+import { CelebrationEvents, Countdown, Flourish, PhotoMoments } from './invitation-sections';
+import { ScratchDate } from './scratch-reveal';
 import { InvitationResponse, type ResponseTransport } from './invitation-response';
 import { CompanionWalkStrip, FinaleDioramaStage } from './invitation-motion-art';
 import { useInvitationMotion } from './use-invitation-motion';
@@ -22,6 +23,9 @@ import s from './jamdani.module.css';
 import { withTemplateWording } from '@/features/production/template-wording';
 import { findTemplate, type TemplateId } from '@/features/production/catalog';
 import { SceneBackdrop, SceneCover } from './scene';
+import { RoseStory } from './bespoke/rose-story';
+import { SagePage } from './bespoke/sage-page';
+import { coverOf, openingMs } from '@/features/invitation/scene-art';
 
 type Props = {
   workspace: Workspace;
@@ -158,10 +162,13 @@ export function GuestInvitation({
       return;
     }
     setPhase('opening');
-    // Matches the envelope animation in scene.module.css.
-    timer.current = setTimeout(() => {
-      setPhase('open');
-    }, 1900);
+    // Matches each cover's animation in scene-covers.module.css.
+    timer.current = setTimeout(
+      () => {
+        setPhase('open');
+      },
+      openingMs(findTemplate(invitation?.templateId).id),
+    );
   }
   function replayOpening() {
     if (timer.current) clearTimeout(timer.current);
@@ -272,6 +279,102 @@ export function GuestInvitation({
         }
       : photo,
   );
+  const bespoke = design.id === 'rose' || design.id === 'jamdani';
+  const messageLang = locale === 'en' && !wording.messageEn ? 'bn' : locale;
+  const reply = query.design ? (
+    <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
+      <Heart size={25} />
+      <h2>{t.previewTitle}</h2>
+      {authority && authority.scope !== 'public-sample' ? (
+        <p>
+          {locale === 'bn'
+            ? 'এটি আপনার ব্যক্তিগত প্রিভিউ। বন্ধ করে তথ্য এডিট করুন। অতিথিদের জন্য চালু করার পর তাঁরা নিজের লিংক থেকে উত্তর ও শুভেচ্ছা পাঠাতে পারবেন।'
+            : 'This is your private preview. Close it to edit the details. After publishing, guests can reply and leave wishes through their personal invitation links.'}
+        </p>
+      ) : (
+        <>
+          <p>{t.previewNote}</p>
+          <a href={`/order/?template=${design.id}`} className={s.primary} data-lit="">
+            {t.customize}
+            <ArrowRight size={16} />
+          </a>
+        </>
+      )}
+    </section>
+  ) : (
+    <>
+      {sampleMode && (
+        <div className={s.sampleNote}>
+          <p>{t.sampleReply}</p>
+          <button
+            onClick={() => {
+              if (
+                !sample.update(() => {
+                  const seed = createWorkspace();
+                  seed.draft.templateId = design.id;
+                  seed.published = structuredClone(seed.draft);
+                  return seed;
+                })
+              )
+                return;
+              setSampleRevision((current) => current + 1);
+              setQuery((current) => (current ? { ...current, sampleGuest: null } : current));
+              const url = new URL(window.location.href);
+              url.searchParams.delete('sampleGuest');
+              window.history.replaceState(null, '', url);
+            }}
+          >
+            {locale === 'bn' ? 'নমুনা উত্তর রিসেট করুন' : 'Reset sample replies'}
+          </button>
+        </div>
+      )}
+      {guest ? (
+        <InvitationResponse
+          key={`${guest.id}:${sampleRevision}`}
+          workspace={state}
+          invitation={invitation}
+          guest={guest}
+          events={events}
+          locale={locale}
+          update={mutate}
+          remote={responseTransport}
+        />
+      ) : (
+        <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
+          <Heart size={25} />
+          <h2>{t.personalLinkTitle}</h2>
+          <p>{t.personalLinkNote}</p>
+        </section>
+      )}
+    </>
+  );
+  const whatsapp = hostWhatsapp && (
+    <p style={{ textAlign: 'center', padding: 24 }}>
+      <a href={`https://wa.me/${hostWhatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">
+        {locale === 'bn' ? 'প্রশ্ন থাকলে WhatsApp করুন' : 'Questions? WhatsApp us'}
+      </a>
+    </p>
+  );
+  const credit = (
+    <details className={s.musicCredit}>
+      <summary>{t.musicCredit}</summary>
+      <p lang="en">
+        “Canon in D Major” —{' '}
+        <a
+          href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kevin MacLeod (incompetech.com)
+        </a>
+        .{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+          CC BY 4.0
+        </a>
+        . Two-minute excerpt; compressed with fades.
+      </p>
+    </details>
+  );
   return (
     <div
       ref={page}
@@ -280,7 +383,7 @@ export function GuestInvitation({
       data-template={design.id}
       data-motion={motionOff || motionPaused ? 'quiet' : 'full'}
     >
-      <SceneBackdrop id={design.id} />
+      {!bespoke && <SceneBackdrop id={design.id} />}
       {(query.design || !authority) && <div className={s.demoNote}>{query.design ? t.preview : t.demo}</div>}
       {(sampleMode ? sample.storageError : storageError) && (
         <p className={s.feedback} role="alert">
@@ -329,8 +432,43 @@ export function GuestInvitation({
         locale={locale}
         open={open}
         sealRef={seal}
+        cover={coverOf(design.id)}
+        overlay={bespoke}
       />
-      {hasOpened && (
+      {hasOpened &&
+        bespoke &&
+        (design.id === 'rose' ? (
+          <RoseStory
+            names={[names[0], names[1]]}
+            hosts={hosts}
+            message={message}
+            messageLang={messageLang}
+            events={events}
+            locale={locale}
+            greeting={recipient?.greeting}
+          >
+            {reply}
+            {whatsapp}
+            <div className={s.bespokeCredit}>{credit}</div>
+          </RoseStory>
+        ) : (
+          <SagePage
+            names={[names[0], names[1]]}
+            hosts={hosts}
+            message={message}
+            messageLang={messageLang}
+            events={events}
+            invitation={invitation}
+            photos={photos}
+            locale={locale}
+            greeting={recipient?.greeting}
+          >
+            {reply}
+            {whatsapp}
+            <div className={s.bespokeCredit}>{credit}</div>
+          </SagePage>
+        ))}
+      {hasOpened && !bespoke && (
         <>
           <nav
             className={s.chapterNav}
@@ -370,88 +508,12 @@ export function GuestInvitation({
             <span className={s.welcomeFoot}>{t.welcomeNote}</span>
             <Flourish />
           </section>
-          <DateKeepsake event={primaryEvent} locale={locale} />
+          <ScratchDate event={primaryEvent} invitation={invitation} locale={locale} />
           <Countdown events={events} locale={locale} templateId={design.id} />
           <CelebrationEvents invitation={invitation} events={events} locale={locale} />
           <PhotoMoments photos={photos} locale={locale} templateId={design.id} />
-          {query.design ? (
-            <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
-              <Heart size={25} />
-              <h2>{t.previewTitle}</h2>
-              {authority && authority.scope !== 'public-sample' ? (
-                <p>
-                  {locale === 'bn'
-                    ? 'এটি আপনার ব্যক্তিগত প্রিভিউ। বন্ধ করে তথ্য এডিট করুন। অতিথিদের জন্য চালু করার পর তাঁরা নিজের লিংক থেকে উত্তর ও শুভেচ্ছা পাঠাতে পারবেন।'
-                    : 'This is your private preview. Close it to edit the details. After publishing, guests can reply and leave wishes through their personal invitation links.'}
-                </p>
-              ) : (
-                <>
-                  <p>{t.previewNote}</p>
-                  <a href={`/order/?template=${design.id}`} className={s.primary} data-lit="">
-                    {t.customize}
-                    <ArrowRight size={16} />
-                  </a>
-                </>
-              )}
-            </section>
-          ) : (
-            <>
-              {sampleMode && (
-                <div className={s.sampleNote}>
-                  <p>{t.sampleReply}</p>
-                  <button
-                    onClick={() => {
-                      if (
-                        !sample.update(() => {
-                          const seed = createWorkspace();
-                          seed.draft.templateId = design.id;
-                          seed.published = structuredClone(seed.draft);
-                          return seed;
-                        })
-                      )
-                        return;
-                      setSampleRevision((current) => current + 1);
-                      setQuery((current) => (current ? { ...current, sampleGuest: null } : current));
-                      const url = new URL(window.location.href);
-                      url.searchParams.delete('sampleGuest');
-                      window.history.replaceState(null, '', url);
-                    }}
-                  >
-                    {locale === 'bn' ? 'নমুনা উত্তর রিসেট করুন' : 'Reset sample replies'}
-                  </button>
-                </div>
-              )}
-              {guest ? (
-                <InvitationResponse
-                  key={`${guest.id}:${sampleRevision}`}
-                  workspace={state}
-                  invitation={invitation}
-                  guest={guest}
-                  events={events}
-                  locale={locale}
-                  update={mutate}
-                  remote={responseTransport}
-                />
-              ) : (
-                <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
-                  <Heart size={25} />
-                  <h2>{t.personalLinkTitle}</h2>
-                  <p>{t.personalLinkNote}</p>
-                </section>
-              )}
-            </>
-          )}
-          {hostWhatsapp && (
-            <p style={{ textAlign: 'center', padding: 24 }}>
-              <a
-                href={`https://wa.me/${hostWhatsapp.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {locale === 'bn' ? 'প্রশ্ন থাকলে WhatsApp করুন' : 'Questions? WhatsApp us'}
-              </a>
-            </p>
-          )}
+          {reply}
+          {whatsapp}
           <footer className={s.closing}>
             <FinaleDioramaStage id={design.id} />
             <WovenPattern className={s.closingPattern} />
@@ -472,28 +534,7 @@ export function GuestInvitation({
                   {locale === 'bn' ? 'আবার শুরু থেকে দেখুন' : 'Go through this again'}
                 </button>
               </div>
-              <details className={s.musicCredit}>
-                <summary>{t.musicCredit}</summary>
-                <p lang="en">
-                  “Canon in D Major” —{' '}
-                  <a
-                    href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Kevin MacLeod (incompetech.com)
-                  </a>
-                  .{' '}
-                  <a
-                    href="https://creativecommons.org/licenses/by/4.0/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    CC BY 4.0
-                  </a>
-                  . Two-minute excerpt; compressed with fades.
-                </p>
-              </details>
+              {credit}
             </div>
           </footer>
         </>

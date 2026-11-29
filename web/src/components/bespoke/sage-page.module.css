@@ -1,0 +1,332 @@
+/* Sage Curtain: ivory paper, sage ink, script headings, everything centred and airy. */
+.page {
+  --sage: #4f5b3a;
+  --sage-soft: #7d8566;
+  --ivory: #f6f1e7;
+  --line: #d7cfbb;
+  position: relative;
+  z-index: 1;
+  color: var(--sage);
+  background: url('/brand/paper-grain.svg'), var(--ivory);
+  font-family: 'Dawat Ivory Serif', var(--font-display), var(--font-bangla), serif;
+  text-align: center;
+}
+.page:lang(bn) {
+  font-family: var(--font-bangla), serif;
+}
+
+/* Hero: tied curtains, names, garden */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(90% 60% at 50% 38%, #fffaf0, #f1e8d8);
+}
+.heroText {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(74vw, 340px);
+  padding-top: clamp(112px, 17svh, 150px);
+}
+.heroText > * {
+  margin: 0;
+}
+.heartIcon {
+  color: #2f3826;
+  margin-bottom: 6px;
+}
+.caps {
+  font:
+    500 12px/1.6 'Dawat Ivory Serif',
+    var(--font-bangla),
+    serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #3c4530;
+}
+.page:lang(bn) .caps {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto;
+  color: var(--sage-soft);
+}
+.divider i {
+  width: 60px;
+  height: 1px;
+  background: var(--line);
+}
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 6px 0 10px !important;
+  font:
+    400 clamp(52px, 15vw, 72px) / 1.05 'Dawat Wedding Script',
+    var(--font-display),
+    serif !important;
+  color: #2f3826;
+  outline: none;
+}
+.page:lang(bn) .names {
+  font:
+    400 clamp(44px, 12.5vw, 60px) / 1.35 'Dawat Wedding Bangla',
+    var(--font-bangla),
+    serif !important;
+}
+.names i {
+  font:
+    400 0.55em/1.1 'Dawat Wedding Script',
+    serif;
+  color: var(--sage-soft);
+}
+.small {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sage-soft);
+}
+.page:lang(bn) .small {
+  font-size: 15px;
+}
+.greeting {
+  margin-top: 12px !important;
+  font-style: italic;
+  font-size: 17px;
+}
+.garden {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 36svh;
+}
+
+/* Blocks */
+.block {
+  padding: 56px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.message {
+  margin: 0;
+  max-width: 330px;
+  font:
+    italic 400 19px/1.65 'Dawat Ivory Serif',
+    var(--font-bangla),
+    serif;
+  color: #4a5536;
+}
+.page:lang(bn) .message {
+  font-style: normal;
+  font-size: 17px;
+  line-height: 1.9;
+}
+.script {
+  margin: 0 0 18px;
+  font:
+    400 clamp(32px, 9vw, 40px) / 1.25 'Dawat Wedding Script',
+    var(--font-display),
+    serif !important;
+  color: #3c4530;
+}
+.page:lang(bn) .script {
+  font:
+    400 clamp(28px, 8vw, 34px) / 1.5 'Dawat Wedding Bangla',
+    var(--font-bangla),
+    serif !important;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--sage);
+}
+
+/* Scratch heart, restyled for this page */
+.scratch :global(section) {
+  margin: 0;
+  padding: 40px 24px 56px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--sage);
+  text-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* Photographs: one card, swipe for more */
+.photos {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 7vw 40px;
+  scrollbar-width: none;
+}
+.photos img {
+  flex: none;
+  width: 86%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  scroll-snap-align: center;
+  box-shadow: 0 18px 34px -20px #2f382680;
+}
+.photos img:only-child {
+  margin: 0 auto;
+}
+
+/* Countdown */
+.clock {
+  display: flex;
+  gap: 10px;
+}
+.clock div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 10px 20px -16px #2f382666;
+}
+.clock strong {
+  font:
+    500 26px/1.1 'Dawat Ivory Serif',
+    var(--font-bangla),
+    serif;
+  color: #2f3826;
+  font-variant-numeric: tabular-nums;
+}
+.clock span {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+}
+.page:lang(bn) .clock span {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  width: min(84vw, 360px);
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+  text-align: left;
+}
+.timeline:before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+.timeline li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 26px;
+}
+.timeline li:before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--sage);
+  border-radius: 50%;
+  background: var(--ivory);
+}
+.timeline strong {
+  font:
+    600 18px/1.4 'Dawat Ivory Serif',
+    var(--font-bangla),
+    serif;
+  color: #2f3826;
+}
+.timeline span {
+  font-size: 14px;
+}
+.timeline small {
+  font-size: 13px;
+  color: var(--sage-soft);
+}
+
+/* Venue */
+.venue {
+  margin: 0 0 4px;
+  font:
+    600 20px/1.4 'Dawat Ivory Serif',
+    var(--font-bangla),
+    serif;
+  color: #2f3826;
+}
+.map {
+  width: min(86vw, 420px);
+  height: 220px;
+  margin: 18px 0;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 14px 28px -20px #2f382680;
+  background: #ebe4d3;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #2f3826;
+  color: #fbf8ef;
+  font:
+    500 13px/1.2 var(--font-ui),
+    var(--font-bangla-ui),
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Reply keeps its own component; quiet its frame to sit on this paper */
+.reply :global(section) {
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.footer {
+  padding: 30px 24px 70px;
+}
+.footer .script {
+  margin-top: 8px;
+}

@@ -6,7 +6,7 @@ import { deploymentSurface } from '@/features/production/surface';
 export const metadata = {
   ...storefrontMetadata({
     title: 'বিয়ের আমন্ত্রণের নকশা — Dawat',
-    description: 'প্রাসাদ-বাগান থেকে চাঁদের আলো: চারটি নিজস্ব নকশা। নিজেদের নাম লিখে লাইভ নমুনা খুলে দেখুন।',
+    description: 'প্রাসাদ-বাগান থেকে চাঁদের আলো: ছয়টি নিজস্ব নকশা। নিজেদের নাম লিখে লাইভ নমুনা খুলে দেখুন।',
     path: '/templates/',
   }),
   robots: { index: true, follow: true },

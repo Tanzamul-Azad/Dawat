@@ -1,0 +1,459 @@
+/*
+ * Rose Gate scenes. The story is (--count) screens tall; the stage sticks to the screen while the
+ * scene number in data-scene changes. Every layer decides for itself what it does in each scene.
+ */
+.story {
+  --rose-ink: #8f1d2c;
+  --rose-leaf: #5f5a3b;
+  position: relative;
+  z-index: 1;
+  height: calc(var(--count) * 105svh);
+  color: var(--rose-ink);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 40%, #fbf6ee 0, #f1e7d9 70%, #e8dccb 100%), url('/brand/paper-grain.svg');
+  background-blend-mode: multiply;
+}
+.paper:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/brand/paper-grain.svg');
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+/* ── the frame and its corner roses arrive from scene 1 on ── */
+.frame,
+.cornerTL,
+.cornerTR {
+  transition:
+    opacity 1100ms ease,
+    transform 1400ms cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.stage[data-scene='0'] .frame {
+  opacity: 0;
+  transform: scale(1.06);
+}
+.cornerTL,
+.cornerTR {
+  position: absolute;
+  max-width: none;
+  top: -2%;
+  z-index: 3;
+  width: 62%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px #5a3e2a33);
+}
+.cornerTL {
+  left: -8%;
+}
+.cornerTR {
+  right: -8%;
+  transform: scaleX(-1);
+}
+.stage[data-scene='0'] .cornerTL {
+  opacity: 0;
+  transform: translate(-30%, -30%);
+}
+.stage[data-scene='0'] .cornerTR {
+  opacity: 0;
+  transform: scaleX(-1) translate(-30%, -30%);
+}
+.stage[data-scene='1'] .cornerTL,
+.stage[data-scene='2'] .cornerTL {
+  opacity: 0;
+}
+
+/* ── columns: both in scene 0; the left one draws closer for the message ── */
+.colL,
+.colR {
+  position: absolute;
+  bottom: -1%;
+  z-index: 2;
+  width: clamp(78px, 22vw, 120px);
+  height: 92%;
+  transition:
+    transform 1500ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 900ms ease;
+  transform-origin: 0 100%;
+}
+.colL {
+  left: 1%;
+}
+.colR {
+  right: 1%;
+  transform-origin: 100% 100%;
+}
+.colVine {
+  position: absolute;
+  left: 2%;
+  top: 9%;
+  width: 96%;
+  height: 76%;
+}
+.colRoses {
+  position: absolute;
+  left: -46%;
+  bottom: -1%;
+  width: 250%;
+  max-width: none;
+  transform: scaleY(-1);
+  filter: drop-shadow(0 4px 6px #5a3e2a40);
+}
+.colR .colRoses {
+  left: auto;
+  right: -46%;
+  transform: scale(-1, -1);
+}
+.stage:not([data-scene='0']) .colL {
+  transform: translate(4%, 2%) scale(1.12);
+}
+.stage:not([data-scene='0']) .colR {
+  transform: translateX(130%);
+  opacity: 0;
+}
+.stage[data-scene='3'] .colL {
+  transform: translateX(-130%) scale(1.12);
+  opacity: 0;
+}
+
+/* ── the fountain belongs to the last scenes ── */
+.fountain {
+  position: absolute;
+  left: -14%;
+  bottom: -2%;
+  z-index: 2;
+  width: 82%;
+  opacity: 0;
+  transform: translateY(14%);
+  transition:
+    opacity 1000ms ease,
+    transform 1400ms cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.fountainRoses {
+  position: absolute;
+  max-width: none;
+  left: -8%;
+  bottom: -8%;
+  width: 72%;
+  transform: scaleY(-1);
+}
+.stage[data-scene='3'] .fountain {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── doves bring the garland in scene 0, then fly on ── */
+.doves {
+  position: absolute !important;
+  left: 50%;
+  top: 8.5%;
+  z-index: 4;
+  translate: -50% 0;
+}
+.doves > span:nth-child(1),
+.doves > span:nth-child(2),
+.doves > svg {
+  transition:
+    transform 1800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 900ms ease;
+}
+.stage:not([data-scene='0']) .doves > span:nth-child(1) {
+  transform: translate(-120vw, -30vh) rotate(-12deg);
+}
+.stage:not([data-scene='0']) .doves > span:nth-child(2) {
+  transform: translate(120vw, -30vh) rotate(12deg);
+}
+.stage:not([data-scene='0']) .doves > svg {
+  opacity: 0;
+}
+/* the first arrival */
+.stage[data-scene='0'] .doves > span:nth-child(1) {
+  animation: flyInL 2400ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms backwards;
+}
+.stage[data-scene='0'] .doves > span:nth-child(2) {
+  animation: flyInR 2400ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms backwards;
+}
+.stage[data-scene='0'] .doves > svg {
+  animation: garland 1200ms ease 1900ms backwards;
+}
+@keyframes flyInL {
+  from {
+    transform: translate(-70vw, -18vh) rotate(-14deg);
+  }
+}
+@keyframes flyInR {
+  from {
+    transform: translate(70vw, -18vh) rotate(14deg);
+  }
+}
+@keyframes garland {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity 1200ms ease;
+}
+.stage[data-scene='0'] .petals {
+  opacity: 0;
+}
+
+/* ── text ── */
+.text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  width: min(62vw, 300px);
+  translate: -50% -50%;
+  text-align: center;
+  pointer-events: none;
+  transition:
+    opacity 900ms ease,
+    filter 900ms ease,
+    transform 1100ms cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.text[data-on='false'] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(14px);
+}
+.text[data-on='true'] {
+  pointer-events: auto;
+  transition-delay: 450ms;
+}
+.text[data-on='true'] > * {
+  animation: ink 1400ms cubic-bezier(0.35, 0.6, 0.3, 1) backwards;
+  animation-delay: calc(500ms + var(--line, 0) * 160ms);
+}
+.text > :nth-child(2) {
+  --line: 1;
+}
+.text > :nth-child(3) {
+  --line: 2;
+}
+.text > :nth-child(4) {
+  --line: 3;
+}
+.text > :nth-child(5) {
+  --line: 4;
+}
+.text > :nth-child(6) {
+  --line: 5;
+}
+.text > :nth-child(n + 7) {
+  --line: 6;
+}
+@keyframes ink {
+  from {
+    filter: blur(3px);
+    opacity: 0.2;
+    -webkit-mask: linear-gradient(90deg, #000 40%, #0000 60%) 100% 0 / 260% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 40%, #0000 60%) 100% 0 / 260% 100% no-repeat;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    -webkit-mask: linear-gradient(90deg, #000 40%, #0000 60%) 0 0 / 260% 100% no-repeat;
+    mask: linear-gradient(90deg, #000 40%, #0000 60%) 0 0 / 260% 100% no-repeat;
+  }
+}
+.text p,
+.text h1,
+.text h2 {
+  margin: 0;
+}
+.bismillah {
+  font-size: clamp(26px, 7.6vw, 34px);
+  line-height: 1.6;
+  margin-bottom: 6px !important;
+}
+.body {
+  font-weight: 300;
+  font-size: clamp(14.5px, 4.1vw, 17px);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+.story:lang(bn) .body {
+  font-family: var(--font-bangla-ui), sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+}
+.greeting {
+  margin-top: 16px !important;
+  font:
+    400 22px/1.4 'Dawat Wedding Script',
+    serif;
+}
+.details {
+  top: 9%;
+  translate: -50% 0;
+  width: min(80vw, 360px);
+}
+.names {
+  font:
+    400 clamp(30px, 8.6vw, 40px) / 1.25 'Dawat Wedding Script',
+    var(--font-display),
+    serif !important;
+  color: var(--rose-ink);
+  margin-bottom: 4px !important;
+  outline: none;
+  text-wrap: balance;
+}
+.story:lang(bn) .names {
+  font:
+    400 clamp(28px, 8vw, 38px) / 1.45 'Dawat Wedding Bangla',
+    var(--font-bangla),
+    serif !important;
+}
+.eventTitle {
+  font:
+    400 20px/1.4 'Dawat Wedding Script',
+    serif;
+  margin-bottom: 4px !important;
+}
+.label {
+  margin-top: 18px !important;
+  font-weight: 300;
+  font-size: 15px;
+}
+.signoff {
+  margin-top: 22px !important;
+  font:
+    400 clamp(20px, 6vw, 24px) / 1.3 'Dawat Wedding Script',
+    serif;
+}
+.story:lang(bn) .signoff,
+.story:lang(bn) .eventTitle {
+  font-family: 'Dawat Wedding Bangla', var(--font-bangla), serif;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  z-index: 6;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #b18a4a;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  line-height: 1.3;
+  transition: opacity 700ms ease;
+}
+.brand[data-on='false'] {
+  opacity: 0;
+}
+.brand small {
+  font-size: 8px;
+}
+
+/* ── moving on ── */
+.next {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 7;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fbf6eecc;
+  color: var(--rose-ink);
+  box-shadow: 0 6px 14px -8px #5a3e2a80;
+  cursor: pointer;
+  animation: nudge 1.8s ease-in-out infinite;
+  transition: opacity 500ms ease;
+}
+.next[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+.dots {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  z-index: 7;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8f1d2c40;
+  transition:
+    background 400ms ease,
+    transform 400ms ease;
+}
+.dots i[data-on='true'] {
+  background: var(--rose-ink);
+  transform: scale(1.4);
+}
+
+/* ── after the story: the same stationery carries the reply ── */
+.after {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0 30px;
+  background: radial-gradient(120% 60% at 50% 0, #fbf6ee, #f1e7d9), url('/brand/paper-grain.svg');
+  color: var(--rose-ink);
+}
+.afterFrame {
+  position: absolute !important;
+}
+.after > :not(.afterFrame) {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text[data-on='true'] > *,
+  .doves > span,
+  .doves > svg,
+  .next {
+    animation: none !important;
+  }
+}
+
+.sans {
+  font-family: var(--font-light), var(--font-bangla-ui), sans-serif;
+}
+.arabic {
+  font-family: var(--font-arabic), serif;
+}
+
+/* Beside the left column, the words sit in the open paper to its right. */
+.beside {
+  left: 58%;
+  width: min(60vw, 290px);
+}

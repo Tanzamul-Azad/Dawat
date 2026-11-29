@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { useState } from 'react';
 import { createWorkspace, type Workspace } from '@/features/workspace/model';
 import { words } from '@/features/invitation/content';
+import { openingMs } from '@/features/invitation/scene-art';
 import { GuestInvitation } from './guest-invitation';
 import { CelebrationEvents, PhotoMoments } from './invitation-sections';
 import { InvitationResponse } from './invitation-response';
@@ -148,7 +149,7 @@ describe('personal invitation and explicit opening contract', () => {
     const names = document.getElementById('couple-names');
     const replyField = screen.getByLabelText(words.bn.adults);
     replyField.focus();
-    act(() => vi.advanceTimersByTime(1950));
+    act(() => vi.advanceTimersByTime(openingMs('garden') + 50));
     expect(container.querySelector('[data-phase]')!.getAttribute('data-phase')).toBe('open');
     expect(document.getElementById('couple-names')).toBe(names);
     expect(document.activeElement).toBe(replyField);
@@ -315,11 +316,10 @@ describe('personal invitation and explicit opening contract', () => {
     render(<Harness />);
     open();
     fireEvent.change(screen.getByLabelText(words.bn.adults), { target: { value: '২' } });
-    fireEvent.click(screen.getByRole('button', { name: words.bn.untieDate }));
+    fireEvent.click(screen.getByRole('button', { name: 'ঘষা ছাড়াই তারিখ দেখুন' }));
     fireEvent.click(screen.getByRole('button', { name: 'English' }));
-    expect(screen.getByRole('button', { name: words.en.foldDate }).getAttribute('aria-expanded')).toBe(
-      'true',
-    );
+    expect(screen.getByRole('button', { name: 'Save the date' })).toBeTruthy();
+    expect(document.getElementById('keepsake-date')!.getAttribute('aria-hidden')).toBe('false');
     expect((screen.getByLabelText(words.en.adults) as HTMLInputElement).value).toBe('২');
   });
   it('clears unsaved sample replies on reset while retaining the named example', () => {

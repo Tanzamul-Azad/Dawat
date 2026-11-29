@@ -2141,7 +2141,7 @@
   text-shadow: none;
   font-weight: 600;
 }
-.page[data-template='ivory'] .events .eventActions a {
+.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani']) .events .eventActions a {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff8ee;
@@ -2207,7 +2207,7 @@
   text-shadow: none;
   font-weight: 600;
 }
-.page[data-template='ivory'] .rsvp .choices .chosen {
+.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani']) .rsvp .choices .chosen {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff8ee;
@@ -2225,7 +2225,8 @@
     inset 0 1.5px 0 #ffffff66,
     0 12px 24px -12px #00000080;
 }
-.page[data-template='ivory'] :is(.rsvp .primary, .previewPanel .primary, .wish .outline) {
+.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani'])
+  :is(.rsvp .primary, .previewPanel .primary, .wish .outline) {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff8ee;
@@ -2437,4 +2438,114 @@
 .musicCredit p {
   background: color-mix(in srgb, var(--scrim) 85%, transparent);
   color: var(--hero-ink);
+}
+
+/* Rose Gate: cream stationery, burgundy roses, olive vines. */
+.page[data-template='rose'] {
+  --scrim: #f7efe4e8;
+  --band: #7a1f2b;
+  --band-ink: #fff5ec;
+  --band-accent: #edcfa6;
+  --scene-bg: #f3eadf;
+  --veil:
+    radial-gradient(95% 75% at 50% 45%, transparent 38%, #e7d9c58c 100%),
+    linear-gradient(#f7efe4c4, #f7efe452 34%, transparent 60%, #efe3d2a8 100%);
+  --hero-ink: #5b1a24;
+  --hero-soft: #6c6243;
+  --hero-name: #7a1f2b;
+  --hero-shadow: 0 1px 12px #fff8eee6;
+  --foliage-deep: #4a5233;
+  --foliage-mid: #6f7547;
+  --cloud-ink: #fffdf8;
+  --env: #f3ebe0;
+  --env-glow: #ffffffb3;
+  --env-crease: #7a5a3a33;
+  --env-line: #b48e6a99;
+  --env-ink: #5b1a24;
+  --env-soft: #7a5b4b;
+  --seal: #8c1d2c;
+  --seal-hi: #c45a68;
+  --seal-deep: #560c17;
+  --seal-ink: #fbe6cf;
+  --mote-a: #fff2f2;
+  --mote-b: #c2505f;
+  --mote-c: #8c1d2c;
+  --paper: #fffaf3;
+  --cream: #f6ece0;
+  --panel: #fffaf3f2;
+  --panel-line: #b48e6a80;
+  --ink: #3d1f22;
+  --faded: #6b5049;
+  --wine: #7a1f2b;
+  --brass: #6f7547;
+  --rule: #dccab2;
+  --on-wine: #fff6ec;
+  --rsvp-bg: #6e1a26;
+  --rsvp-deep: #470d16;
+  --rsvp-ink: #fbf2e8;
+  --rsvp-accent: #e8cda3;
+  --itin-ink: #7a1f2b;
+  --itin-fill: #6f754733;
+  --surround: #3b2224;
+}
+/* Sage Curtain: sage card, ivory drapes with pearls, a garden behind them. */
+.page[data-template='jamdani'] {
+  --scrim: #f8f3e8e8;
+  --band: #5d6b45;
+  --band-ink: #fbf7ee;
+  --band-accent: #e6dcbf;
+  --scene-bg: #f5efe2;
+  --veil:
+    radial-gradient(95% 75% at 50% 45%, transparent 40%, #e3e2cc80 100%),
+    linear-gradient(#f8f3e8c4, #f8f3e84d 34%, transparent 60%, #eeeadaa8 100%);
+  --hero-ink: #3c4a2e;
+  --hero-soft: #6d6a4c;
+  --hero-name: #4f5e3c;
+  --hero-shadow: 0 1px 12px #fffcf2e6;
+  --foliage-deep: #3e4c2f;
+  --foliage-mid: #6b7a52;
+  --cloud-ink: #fffdf8;
+  --env: #94a175;
+  --env-glow: #ffffff66;
+  --env-crease: #2f3a2233;
+  --env-line: #e8dcc0a8;
+  --env-ink: #fbf7ec;
+  --env-soft: #f2ead6;
+  --seal: #f6e9d6;
+  --seal-hi: #fffaf1;
+  --seal-deep: #d2b98f;
+  --seal-ink: #5d6b45;
+  --mote-a: #fffdf6;
+  --mote-b: #c9d1ad;
+  --mote-c: #e8b9b0;
+  --paper: #fffcf5;
+  --cream: #f5efe2;
+  --panel: #fffcf5f2;
+  --panel-line: #a9b28d80;
+  --ink: #2f3826;
+  --faded: #5d6150;
+  --wine: #4f5e3c;
+  --brass: #8a7a4c;
+  --rule: #d8d2b8;
+  --on-wine: #fbf8ef;
+  --rsvp-bg: #56643f;
+  --rsvp-deep: #3b4630;
+  --rsvp-ink: #fbf8ef;
+  --rsvp-accent: #e6dcbf;
+  --itin-ink: #4f5e3c;
+  --itin-fill: #94a17533;
+  --surround: #2f3626;
+}
+/* The garden's doors open from a sunlit plaster wall. */
+.page[data-template='garden'] {
+  --wall: #eadcc3;
+  --door: #6f9b8b;
+}
+
+.bespokeCredit {
+  padding: 10px 24px 40px;
+  text-align: center;
+}
+.page:is([data-template='rose'], [data-template='jamdani']) {
+  background: #f4ede2;
 }

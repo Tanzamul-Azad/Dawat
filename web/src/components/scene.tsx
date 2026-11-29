@@ -3,7 +3,9 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { formatDate, words, type Locale } from '@/features/invitation/content';
 import type { TemplateId } from '@/features/production/catalog';
-import { scenePainting } from '@/features/invitation/scene-art';
+import { coverOf, scenePainting, type CoverKind } from '@/features/invitation/scene-art';
+import { CoverArt, DoorRing, DrapeFrame, LaceMedallion, SealGlow } from './scene-covers';
+import k from './scene-covers.module.css';
 import {
   LivingWaterOverlay,
   PartingLeafCurtain,
@@ -15,6 +17,8 @@ import c from './scene.module.css';
 
 const air: Record<TemplateId, 'petal' | 'night' | 'ember'> = {
   garden: 'petal',
+  rose: 'petal',
+  jamdani: 'petal',
   ivory: 'petal',
   midnight: 'night',
   holud: 'ember',
@@ -105,10 +109,7 @@ export function SceneBackdrop({ id }: { id: TemplateId }) {
 
       // --part: parting leaf curtains & converging finale diorama ([data-part="start,len"])
       root?.querySelectorAll<HTMLElement>('[data-part]').forEach((partEl) => {
-        const [start = 0.8, len = 0.55] = (partEl.dataset.part || '')
-          .split(',')
-          .filter(Boolean)
-          .map(Number);
+        const [start = 0.8, len = 0.55] = (partEl.dataset.part || '').split(',').filter(Boolean).map(Number);
         const host = partEl.closest('section, footer') ?? partEl;
         const box = host.getBoundingClientRect();
         const part = clamp01((height * start - box.top) / Math.max(1, height * len));
@@ -170,11 +171,16 @@ export function SceneBackdrop({ id }: { id: TemplateId }) {
             event.currentTarget.style.visibility = 'hidden';
           }}
         />
-        <LivingWaterOverlay id={id} />
+        {/* The ripples are placed for the palace, lake and night paintings only. */}
+        {id !== 'rose' && id !== 'jamdani' && <LivingWaterOverlay id={id} />}
       </div>
       <SkyFlightLayer id={id} />
       <div className={c.veil} />
-      <PartingLeafCurtain id={id} variant="hero" />
+      {coverOf(id) === 'curtain' ? (
+        <DrapeFrame />
+      ) : (
+        coverOf(id) !== 'gatefold' && <PartingLeafCurtain id={id} variant="hero" />
+      )}
       <PetalRainLayer id={id} />
     </div>
   );
@@ -190,6 +196,9 @@ type CoverProps = {
   locale: Locale;
   open: (quiet?: boolean) => void;
   sealRef: RefObject<HTMLButtonElement | null>;
+  cover: CoverKind;
+  /** The design draws its own first page: the cover lies over it and leaves once opened. */
+  overlay?: boolean;
 };
 
 /**
@@ -206,88 +215,111 @@ export function SceneCover({
   locale,
   open,
   sealRef,
+  cover,
+  overlay = false,
 }: CoverProps) {
   const t = words[locale];
   const opened = phase !== 'closed';
   const initials: [string, string] = [initial(names[0]), initial(names[1])];
+  if (overlay && phase === 'open') return null;
   return (
     <section
       key="folio"
       className={c.cover}
       data-phase={phase}
+      data-cover={cover}
+      data-overlay={overlay || undefined}
       aria-label={!opened ? t.personal : undefined}
       aria-labelledby={opened ? 'couple-names' : undefined}
     >
-      <div className={c.first} aria-hidden={!opened} inert={!opened}>
-        <div className={c.heroOpen}>
-          <span className={c.heroMonogram} aria-hidden="true">
-            <span>{initials[0]}</span>
-            <small>✦</small>
-            <span>{initials[1]}</span>
-          </span>
-          <p className={c.hosts}>{hosts}</p>
-          <h1
-            id="couple-names"
-            tabIndex={-1}
-            className={c.names}
-            data-long={Math.max(...names.map((name) => name.length)) > 14}
-          >
-            <span>{names[0]}</span>
-            <i aria-hidden="true">&amp;</i>
-            <span>{names[1]}</span>
-          </h1>
-          <p className={c.wedding}>{t.wedding}</p>
-          {recipient && <p className={c.greeting}>{recipient.greeting}</p>}
-          <div className={c.rule} aria-hidden="true">
-            <span />✦<span />
-          </div>
-          <p className={c.date}>{formatDate(date, locale)}</p>
-          {place.length <= 80 && <p className={c.place}>{place}</p>}
-        </div>
-        {opened && (
-          <a className={c.scroll} href="#welcome">
-            <span>{t.scroll}</span>
-            <span className={c.scrollLine} aria-hidden="true">
-              <i />
+      {!overlay && (
+        <div className={c.first} aria-hidden={!opened} inert={!opened}>
+          <div className={c.heroOpen}>
+            <span className={c.heroMonogram} aria-hidden="true">
+              <span>{initials[0]}</span>
+              <small>✦</small>
+              <span>{initials[1]}</span>
             </span>
-            <ArrowDown size={15} aria-hidden="true" />
-          </a>
-        )}
-      </div>
+            <p className={c.hosts}>{hosts}</p>
+            <h1
+              id="couple-names"
+              tabIndex={-1}
+              className={c.names}
+              data-long={Math.max(...names.map((name) => name.length)) > 14}
+            >
+              <span>{names[0]}</span>
+              <i aria-hidden="true">&amp;</i>
+              <span>{names[1]}</span>
+            </h1>
+            <p className={c.wedding}>{t.wedding}</p>
+            {recipient && <p className={c.greeting}>{recipient.greeting}</p>}
+            <div className={c.rule} aria-hidden="true">
+              <span />✦<span />
+            </div>
+            <p className={c.date}>{formatDate(date, locale)}</p>
+            {place.length <= 80 && <p className={c.place}>{place}</p>}
+          </div>
+          {opened && (
+            <a className={c.scroll} href="#welcome">
+              <span>{t.scroll}</span>
+              <span className={c.scrollLine} aria-hidden="true">
+                <i />
+              </span>
+              <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
       {phase !== 'open' && (
-        <div key="jacket" className={c.envelope} aria-label={t.personal}>
-          <div className={c.flapLeft} aria-hidden="true">
-            <i />
-          </div>
-          <div className={c.flapRight} aria-hidden="true">
-            <i />
-          </div>
-          <div className={c.address}>
-            <div className={c.addressPlaque}>
+        <div key="jacket" className={`${c.envelope} ${k.jacket}`} data-cover={cover} aria-label={t.personal}>
+          {cover === 'envelope' ? (
+            <>
+              <div className={`${c.flapLeft} ${k.flap}`} aria-hidden="true">
+                <i />
+              </div>
+              <div className={`${c.flapRight} ${k.flap}`} aria-hidden="true">
+                <i />
+              </div>
+              <div className={k.bloom} aria-hidden="true" />
+            </>
+          ) : (
+            <CoverArt kind={cover} />
+          )}
+          <div className={`${c.address} ${k.address}`}>
+            <div className={`${c.addressPlaque} ${k.plaque}`}>
               <span className={c.to}>{t.addressedTo}</span>
               <strong className={c.recipient}>{recipient?.name ?? t.forYou}</strong>
             </div>
             <button
               ref={sealRef}
-              className={c.seal}
+              className={`${c.seal} ${k.seal}`}
               onClick={() => open()}
               aria-disabled={phase === 'opening'}
               aria-label={t.open}
             >
-              <WaxSealCrest initials={initials} />
+              {cover === 'envelope' && <SealGlow />}
+              {cover === 'curtain' ? (
+                <LaceMedallion initials={initials} />
+              ) : cover === 'doors' ? (
+                <DoorRing />
+              ) : (
+                <WaxSealCrest initials={initials} />
+              )}
             </button>
-            <p className={c.hint} aria-live="polite">
-              {phase === 'opening' ? t.opening : t.open}
-            </p>
-            <p className={c.from}>
-              {t.fromCouple}
-              <span>
-                {names[0]} &amp; {names[1]}
-              </span>
-            </p>
-            <button className={c.quiet} onClick={() => open(true)}>
-              {phase === 'opening' ? t.finishOpening : t.openQuietly}
-            </button>
+            <div className={k.foot}>
+              <p className={c.hint} aria-live="polite">
+                {phase === 'opening' ? t.opening : t.open}
+              </p>
+              <p className={c.from}>
+                {t.fromCouple}
+                <span>
+                  {names[0]} &amp; {names[1]}
+                </span>
+              </p>
+              <button className={c.quiet} onClick={() => open(true)}>
+                {phase === 'opening' ? t.finishOpening : t.openQuietly}
+              </button>
+            </div>
           </div>
         </div>
       )}

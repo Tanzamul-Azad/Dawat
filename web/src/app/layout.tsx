@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fraunces, Instrument_Sans, Hind_Siliguri } from 'next/font/google';
+import { Amiri, Fraunces, Instrument_Sans, Hind_Siliguri, Jost } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 import './product-ui.css';
@@ -14,6 +14,9 @@ const display = Fraunces({
   variable: '--font-display',
 });
 const ui = Instrument_Sans({ subsets: ['latin'], variable: '--font-ui' });
+// Only the designs that use them download these (preload off).
+const arabic = Amiri({ subsets: ['arabic'], weight: '400', variable: '--font-arabic', preload: false });
+const light = Jost({ subsets: ['latin'], weight: ['300', '400'], variable: '--font-light', preload: false });
 const banglaUi = Hind_Siliguri({
   subsets: ['bengali'],
   weight: ['400', '500', '600'],
@@ -41,7 +44,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" className={`${display.variable} ${ui.variable} ${bangla.variable} ${banglaUi.variable}`}>
+    <html
+      lang="bn"
+      className={`${display.variable} ${ui.variable} ${bangla.variable} ${banglaUi.variable} ${arabic.variable} ${light.variable}`}
+    >
       <body>
         <ProductLocale>{children}</ProductLocale>
       </body>

@@ -54,7 +54,8 @@
   inset: 0 auto 0 50%;
   width: auto;
   max-width: none;
-  transform: translate3d(calc(-50% + (0.5 - var(--p)) * 26% + var(--cam-x)), var(--cam-y), 0) rotateX(var(--cam-tilt)) scale(var(--cam-s));
+  transform: translate3d(calc(-50% + (0.5 - var(--p)) * 26% + var(--cam-x)), var(--cam-y), 0)
+    rotateX(var(--cam-tilt)) scale(var(--cam-s));
 }
 
 .veil {
@@ -136,7 +137,11 @@
   position: absolute;
   height: auto;
   translate: -50% -50%;
-  transform: translate3d(calc(var(--p) * var(--c-drift, 16vw)), calc(var(--p) * var(--c-depth, -0.2) * 28vh), 0);
+  transform: translate3d(
+    calc(var(--p) * var(--c-drift, 16vw)),
+    calc(var(--p) * var(--c-depth, -0.2) * 28vh),
+    0
+  );
   filter: drop-shadow(0 10px 18px #1a222a24);
   will-change: transform;
 }
@@ -364,6 +369,7 @@
     curtainSway 6.2s ease-in-out infinite alternate running;
   animation-delay: calc(var(--part, 0) * -0.999s), calc(var(--i, 0) * -0.85s);
 }
+
 /* Hero entrance curtain: automatically sweeps open when the envelope opens so the painting is 100% visible! */
 .hCurtain .leaf {
   transform: var(--open);
@@ -371,14 +377,17 @@
     heroLeafUnveil 1650ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both,
     curtainSway 6.2s ease-in-out infinite alternate running;
 }
+
 .backdrop:has(~ .cover[data-phase='closed']) .hCurtain .leaf {
   animation: none;
   transform: var(--closed);
 }
+
 @keyframes heroLeafUnveil {
   0% {
     transform: var(--closed);
   }
+
   100% {
     transform: var(--open);
   }
@@ -429,7 +438,6 @@
   right: -12%;
   width: max(46vw, 34vh);
 }
-
 
 .lfPalmL {
   --closed: translate(-14%, 6%) scale(1.08);
@@ -529,7 +537,6 @@
 }
 
 @keyframes twinkle {
-
   0%,
   100% {
     opacity: 0.18;
@@ -642,6 +649,7 @@
 .heroOpen > * {
   margin: 0;
 }
+
 .cover[data-phase='opening'] .heroOpen > *,
 .cover[data-phase='open'] .heroOpen > * {
   animation: arrive 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -655,18 +663,23 @@
 .heroOpen > :nth-child(2) {
   --step: 1;
 }
+
 .heroOpen > :nth-child(3) {
   --step: 2;
 }
+
 .heroOpen > :nth-child(4) {
   --step: 3;
 }
+
 .heroOpen > :nth-child(5) {
   --step: 4;
 }
+
 .heroOpen > :nth-child(6) {
   --step: 5;
 }
+
 .heroOpen > :nth-child(n + 7) {
   --step: 6;
 }
@@ -733,11 +746,11 @@
   outline: none;
 }
 
-.names>span {
+.names > span {
   padding: 0.06em 0.14em;
 }
 
-.names>i {
+.names > i {
   font:
     italic 400 0.44em/1 var(--font-display),
     serif;
@@ -919,14 +932,18 @@
   bottom: 0;
   width: calc(100% / 0.503);
   background:
-    linear-gradient(to top right,
+    linear-gradient(
+      to top right,
       transparent calc(50% - 1px),
       var(--env-crease) 50%,
-      transparent calc(50% + 1px)),
-    linear-gradient(to bottom right,
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      to bottom right,
       transparent calc(50% - 1px),
       var(--env-crease) 50%,
-      transparent calc(50% + 1px)),
+      transparent calc(50% + 1px)
+    ),
     linear-gradient(to top right, #0000002b 50%, transparent 50%),
     linear-gradient(to bottom right, #ffffff14 50%, transparent 50%),
     url('/brand/botanical-gold-match.webp') left -60px top -40px / 320px no-repeat,
@@ -1042,8 +1059,7 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  filter:
-    drop-shadow(0 12px 22px #0000007a) drop-shadow(0 2px 4px #00000059);
+  filter: drop-shadow(0 12px 22px #0000007a) drop-shadow(0 2px 4px #00000059);
 }
 
 .waxSvg {
@@ -1099,7 +1115,6 @@
 }
 
 @keyframes breathe {
-
   0%,
   100% {
     scale: 1;
@@ -1322,7 +1337,6 @@
   rotate: 4deg;
 }
 
-
 .itinSvg {
   display: block;
   width: clamp(98px, 22vw, 128px);
@@ -1376,7 +1390,11 @@
   left: -5%;
   right: -5%;
   height: 38%;
-  background: radial-gradient(62% 100% at 50% 100%, color-mix(in srgb, var(--hero-soft) 28%, transparent), transparent 74%);
+  background: radial-gradient(
+    62% 100% at 50% 100%,
+    color-mix(in srgb, var(--hero-soft) 28%, transparent),
+    transparent 74%
+  );
 }
 
 .bandStage {
@@ -1552,7 +1570,11 @@
   left: -5%;
   right: -5%;
   height: 44%;
-  background: radial-gradient(60% 100% at 50% 100%, color-mix(in srgb, var(--hero-soft) 32%, transparent), transparent 74%);
+  background: radial-gradient(
+    60% 100% at 50% 100%,
+    color-mix(in srgb, var(--hero-soft) 32%, transparent),
+    transparent 74%
+  );
 }
 
 .sceneStage {
@@ -1604,7 +1626,6 @@
 
 /* ── 13. Reduced Motion Safeguards ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-
   .petalRain,
   .breeze,
   .skyFlight {
@@ -1639,4 +1660,27 @@
   .backdrop:after {
     display: none;
   }
+}
+/* The opened page arrives once each cover is out of the way (see scene-covers.module.css). */
+.cover[data-cover='envelope'][data-phase='opening'] .heroOpen {
+  --wait: 1350ms;
+}
+.cover[data-cover='gatefold'][data-phase='opening'] .heroOpen {
+  --wait: 2500ms;
+}
+.cover[data-cover='curtain'][data-phase='opening'] .heroOpen {
+  --wait: 2300ms;
+}
+.cover[data-cover='doors'][data-phase='opening'] .heroOpen {
+  --wait: 2000ms;
+}
+
+/* Designs with their own first page: the cover lies over it until opened. */
+.cover[data-overlay] {
+  position: fixed;
+  inset: 0;
+  /* under the music and language buttons (30), over the page */
+  z-index: 25;
+  min-height: 0;
+  height: 100lvh;
 }

@@ -1,9 +1,10 @@
-/** Designs on sale. Every one is a painted scene the invitation lives inside. */
-export const templateIds = ['garden', 'midnight', 'ivory', 'holud'] as const;
+/**
+ * Designs on sale. Every one is a painted scene the invitation lives inside.
+ * Ids are fixed by the database check constraint; `rose` and `jamdani` carry newer designs than their names suggest.
+ */
+export const templateIds = ['garden', 'rose', 'jamdani', 'midnight', 'ivory', 'holud'] as const;
 export type TemplateId = (typeof templateIds)[number];
-/** Retired designs may still be stored on older orders and drafts; they open in the closest current one. */
-const retired = { jamdani: 'ivory', rose: 'garden' } as const;
-export const storedTemplateIds = [...templateIds, 'jamdani', 'rose'] as const;
+export const storedTemplateIds = templateIds;
 export const templates = [
   {
     id: 'garden',
@@ -15,6 +16,28 @@ export const templates = [
     color: '#f6e7bd',
     paper: '#143b2e',
     art: '/artwork/scene-garden-card-640.webp',
+  },
+  {
+    id: 'rose',
+    name: 'গোলাপ দুয়ার',
+    en: 'Rose Gate',
+    tier: 'premium',
+    mood: 'ফিতে খুলে গোলাপের দুয়ার',
+    moodEn: 'A ribboned gate of roses',
+    color: '#7a1f2b',
+    paper: '#f4ece2',
+    art: '/artwork/jamdani-garden-v5-640.webp',
+  },
+  {
+    id: 'jamdani',
+    name: 'সবুজ পর্দা',
+    en: 'Sage Curtain',
+    tier: 'normal',
+    mood: 'পর্দা সরিয়ে বাগানের আসর',
+    moodEn: 'Curtains part on a garden',
+    color: '#4f5e3c',
+    paper: '#f5efe2',
+    art: '/artwork/scene-sage-640.webp',
   },
   {
     id: 'midnight',
@@ -51,8 +74,7 @@ export const templates = [
   },
 ] as const;
 export function findTemplate(value: unknown) {
-  const id = typeof value === 'string' && value in retired ? retired[value as keyof typeof retired] : value;
-  return templates.find((t) => t.id === id) ?? templates[0];
+  return templates.find((t) => t.id === value) ?? templates[0];
 }
 export const prices = { normal: 500, premium: 750, custom: 1500 } as const;
 /** Package names (owner decision B). Ids and prices above stay the same; only the labels people see change. */
