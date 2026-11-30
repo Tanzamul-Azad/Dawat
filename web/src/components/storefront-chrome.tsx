@@ -164,11 +164,47 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   );
 }
 
+const FOOTER_GALLERY = [
+  { href: '/demo/noor-mahal/', img: '/artwork/noor-mahal-closed-640.webp', labelBn: 'নূর মহল', labelEn: 'Noor Mahal' },
+  { href: '/demo/?template=garden', img: '/artwork/garden-courtyard-v2-640.webp', labelBn: 'মায়াবন', labelEn: 'Garden Vows' },
+  { href: '/demo/?template=rose', img: '/artwork/rose-doors-closed-v2-640.webp', labelBn: 'গোলাপ দুয়ার', labelEn: 'Rose Gate' },
+  { href: '/demo/?template=midnight', img: '/artwork/midnight-peacock-closed-v2-640.webp', labelBn: 'চাঁদের আলো', labelEn: 'Moonlit' },
+  { href: '/demo/?template=ivory', img: '/artwork/ivory-lotus-open-v2-640.webp', labelBn: 'শুভ্র', labelEn: 'Ivory' },
+  { href: '/demo/?template=holud', img: '/artwork/holud-marigold-open-v2-640.webp', labelBn: 'হলুদ সন্ধ্যা', labelEn: 'Golden Hour' },
+] as const;
+
 export function SiteFooter() {
   const { locale } = useProductLocale();
-  const t = (bn: string, en: string) => (locale === 'bn' ? bn : en);
+  const bn = locale === 'bn';
+  const t = (b: string, e: string) => (bn ? b : e);
   return (
     <footer className={s.footer}>
+      <div className={s.footerShowcase}>
+        <div className={s.footerShowcaseHead}>
+          <span className={s.footerEyebrow}>{t('দাওয়াত স্টুডিও · ঢাকা', 'DAWAT STUDIO · DHAKA')}</span>
+          <h3>
+            {t(
+              'বাংলার আভিজাত্যে সাজানো প্রতিটি বিয়ের গল্প, পৌঁছে যাক পৃথিবীর যেকোনো প্রান্তে।',
+              'Crafted with Bengali artistry in Dhaka, delivered in one tap to family worldwide.',
+            )}
+          </h3>
+        </div>
+        <div className={s.footerPics} aria-label={t('আমাদের নকশার ঝলক', 'Highlights from our designs')}>
+          {FOOTER_GALLERY.map((item) => (
+            <a key={item.href} href={item.href} className={s.footerPicCard}>
+              <img src={item.img} alt={bn ? item.labelBn : item.labelEn} loading="lazy" decoding="async" />
+              <span>{bn ? item.labelBn : item.labelEn}</span>
+            </a>
+          ))}
+        </div>
+        <div className={s.footerTrustRow}>
+          <span>{t('✓ এককালীন দাম, কোনো সাবস্ক্রিপশন নেই', '✓ One-time price, no subscription')}</span>
+          <span>{t('✓ শূন্য বিজ্ঞাপন ও শূন্য ট্র্যাকার', '✓ Zero ads & zero trackers')}</span>
+          <span>{t('✓ পাঠানোর পরও লাইভ এডিট করা যায়', '✓ Live edits even after sharing')}</span>
+          <span>{t('✓ প্রতিদিন সকাল ১০টা – রাত ১১টা সাপোর্ট', '✓ Daily human support · Dhaka')}</span>
+        </div>
+      </div>
+
       <div className={s.footerInner}>
         <div className={s.footerBrand}>
           <a className={s.brand} href="/" aria-label={t('Dawat — প্রথম পাতা', 'Dawat — home')}>
@@ -177,8 +213,8 @@ export function SiteFooter() {
           </a>
           <p>
             {t(
-              'বাংলার ঐতিহ্যে সাজানো ডিজিটাল বিয়ের আমন্ত্রণ।',
-              'Digital wedding invitations, made the Bengali way.',
+              'বাংলার ঐতিহ্যে সাজানো ডিজিটাল বিয়ের আমন্ত্রণ। প্রতিটি কার্ড তৈরি হয় যত্ন ও বিশ্বস্ততায়।',
+              'Digital wedding invitations, made the Bengali way — crafted with care and reliability.',
             )}
           </p>
           <a href={whatsappLink()} target="_blank" rel="noreferrer">
@@ -193,6 +229,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label={t('নকশা', 'Designs')}>
           <strong>{t('নকশা', 'Designs')}</strong>
+          <a href="/demo/noor-mahal/">{t('নূর মহল (সিনেমা ভিডিও)', 'Noor Mahal (Cinema Video)')}</a>
           <a href="/templates/">{t('সব নকশা', 'All designs')}</a>
           <a href="/pricing/">{t('দাম', 'Pricing')}</a>
         </nav>
@@ -215,13 +252,21 @@ export function SiteFooter() {
           <i aria-hidden="true" />
           {t('bKash-এ পেমেন্ট', 'Pay with bKash')}
         </span>
-        <span>
+        <span className={s.payChip}>
+          <i style={{ background: '#eb5e28' }} aria-hidden="true" />
+          {t('Nagad', 'Nagad')}
+        </span>
+        <span className={s.payChip}>
+          <i style={{ background: '#d4a64a' }} aria-hidden="true" />
+          {t('ব্যাংক ট্রান্সফার', 'Bank Transfer')}
+        </span>
+        <span className={s.payNote}>
           {t('প্রতিটি পেমেন্ট মানুষ দিয়ে মিলিয়ে দেখা হয়।', 'Every payment is checked by a person.')}
         </span>
       </div>
       <div className={s.footerBottom}>
         <span>{t('বাংলাদেশে তৈরি', 'Made in Bangladesh')}</span>
-        <span>© {new Date().getFullYear()} Dawat</span>
+        <span>© {new Date().getFullYear()} Dawat · Dhaka, Bangladesh</span>
       </div>
     </footer>
   );

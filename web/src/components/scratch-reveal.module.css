@@ -9,9 +9,56 @@
   --foil-ink: #2f3a22;
 }
 :global([data-template='rose']) .section {
-  --foil-light: #e9b6b9;
-  --foil-dark: #8c2a37;
-  --foil-ink: #4a0f18;
+  --foil-light: #f4d6d1;
+  --foil-dark: #a65c64;
+  --foil-ink: #4a1720;
+}
+:global([data-template='midnight']) .section {
+  --foil-light: #f2dc9b;
+  --foil-dark: #9c792d;
+  --foil-ink: #1b2848;
+}
+:global([data-template='ivory']) .section {
+  --foil-light: #f8e5d4;
+  --foil-dark: #c99878;
+  --foil-ink: #5a232b;
+}
+:global([data-template='holud']) .section {
+  --foil-light: #ffe28a;
+  --foil-dark: #c97d14;
+  --foil-ink: #521306;
+}
+
+/* 5 Distinct Scratch-to-Reveal Silhouettes (no two cards share the same shape!) */
+:global([data-template='garden']) .under,
+:global([data-template='garden']) .foil {
+  clip-path: none;
+  border-radius: 50% 50% 22px 22px / 36% 36% 22px 22px;
+}
+:global([data-template='midnight']) .heart {
+  width: 244px;
+  height: 244px;
+}
+:global([data-template='midnight']) .under,
+:global([data-template='midnight']) .foil {
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+:global([data-template='ivory']) .heart {
+  width: 240px;
+  height: 240px;
+}
+:global([data-template='ivory']) .under,
+:global([data-template='ivory']) .foil {
+  clip-path: none;
+  border-radius: 50%;
+}
+:global([data-template='holud']) .heart {
+  width: 248px;
+  height: 248px;
+}
+:global([data-template='holud']) .under,
+:global([data-template='holud']) .foil {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 .title {
   margin: 4px 0 18px !important;

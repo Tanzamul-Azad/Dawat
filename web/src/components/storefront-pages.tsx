@@ -69,8 +69,8 @@ export function PoliciesPage() {
             'terms',
             t('কী পাবেন', 'What you receive'),
             t(
-              'এটা ডিজিটাল বিয়ের আমন্ত্রণের সেবা। প্যাকেজে থাকে বেছে নেওয়া নকশা, নিজের তথ্য এডিট করার সুযোগ, সর্বোচ্চ পাঁচটি ছবি, অতিথির ব্যক্তিগত লিংক আর উত্তরের হিসাব। ছাপানো কার্ড আর নিজের ডোমেইন এতে নেই। WhatsApp-এ সম্পূর্ণ স্বয়ংক্রিয় বার্তাও নেই: আপনি নিজের WhatsApp থেকে পাঠান, আপনাকে শুধু Send চাপতে হয়। নিজের মতো নকশার কাজ আর কতবার বদলানো যাবে, তা অর্ডারে ঠিক করা হয়।',
-              'This is a digital wedding invitation service. A package includes your chosen design, editing your own details, up to five photos, personal guest links and reply tracking. Printed cards and custom domains are not included. Fully automatic WhatsApp messages are not included either: you send from your own WhatsApp and only press Send. The scope and number of changes for a custom design are agreed in your order.',
+              'এটা একবার পেমেন্টের ডিজিটাল বিয়ের আমন্ত্রণের সেবা — কোনো মাসিক সাবস্ক্রিপশন নেই। প্যাকেজে থাকে বেছে নেওয়া নকশা, পাঠানোর পরও নিজের তথ্য এডিট করার সুযোগ (আগের লিংকেই নতুন তথ্য দেখা যায়), সর্বোচ্চ পাঁচটি ছবি, অতিথির ব্যক্তিগত লিংক আর উত্তরের হিসাব। ছাপানো কার্ড আর নিজের ডোমেইন এতে নেই। WhatsApp-এ সম্পূর্ণ স্বয়ংক্রিয় বার্তাও নেই: আপনি নিজের WhatsApp থেকে পাঠান, আপনাকে শুধু Send চাপতে হয়। নিজের মতো নকশার কাজ আর কতবার বদলানো যাবে, তা অর্ডারে ঠিক করা হয়।',
+              'This is a one-time payment digital wedding invitation service with no monthly subscription. A package includes your chosen design, editing your own details even after sharing (the same link updates immediately), up to five photos, personal guest links and reply tracking. Printed cards and custom domains are not included. Fully automatic WhatsApp messages are not included either: you send from your own WhatsApp and only press Send. The scope and number of changes for a custom design are agreed in your order.',
             ),
           ],
           [
@@ -93,8 +93,8 @@ export function PoliciesPage() {
             'privacy',
             t('আপনার তথ্য', 'Your information'),
             t(
-              'সেবা দেওয়ার জন্য আমরা আপনার ইমেইল, অর্ডারের তথ্য, আমন্ত্রণের লেখা ও ছবি, অতিথির নাম আর তাঁদের উত্তর রাখি। অতিথির উত্তর, ব্যক্তিগত নোট আর শুভেচ্ছা সবার জন্য খোলা কোথাও দেখানো হয় না। অতিথির ফোন নম্বর শুধু আমন্ত্রণ পাঠানোর জন্য রাখা হয় আর অতিথির পাতায় দেখানো হয় না। আমন্ত্রণের মেয়াদ শেষের ৩০ দিন পরে এই ফোন নম্বর মুছে ফেলা হয়। লগইন আর ভাষা মনে রাখার জন্য শুধু দরকারি কুকি ব্যবহার হয়। এই সাইটে বিজ্ঞাপনের ট্র্যাকিং নেই।',
-              'To provide the service we keep your email, order details, invitation text and photos, guest names and their replies. Guest replies, private notes and wishes are never shown publicly. A guest’s phone number is kept only to send the invitation and is never shown on the guest’s page. This phone number is deleted 30 days after the invitation expires. Only essential cookies are used, for login and language. There is no advertising tracking on this site.',
+              'সেবা দেওয়ার জন্য আমরা আপনার ইমেইল, অর্ডারের তথ্য, আমন্ত্রণের লেখা ও ছবি, অতিথির নাম আর তাঁদের উত্তর রাখি। অতিথির উত্তর, ব্যক্তিগত নোট আর শুভেচ্ছা সবার জন্য খোলা কোথাও দেখানো হয় না। অতিথির ফোন নম্বর শুধু আমন্ত্রণ পাঠানোর জন্য রাখা হয় আর অতিথির পাতায় দেখানো হয় না। আমন্ত্রণের মেয়াদ শেষের ৩০ দিন পরে এই ফোন নম্বর মুছে ফেলা হয়। লগইন আর ভাষা মনে রাখার জন্য শুধু দরকারি কুকি ব্যবহার হয়। এই সাইটে ও অতিথির আমন্ত্রণ পাতায় কোনো বিজ্ঞাপনের ট্র্যাকিং বা পিক্সেল নেই।',
+              'To provide the service we keep your email, order details, invitation text and photos, guest names and their replies. Guest replies, private notes and wishes are never shown publicly. A guest’s phone number is kept only to send the invitation and is never shown on the guest’s page. This phone number is deleted 30 days after the invitation expires. Only essential cookies are used, for login and language. There is no advertising tracking or ad pixels on this site or on your guests’ invitations.',
             ),
           ],
           [

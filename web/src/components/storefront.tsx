@@ -1,8 +1,9 @@
 'use client';
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Check, Eye } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Check, Eye, Maximize2, Play, X } from 'lucide-react';
 import { useProductLocale } from './production/product-locale';
 import { templates, prices, whatsappLink, packageName } from '@/features/production/catalog';
+import { openingLabel } from '@/features/invitation/scene-art';
 import { taka } from '@/features/production/money';
 import s from './storefront.module.css';
 import x from './storefront-sections.module.css';
@@ -13,6 +14,12 @@ import { StorefrontFrame } from './storefront-chrome';
 import { CornerOrnaments } from './storefront-ornaments';
 import { FAQ } from './storefront-trust';
 import { NAME_LIMIT, withNames, type CoupleNames } from './storefront-names';
+import {
+  CinemaPreviewModal,
+  LivePhoneIframe,
+  buildDemoPreviewUrl,
+  useExclusivePreview,
+} from './storefront-preview';
 
 export { StorefrontFrame, FAQ };
 
@@ -31,7 +38,10 @@ export function TemplateCard({
 }) {
   const { locale } = useProductLocale();
   const bn = locale === 'bn';
+  const [inlineLive, setInlineLive] = useExclusivePreview(`card-${template.id}`);
+  const [cinemaOpen, setCinemaOpen] = useState(false);
   const demoHref = `/demo/?template=${template.id}`;
+  const livePreviewSrc = buildDemoPreviewUrl(template.id, locale, names, true);
   const tilt = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = event.currentTarget.getBoundingClientRect();
@@ -53,49 +63,108 @@ export function TemplateCard({
       layout="position"
       initial={false}
       // StorefrontFrame's MotionConfig drops these for reduced motion, identically on server and client.
-      whileHover={{ y: -5 }}
-      whileTap={{ scale: 0.99 }}
+      whileHover={inlineLive ? undefined : { y: -5 }}
+      whileTap={inlineLive ? undefined : { scale: 0.99 }}
     >
-      <a
-        href={demoHref}
-        onPointerMove={tilt}
-        onPointerLeave={level}
-        className={`${s.templateArt} ${s[template.id] ?? ''}`}
-        style={{ '--card-ink': template.color, '--card-paper': template.paper } as CSSProperties}
-        aria-label={`${bn ? 'লাইভ নমুনা খুলুন' : 'Open live sample'} · ${label}`}
-      >
-        {template.art && (
-          <img
-            className={s.artBg}
-            src={template.art}
-            width={640}
-            height={960}
-            alt=""
-            loading={selected ? 'eager' : 'lazy'}
-            decoding="async"
-          />
+      <div className={s.templateArtWrap}>
+        {inlineLive ? (
+          <div className={`${s.templateArt} ${s.templateArtLive}`}>
+            <LivePhoneIframe
+              src={livePreviewSrc}
+              title={label}
+              autoOpen={true}
+              silent={true}
+              onOutOfView={() => setInlineLive(false)}
+            />
+            <button
+              type="button"
+              className={s.closeInlineBtn}
+              onClick={() => setInlineLive(false)}
+              aria-label={bn ? 'প্রিভিউ বন্ধ করুন' : 'Close inline preview'}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        ) : (
+          <a
+            href={demoHref}
+            onPointerMove={tilt}
+            onPointerLeave={level}
+            className={`${s.templateArt} ${s[template.id] ?? ''}`}
+            style={{ '--card-ink': template.color, '--card-paper': template.paper } as CSSProperties}
+            aria-label={`${bn ? 'লাইভ নমুনা খুলুন' : 'Open live sample'} · ${label}`}
+          >
+            {template.art && (
+              <img
+                className={s.artBg}
+                src={template.art}
+                width={640}
+                height={960}
+                alt=""
+                loading={selected ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            )}
+            {template.openArt && template.openArt !== template.art && (
+              <img
+                className={s.artOpen}
+                src={template.openArt}
+                width={640}
+                height={960}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <span className={s.cardMotes} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className={template.tier === 'premium' ? s.tierBadge : `${s.tierBadge} ${s.tierClassic}`}>
+              {packageName(template.tier, locale)}
+            </span>
+            <span className={s.sampleChip} aria-hidden="true">
+              <Eye size={13} />
+              {bn ? 'লাইভ নমুনা' : 'Live sample'}
+            </span>
+            <div className={s.cardFrame}>
+              <small>{bn ? 'শুভ বিবাহ' : 'THE WEDDING OF'}</small>
+              <strong>
+                {names.first || (bn ? 'মেহরিন' : 'Mehrin')}
+                <i>&amp;</i>
+                {names.second || (bn ? 'আরিব' : 'Arib')}
+              </strong>
+            </div>
+          </a>
         )}
-        <span className={s.cardMotes} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
-        <span className={template.tier === 'premium' ? s.tierBadge : `${s.tierBadge} ${s.tierClassic}`}>
-          {packageName(template.tier, locale)}
-        </span>
-        <span className={s.sampleChip} aria-hidden="true">
-          <Eye size={13} />
-          {bn ? 'লাইভ নমুনা' : 'Live sample'}
-        </span>
-        <div className={s.cardFrame}>
-          <small>{bn ? 'শুভ বিবাহ' : 'THE WEDDING OF'}</small>
-          <strong>
-            {names.first || (bn ? 'মেহরিন' : 'Mehrin')}
-            <i>&amp;</i>
-            {names.second || (bn ? 'আরিব' : 'Arib')}
-          </strong>
+        <div className={s.previewOverlayBar}>
+          <button
+            type="button"
+            className={s.tryLiveChip}
+            onClick={() => setInlineLive(!inlineLive)}
+            aria-pressed={inlineLive}
+          >
+            <Play size={11} fill="currentColor" aria-hidden="true" />
+            {inlineLive
+              ? bn
+                ? 'বন্ধ করুন'
+                : 'Stop'
+              : bn
+                ? 'এখানেই খুলে দেখুন'
+                : 'Tap to try live'}
+          </button>
+          <button
+            type="button"
+            className={s.expandCardBtn}
+            onClick={() => setCinemaOpen(true)}
+            aria-label={bn ? `${label} পুরো স্ক্রিনে দেখুন` : `Full-screen preview of ${label}`}
+            title={bn ? 'পুরো স্ক্রিনে দেখুন' : 'Full-screen preview'}
+          >
+            <Maximize2 size={13} />
+          </button>
         </div>
-      </a>
+      </div>
       <div className={s.cardTitle}>
         <h3>{label}</h3>
         <strong>{taka(prices[template.tier], locale)}</strong>
@@ -106,6 +175,9 @@ export function TemplateCard({
           <i style={{ background: template.paper }} />
           <i style={{ background: template.color }} />
         </span>
+      </p>
+      <p className={s.openingTag}>
+        <span>{bn ? 'খোলার ধরন:' : 'Opening:'}</span> {openingLabel(template.id, locale)}
       </p>
       <div className={s.cardButtons}>
         {selected ? (
@@ -118,6 +190,13 @@ export function TemplateCard({
           </a>
         )}
       </div>
+      {cinemaOpen && (
+        <CinemaPreviewModal
+          template={template}
+          initialNames={names}
+          onClose={() => setCinemaOpen(false)}
+        />
+      )}
     </motion.article>
   );
 }

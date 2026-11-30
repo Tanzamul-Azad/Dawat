@@ -1,0 +1,1112 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Noor Mahal (নূর মহল) — Flagship Cinema Video Wedding Invitation
+   Deep royal obsidian-emerald & 24k champagne gold · Editorial couture layout
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.root {
+  --nm-bg: #071614;
+  --nm-surface: #0b221ee6;
+  --nm-glass: rgb(7 24 21 / 0.62);
+  --nm-ink: #fdf6e8;
+  --nm-soft: #e6cb8e;
+  --nm-gold: #d9b25f;
+  --nm-gold-hi: #f8e5b4;
+  --nm-muted: rgb(253 246 232 / 0.76);
+  --nm-line: rgb(226 194 126 / 0.34);
+  --nm-line-strong: rgb(238 208 142 / 0.62);
+
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  min-height: 100svh;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--nm-bg);
+  color: var(--nm-ink);
+  box-shadow: 0 0 0 100vmax #040d0c;
+  font: 15.5px/1.8 var(--font-ui), var(--font-bangla-ui), sans-serif;
+}
+
+.root[lang='bn'] {
+  font: 16.5px/1.92 var(--font-bangla-ui), sans-serif;
+}
+
+/* ── Sticky Full-Bleed Living Video Backdrop ──────────────────────────── */
+.videoStage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: min(100%, 620px);
+  height: 100lvh;
+  margin-inline: auto;
+  overflow: hidden;
+  background: #061311;
+  pointer-events: none;
+}
+
+.videoLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 720ms ease;
+}
+
+.videoHidden {
+  opacity: 0;
+}
+
+.videoVeil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(88% 72% at 50% 42%, transparent 32%, rgb(4 14 13 / 0.52) 100%),
+    linear-gradient(180deg, rgb(5 17 15 / 0.56) 0%, transparent 24%, transparent 66%, rgb(4 14 13 / 0.88) 100%);
+  transition: opacity 700ms ease;
+}
+
+.root[data-phase='closed'] .videoVeil {
+  opacity: 0.45;
+}
+
+/* ── Floating Top Controls Bar ────────────────────────────────────────── */
+.topBar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(calc(100% - 24px), 596px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.songPill,
+.controlsPill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(6 20 18 / 0.72);
+  border: 1px solid var(--nm-line);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+  box-shadow: 0 10px 26px -10px rgb(0 0 0 / 0.65);
+  color: var(--nm-ink);
+}
+
+.songPill {
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  color: var(--nm-soft) !important;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.songPill:hover {
+  border-color: var(--nm-gold-hi);
+  background: rgb(11 33 29 / 0.88);
+}
+
+.eqBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.eqBars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--nm-gold-hi);
+}
+
+.eqPlaying i:nth-child(1) {
+  animation: nmEq 0.75s ease-in-out infinite alternate;
+}
+.eqPlaying i:nth-child(2) {
+  animation: nmEq 0.58s ease-in-out 0.16s infinite alternate;
+}
+.eqPlaying i:nth-child(3) {
+  animation: nmEq 0.82s ease-in-out 0.28s infinite alternate;
+}
+
+@keyframes nmEq {
+  0% {
+    height: 3px;
+  }
+  100% {
+    height: 11px;
+  }
+}
+
+.controlsPill {
+  padding: 3px;
+  gap: 2px;
+}
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nm-ink) !important;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.iconBtn:hover {
+  background: rgb(255 245 224 / 0.14);
+}
+
+.langToggle {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.langToggle button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(253 246 232 / 0.72) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.langToggle button[aria-pressed='true'] {
+  background: var(--nm-gold-hi);
+  color: #16231e !important;
+}
+
+/* ── Scene 0: Closed Cinema Cover Overlay ─────────────────────────────── */
+.coverStage {
+  position: relative;
+  z-index: 10;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(68px, 11svh, 96px) 22px clamp(36px, 6.5svh, 58px);
+  text-align: center;
+  transition: opacity 650ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coverFading {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.coverTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bismillah {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--nm-gold-hi);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.85);
+}
+
+.coverEyebrow {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-line);
+  background: rgb(6 22 19 / 0.56);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nm-soft);
+}
+
+.root[lang='bn'] .coverEyebrow {
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+
+/* Sculpted 24k Gold Royal Monogram Seal right over the door clasp */
+.sealBtn {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 1.5px solid var(--nm-gold-hi);
+  background:
+    radial-gradient(circle at 34% 28%, #f8e4ae 0%, #c89b44 42%, #755218 82%, #3f290a 100%);
+  box-shadow:
+    0 0 0 8px rgb(240 206 132 / 0.14),
+    0 0 46px rgb(246 210 124 / 0.45),
+    inset 0 2px 6px rgb(255 250 232 / 0.72),
+    inset 0 -4px 10px rgb(42 25 5 / 0.65);
+  color: #261604 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+  animation: nmSealFloat 3.4s ease-in-out infinite;
+}
+
+.sealBtn::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px dashed rgb(48 28 5 / 0.42);
+  pointer-events: none;
+}
+
+.sealBtn::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgb(244 217 154 / 0.48);
+  animation: nmSealPulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.sealBtn:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 12px rgb(240 206 132 / 0.22),
+    0 0 64px rgb(250 218 140 / 0.68),
+    inset 0 2px 6px rgb(255 250 232 / 0.8);
+}
+
+.sealMono {
+  font: 600 28px/1 var(--font-display), var(--font-bangla), serif;
+  letter-spacing: 0.06em;
+  color: #241404;
+}
+
+.sealHint {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3a2308;
+}
+
+.root[lang='bn'] .sealHint {
+  letter-spacing: 0.02em;
+  font-size: 11px;
+}
+
+@keyframes nmSealFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes nmSealPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+.coverFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.coverCouple {
+  margin: 0;
+  font: 500 clamp(26px, 7.5vw, 38px) / 1.15 var(--font-bangla), var(--font-display), serif;
+  color: var(--nm-ink);
+  text-shadow: 0 4px 20px rgb(0 0 0 / 0.85);
+}
+
+.coverTapRibbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-line-strong);
+  background: rgb(6 22 19 / 0.76);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--nm-gold-hi) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -8px rgb(0 0 0 / 0.75);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.coverTapRibbon:hover {
+  transform: translateY(-2px);
+  background: rgb(14 44 38 / 0.9);
+}
+
+/* ── Opening Cinema Curtain Status ────────────────────────────────────── */
+.openingBanner {
+  position: fixed;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgb(6 22 19 / 0.7);
+  border: 1px solid var(--nm-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--nm-gold-hi);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  animation: nmFadeUp 700ms ease both;
+}
+
+/* ── Act I: Living Video Hero with Hairline Mughal Arch Crest ─────────── */
+.storyFlow {
+  position: relative;
+  z-index: 5;
+  animation: nmFadeIn 1050ms ease both;
+}
+
+.heroAct {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(74px, 11svh, 108px) 22px clamp(42px, 7svh, 64px);
+  text-align: center;
+}
+
+.archCrest {
+  position: relative;
+  width: min(100%, 420px);
+  padding: clamp(34px, 7vw, 48px) clamp(20px, 5vw, 34px) clamp(28px, 6vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(closest-side, rgb(6 22 19 / 0.56), transparent 88%);
+}
+
+.archSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.heroMeta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--nm-soft);
+  margin: 0 0 12px;
+}
+
+.root[lang='bn'] .heroMeta {
+  letter-spacing: 0.04em;
+  font-size: 13.5px;
+}
+
+.heroNames {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 400 clamp(48px, 14vw, 76px) / 1.08 'Dawat Wedding Script', var(--font-display), serif;
+  background: linear-gradient(120deg, #fff9ea 0%, #f2d590 42%, #fff8e4 62%, #d8ac52 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.72));
+  animation: nmFoilShimmer 6.5s linear infinite;
+}
+
+.root[lang='bn'] .heroNames {
+  font: 400 clamp(40px, 12vw, 66px) / 1.28 'Dawat Wedding Bangla', var(--font-bangla), serif;
+}
+
+.heroNames i {
+  font: italic 400 0.44em/1 var(--font-display), serif;
+  color: var(--nm-soft);
+  -webkit-text-fill-color: var(--nm-soft);
+  margin-block: 4px;
+}
+
+@keyframes nmFoilShimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+
+.heroDateLine {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--nm-line);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--nm-ink);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.85);
+}
+
+.root[lang='bn'] .heroDateLine {
+  letter-spacing: 0.02em;
+  font-size: 14.5px;
+}
+
+.heroVenueSub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--nm-soft);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.85);
+}
+
+.scrollFilament {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--nm-gold-hi);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.9);
+}
+
+.root[lang='bn'] .scrollFilament {
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+
+.scrollFilament i {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--nm-gold-hi), transparent);
+  animation: nmFilament 1.9s ease-in-out infinite;
+}
+
+@keyframes nmFilament {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ── Shared Editorial Chapter Container ───────────────────────────────── */
+.chapter {
+  position: relative;
+  padding: clamp(44px, 8svh, 74px) clamp(20px, 6vw, 44px);
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgb(6 20 18 / 0.16) 0%,
+    rgb(6 20 18 / 0.78) 18%,
+    rgb(6 20 18 / 0.82) 82%,
+    rgb(6 20 18 / 0.18) 100%
+  );
+}
+
+.chapterNum {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--nm-gold);
+  margin-bottom: 10px;
+}
+
+.chapterTitle {
+  margin: 0 0 14px;
+  font: 500 clamp(26px, 7vw, 38px) / 1.24 var(--font-bangla), var(--font-display), serif;
+  color: var(--nm-ink);
+}
+
+.chapterTitle em {
+  color: var(--nm-gold-hi);
+  font-style: italic;
+}
+
+.gildedRule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto 24px;
+  color: var(--nm-gold);
+  font-size: 12px;
+}
+
+.gildedRule span {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--nm-gold), transparent);
+}
+
+/* ── Act II: Two Families Lineage Split ───────────────────────────────── */
+.familiesGrid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  max-width: 490px;
+  margin: 18px auto 26px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: var(--nm-glass);
+  border: 1px solid var(--nm-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.familyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.familyCol small {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nm-gold);
+}
+
+.familyCol strong {
+  font: 500 17px/1.35 var(--font-bangla), var(--font-display), serif;
+  color: var(--nm-ink);
+}
+
+.familyCol span {
+  font-size: 12.5px;
+  color: var(--nm-muted);
+}
+
+.familyDivider {
+  width: 1px;
+  height: 76px;
+  background: linear-gradient(180deg, transparent, var(--nm-gold), transparent);
+}
+
+.blessingQuote {
+  max-width: 42ch;
+  margin: 0 auto;
+  font: italic 400 16.5px/1.85 var(--font-display), var(--font-bangla), serif;
+  color: var(--nm-ink);
+}
+
+/* ── Act III: Interactive Foil Scratch + Architectural Chronograph ────── */
+.scratchCard {
+  max-width: 340px;
+  margin: 14px auto 28px;
+  padding: 22px 20px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(224 188 110 / 0.18), transparent 65%),
+    var(--nm-glass);
+  border: 1px solid var(--nm-line-strong);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.scratchDiscWrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 14px auto 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--nm-gold-hi);
+  background: radial-gradient(circle, #10322b, #071916);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px rgb(217 178 95 / 0.12),
+    inset 0 0 24px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.scratchReveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px;
+}
+
+.scratchReveal small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nm-soft);
+}
+
+.scratchReveal strong {
+  font: 500 34px/1.1 var(--font-display), var(--font-bangla), serif;
+  color: var(--nm-gold-hi);
+}
+
+.scratchReveal span {
+  font-size: 13px;
+  color: var(--nm-ink);
+}
+
+.foilOverlay {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #fae8b8 0%, #cfa14c 44%, #875e1c 88%, #54370b 100%);
+  color: #271705 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: opacity 720ms ease, transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.foilOverlay strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.foilOverlay small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.foilCleared {
+  opacity: 0;
+  transform: scale(1.22);
+  pointer-events: none;
+}
+
+.clockGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.clockCell {
+  padding: 14px 6px;
+  border-radius: 14px;
+  background: var(--nm-glass);
+  border: 1px solid var(--nm-line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.clockCell strong {
+  display: block;
+  font: 500 clamp(24px, 6.5vw, 32px) / 1.1 var(--font-display), var(--font-bangla), serif;
+  color: var(--nm-gold-hi);
+}
+
+.clockCell span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--nm-muted);
+}
+
+/* ── Act IV: Curated Ceremony Timeline with Dress Code Swatches ───────── */
+.timeline {
+  position: relative;
+  max-width: 480px;
+  margin: 22px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 19px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--nm-gold), var(--nm-gold), transparent);
+}
+
+.eventCard {
+  position: relative;
+  margin-left: 42px;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  background: var(--nm-glass);
+  border: 1px solid var(--nm-line);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.eventDot {
+  position: absolute;
+  top: 22px;
+  left: -30px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--nm-gold-hi);
+  border: 3px solid #071916;
+  box-shadow: 0 0 14px rgb(244 212 134 / 0.7);
+}
+
+.eventTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.eventDateChip {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--nm-gold-hi);
+}
+
+.eventTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--nm-muted);
+}
+
+.eventCard h3 {
+  margin: 6px 0 4px;
+  font: 500 22px/1.28 var(--font-bangla), var(--font-display), serif;
+  color: var(--nm-ink);
+}
+
+.eventVenue {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--nm-muted);
+}
+
+.dressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgb(255 247 228 / 0.06);
+  border: 1px solid rgb(226 194 126 / 0.18);
+  font-size: 12px;
+  color: var(--nm-soft);
+}
+
+.swatches {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.swatches i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.45);
+}
+
+.eventBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goldPill,
+.ghostPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.goldPill {
+  background: var(--nm-gold-hi);
+  color: #13211d !important;
+  border: 1px solid var(--nm-gold-hi);
+}
+
+.ghostPill {
+  background: rgb(6 20 18 / 0.55);
+  color: var(--nm-ink) !important;
+  border: 1px solid var(--nm-line);
+}
+
+.goldPill:hover,
+.ghostPill:hover {
+  transform: translateY(-1px);
+}
+
+/* ── Act V: Lookbook Strip & Interactive RSVP ─────────────────────────── */
+.galleryStrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
+  margin: 18px auto 0;
+}
+
+.galleryFrame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nm-line);
+  background: #0a201c;
+}
+
+.galleryFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rsvpBox {
+  max-width: 460px;
+  margin: 16px auto 0;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--nm-glass);
+  border: 1px solid var(--nm-line-strong);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-align: left;
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 12.5px;
+  color: var(--nm-soft);
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-line);
+  background: rgb(4 16 14 / 0.72);
+  color: var(--nm-ink);
+  font-size: 14px;
+}
+
+.choiceRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choiceBtn {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-line);
+  background: rgb(4 16 14 / 0.56);
+  color: var(--nm-ink) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choiceActive {
+  background: var(--nm-gold-hi);
+  border-color: var(--nm-gold-hi);
+  color: #13211d !important;
+}
+
+.submitBtn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg, #f6e1a8, #d4a64a);
+  color: #1b1204 !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgb(212 166 74 / 0.65);
+}
+
+.receipt {
+  text-align: center;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.receiptSeal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f8e5b2, #c7983e);
+  color: #1f1303;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 32px rgb(245 215 142 / 0.5);
+}
+
+.receipt h3 {
+  margin: 0;
+  font: 500 22px/1.3 var(--font-bangla), var(--font-display), serif;
+  color: var(--nm-gold-hi);
+}
+
+.receipt p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--nm-muted);
+}
+
+/* ── Act VI: Farewell Crest ───────────────────────────────────────────── */
+.farewell {
+  position: relative;
+  padding: 58px 22px 84px;
+  text-align: center;
+  background: linear-gradient(180deg, rgb(6 20 18 / 0.2), rgb(4 14 13 / 0.94) 45%);
+}
+
+.farewellNames {
+  margin: 8px 0 10px;
+  font: 400 clamp(38px, 11vw, 56px) / 1.2 'Dawat Wedding Script', var(--font-bangla), serif;
+  color: var(--nm-gold-hi);
+}
+
+.root[lang='bn'] .farewellNames {
+  font: 400 clamp(34px, 10vw, 50px) / 1.32 'Dawat Wedding Bangla', var(--font-bangla), serif;
+}
+
+.replayCinemaBtn {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-line-strong);
+  background: rgb(8 28 24 / 0.72);
+  color: var(--nm-gold-hi) !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.replayCinemaBtn:hover {
+  background: rgb(14 44 38 / 0.92);
+}
+
+.musicCredit {
+  margin-top: 22px;
+  font-size: 11.5px;
+  color: rgb(253 246 232 / 0.56);
+}
+
+@keyframes nmFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nmFadeUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+}
+
+@media (max-width: 440px) {
+  .familiesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .familyDivider {
+    width: 84px;
+    height: 1px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sealBtn,
+  .sealBtn::after,
+  .heroNames,
+  .scrollFilament i,
+  .eqPlaying i {
+    animation: none !important;
+  }
+}

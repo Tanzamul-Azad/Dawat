@@ -3,12 +3,20 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { formatDate, words, type Locale } from '@/features/invitation/content';
 import type { TemplateId } from '@/features/production/catalog';
-import { coverOf, scenePainting, type CoverKind } from '@/features/invitation/scene-art';
-import { CoverArt, DoorRing, DrapeFrame, LaceMedallion, SealGlow } from './scene-covers';
+import { coverOf, coverPlateOf, scenePainting, sceneVideoOf, type CoverKind } from '@/features/invitation/scene-art';
+import {
+  CoverArt,
+  DoorRing,
+  DrapeFrame,
+  LaceMedallion,
+  MandalaSeal,
+  PearlBotanicalSeal,
+  SealGlow,
+  ZardoziMedallion,
+} from './scene-covers';
 import k from './scene-covers.module.css';
 import {
   LivingWaterOverlay,
-  PartingLeafCurtain,
   PetalRainLayer,
   SkyFlightLayer,
   WaxSealCrest,
@@ -70,9 +78,41 @@ function initial(name: string) {
  * wing-flapping bird flocks, drifting clouds, parting botanical leaf curtains, parallax ivory mural,
  * and 3D tumbling petal rain.
  */
-export function SceneBackdrop({ id }: { id: TemplateId }) {
+export function SceneBackdrop({
+  id,
+  phase = 'open',
+}: {
+  id: TemplateId;
+  phase?: 'closed' | 'opening' | 'open';
+}) {
   const layer = useRef<HTMLDivElement>(null);
+  const openVid = useRef<HTMLVideoElement>(null);
+  const ambVid = useRef<HTMLVideoElement>(null);
   const art = scenePainting(id);
+  const video = sceneVideoOf(id);
+
+  useEffect(() => {
+    if (!video) return;
+    const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (quiet) return;
+    if (phase === 'opening') {
+      const ov = openVid.current;
+      if (ov) {
+        ov.currentTime = 0;
+        ov.play?.()?.catch?.(() => {});
+      }
+    } else if (phase === 'open') {
+      const av = ambVid.current;
+      if (av) {
+        av.currentTime = 0;
+        av.play?.()?.catch?.(() => {});
+      }
+    } else {
+      openVid.current?.pause?.();
+      if (openVid.current) openVid.current.currentTime = 0;
+      ambVid.current?.pause?.();
+    }
+  }, [phase, video]);
   useEffect(() => {
     const element = layer.current;
     if (!element) return;
@@ -158,7 +198,15 @@ export function SceneBackdrop({ id }: { id: TemplateId }) {
     };
   }, []);
   return (
-    <div ref={layer} className={c.backdrop} data-wide={art.wide} data-air={air[id]} aria-hidden="true">
+    <div
+      ref={layer}
+      className={c.backdrop}
+      data-wide={art.wide}
+      data-air={air[id]}
+      data-cinema={video ? 'true' : undefined}
+      data-phase={phase}
+      aria-hidden="true"
+    >
       <div className={c.painting}>
         <img
           src={art.src}
@@ -171,22 +219,42 @@ export function SceneBackdrop({ id }: { id: TemplateId }) {
             event.currentTarget.style.visibility = 'hidden';
           }}
         />
-        {/* The ripples are placed for the palace, lake and night paintings only. */}
-        {id !== 'rose' && id !== 'jamdani' && <LivingWaterOverlay id={id} />}
+        {video && (
+          <>
+            <video
+              ref={ambVid}
+              className={`${c.cinemaVideo} ${phase === 'open' ? c.cinemaVisible : ''}`}
+              src={video.ambient}
+              poster={video.openPoster}
+              muted
+              loop
+              playsInline
+              preload="none"
+            />
+            <video
+              ref={openVid}
+              className={`${c.cinemaVideo} ${phase !== 'open' ? c.cinemaVisible : ''}`}
+              src={video.opening}
+              poster={video.closedPoster}
+              muted
+              playsInline
+              preload="metadata"
+            />
+          </>
+        )}
+        {/* Subtle water shimmer on the candlelit marble courtyard and lotus pool only. */}
+        {!video && (id === 'garden' || id === 'ivory') && <LivingWaterOverlay id={id} />}
       </div>
-      <SkyFlightLayer id={id} />
+      {!video && (id === 'garden' || id === 'ivory') && <SkyFlightLayer id={id} />}
       <div className={c.veil} />
-      {coverOf(id) === 'curtain' ? (
-        <DrapeFrame />
-      ) : (
-        coverOf(id) !== 'gatefold' && <PartingLeafCurtain id={id} variant="hero" />
-      )}
-      <PetalRainLayer id={id} />
+      {coverOf(id) === 'curtain' && <DrapeFrame />}
+      {!video && <PetalRainLayer id={id} />}
     </div>
   );
 }
 
 type CoverProps = {
+  templateId: TemplateId;
   phase: 'closed' | 'opening' | 'open';
   names: [string, string];
   hosts: string;
@@ -202,10 +270,11 @@ type CoverProps = {
 };
 
 /**
- * The sealed 3D damask envelope with gravity-dropping wax seal, opening directly onto the
- * full-bleed living painting with blended editorial typography (no blocking card box).
+ * Photorealistic 3D split-door, velvet envelope & lotus-arch cover opening directly onto
+ * the full-bleed luxury artwork plate with precision-positioned editorial typography.
  */
 export function SceneCover({
+  templateId,
   phase,
   names,
   hosts,
@@ -221,6 +290,8 @@ export function SceneCover({
   const t = words[locale];
   const opened = phase !== 'closed';
   const initials: [string, string] = [initial(names[0]), initial(names[1])];
+  const plateSrc = coverPlateOf(templateId);
+  const hasCinema = !!sceneVideoOf(templateId);
   if (overlay && phase === 'open') return null;
   return (
     <section
@@ -228,6 +299,8 @@ export function SceneCover({
       className={c.cover}
       data-phase={phase}
       data-cover={cover}
+      data-template={templateId}
+      data-cinema={hasCinema ? 'true' : undefined}
       data-overlay={overlay || undefined}
       aria-label={!opened ? t.personal : undefined}
       aria-labelledby={opened ? 'couple-names' : undefined}
@@ -283,7 +356,7 @@ export function SceneCover({
               <div className={k.bloom} aria-hidden="true" />
             </>
           ) : (
-            <CoverArt kind={cover} />
+            <CoverArt kind={cover} plateSrc={plateSrc} />
           )}
           <div className={`${c.address} ${k.address}`}>
             <div className={`${c.addressPlaque} ${k.plaque}`}>
@@ -297,11 +370,17 @@ export function SceneCover({
               aria-disabled={phase === 'opening'}
               aria-label={t.open}
             >
-              {cover === 'envelope' && <SealGlow />}
+              {(cover === 'envelope' || cover === 'peacock' || cover === 'zardozi') && <SealGlow />}
               {cover === 'curtain' ? (
                 <LaceMedallion initials={initials} />
               ) : cover === 'doors' ? (
                 <DoorRing />
+              ) : cover === 'peacock' ? (
+                <MandalaSeal initials={initials} />
+              ) : cover === 'vellum' ? (
+                <PearlBotanicalSeal initials={initials} />
+              ) : cover === 'zardozi' ? (
+                <ZardoziMedallion initials={initials} />
               ) : (
                 <WaxSealCrest initials={initials} />
               )}

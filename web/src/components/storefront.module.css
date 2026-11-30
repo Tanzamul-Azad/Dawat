@@ -688,18 +688,36 @@
   color: var(--card-ink) !important;
 }
 
-.artBg {
+.artBg,
+.artOpen {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.artBg {
   animation: cardBgBreathe 12s ease-in-out infinite alternate;
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
 }
 
-.templateArt:hover .artBg {
+.artOpen {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.templateArt:hover .artBg,
+.templateArt:focus-visible .artBg {
   transform: scale(1.08);
+}
+
+.templateArt:hover .artOpen,
+.templateArt:focus-visible .artOpen {
+  opacity: 1;
+  transform: scale(1.06);
 }
 
 @keyframes cardBgBreathe {
@@ -860,7 +878,7 @@
   text-shadow: 0 2px 14px rgb(0 0 0 / 0.36);
 }
 
-.cardFrame > span {
+.cardFrame>span {
   font-size: clamp(9px, 4.4cqi, 13px);
   letter-spacing: 0.04em;
 }
@@ -869,7 +887,8 @@
   font-size: clamp(8px, 4cqi, 12px);
   letter-spacing: 0.08em;
 }
-.cardFrame > svg {
+
+.cardFrame>svg {
   width: clamp(14px, 9cqi, 26px);
   height: auto;
 }
@@ -888,15 +907,110 @@
     serif;
 }
 
-/* The palace painting sits clearly behind the blended sample names. */
-.garden .artBg {
-  filter: brightness(0.55) saturate(0.92);
+/* Subtle contrast halo behind blended couple names so photorealistic plates stay razor sharp. */
+.cardFrame::before {
+  content: '';
+  position: absolute;
+  inset: 18% 4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(12 10 14 / 0.44), transparent 78%);
+  pointer-events: none;
+}
+
+.ivory .cardFrame::before,
+.jamdani .cardFrame::before {
+  background: radial-gradient(closest-side, rgb(255 248 238 / 0.72), transparent 80%);
 }
 
 .ivory .cardFrame {
   justify-content: flex-start;
   padding-top: 16cqi;
-  text-shadow: 0 1px 10px rgb(255 251 244 / 0.85);
+  text-shadow: 0 1px 10px rgb(255 251 244 / 0.9);
+}
+
+.midnight .cardFrame {
+  justify-content: flex-end;
+  padding-bottom: 18cqi;
+}
+
+.rose .cardFrame {
+  text-shadow: 0 2px 14px rgb(58 24 29 / 0.78);
+}
+.templateArtWrap {
+  position: relative;
+}
+.templateArtLive {
+  padding: 0 !important;
+  background: #140d10;
+}
+.closeInlineBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  background: #140c10dd;
+  color: #fff6e5 !important;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.previewOverlayBar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+.tryLiveChip,
+.expandCardBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 247 230 / 0.5);
+  background: rgb(22 10 15 / 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff8ea !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.55);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+.tryLiveChip {
+  padding: 4px 11px;
+}
+.expandCardBtn {
+  width: 32px;
+  padding: 0;
+}
+.tryLiveChip:hover,
+.expandCardBtn:hover {
+  transform: translateY(-1px);
+  background: rgb(116 17 38 / 0.92);
+}
+.openingTag {
+  margin: 4px 0 0;
+  padding-inline: 4px;
+  font-size: 12px;
+  color: #7c5c34;
+}
+.openingTag span {
+  opacity: 0.78;
 }
 
 .cardTitle {
@@ -982,20 +1096,21 @@
 
 .sampleChip {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
+  top: 8px;
   right: 8px;
-  bottom: 8px;
+  bottom: auto;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 9px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgb(255 253 249 / 0.92);
-  box-shadow: 0 2px 8px rgb(45 35 28 / 0.18);
+  background: rgb(255 253 249 / 0.94);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
   color: var(--wine);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
   transition: transform 0.25s var(--ease);
 }
 
@@ -1288,13 +1403,17 @@
   font-size: 15px;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (Luxury Atelier Gallery & Trust Strip) ---------- */
 .footer {
   margin-top: var(--section);
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
+  border-top: 1px solid rgb(216 184 120 / 0.28);
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(116 17 38 / 0.34), transparent 70%),
+    #160b0f;
+  color: #f6ede0;
 }
 
+.footerShowcase,
 .footerInner,
 .footerPay,
 .footerBottom {
@@ -1304,14 +1423,101 @@
   padding-inline: var(--gutter);
 }
 
+.footerShowcase {
+  padding-block: 44px 32px;
+  border-bottom: 1px solid rgb(255 245 224 / 0.1);
+}
+
+.footerShowcaseHead {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 24px;
+}
+
+.footerEyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e6c682;
+}
+
+.footerShowcaseHead h3 {
+  margin: 0;
+  font: 500 clamp(20px, 2.8vw, 28px) / 1.38 var(--font-bangla), var(--font-display), serif;
+  color: #fff7ea;
+}
+
+.footerPics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.footerPicCard {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgb(232 200 132 / 0.32);
+  background: #231218;
+  box-shadow: 0 16px 28px -16px rgb(0 0 0 / 0.8);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease;
+}
+
+.footerPicCard:hover {
+  transform: translateY(-5px);
+  border-color: #f4d898;
+}
+
+.footerPicCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.footerPicCard span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 8px 8px;
+  background: linear-gradient(180deg, transparent, rgb(14 7 10 / 0.92));
+  color: #fff5e3;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.footerTrustRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.footerTrustRow span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(230 198 130 / 0.24);
+  background: rgb(255 248 234 / 0.06);
+  color: #ebd7b3;
+  font-size: 12px;
+}
+
 .footerInner {
   display: grid;
   gap: 28px;
-  padding-block: 40px 24px;
+  padding-block: 38px 26px;
 }
 
 .footer .brand {
   min-height: 44px;
+  color: #fff6e6 !important;
 }
 
 .footer .brand>svg {
@@ -1321,6 +1527,7 @@
 
 .footer .brandWord {
   font-size: 26px;
+  color: #fff6e6;
 }
 
 .footerBrand {
@@ -1333,6 +1540,7 @@
   max-width: 320px;
   margin: 6px 0 8px;
   font-size: 14px;
+  color: rgb(246 237 224 / 0.78);
 }
 
 .footerBrand>a:not(.brand),
@@ -1340,9 +1548,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  color: var(--ink-2);
-  font-size: 15px;
+  min-height: 38px;
+  color: rgb(246 237 224 / 0.8);
+  font-size: 14.5px;
 }
 
 .footer nav {
@@ -1351,45 +1559,55 @@
 }
 
 .footer nav strong {
-  margin-bottom: 4px;
-  color: var(--ink);
-  font-size: 14px;
+  margin-bottom: 6px;
+  color: #f3d79b;
+  font-size: 13.5px;
   font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .footerBrand>a:not(.brand):hover,
 .footer nav a:hover {
-  color: var(--wine);
+  color: #fff7ea;
 }
 
 .footerPay {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 8px 12px;
   padding-block: 16px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-  font-size: 14px;
+  border-top: 1px solid rgb(255 245 224 / 0.12);
+  color: rgb(246 237 224 / 0.82);
+  font-size: 13.5px;
 }
 
-.bkash {
+.bkash,
+.payChip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--line-strong);
+  padding: 6px 13px;
+  border: 1px solid rgb(232 200 132 / 0.32);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
+  background: rgb(255 248 234 / 0.08);
+  color: #fff6e6;
+  font-size: 13px;
   font-weight: 600;
 }
 
-.bkash i {
-  width: 10px;
-  height: 10px;
+.bkash i,
+.payChip i {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #c2185b;
+  background: #e2136e;
+}
+
+.payNote {
+  margin-left: auto;
+  color: #e6c682;
+  font-size: 13px;
 }
 
 .footerBottom {
@@ -1397,10 +1615,19 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 16px;
-  padding-block: 16px 24px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  padding-block: 16px 26px;
+  border-top: 1px solid rgb(255 245 224 / 0.1);
+  color: rgb(246 237 224 / 0.6);
   font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .footerPics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .payNote {
+    margin-left: 0;
+  }
 }
 
 /* ---------- Sticky call to action on phones, after the hero ---------- */

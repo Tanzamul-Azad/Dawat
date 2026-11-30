@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Heart, Pause, Play, Volume2, VolumeX, LoaderCircle, RotateCcw } from 'lucide-react';
+import { ArrowRight, Heart, Pause, Play, Volume2, VolumeX, LoaderCircle } from 'lucide-react';
 import { createWorkspace, type Workspace } from '@/features/workspace/model';
 import { useWorkspace } from '@/features/workspace/use-workspace';
 import {
@@ -15,15 +15,13 @@ import {
 import { CelebrationEvents, Countdown, Flourish, PhotoMoments } from './invitation-sections';
 import { ScratchDate } from './scratch-reveal';
 import { InvitationResponse, type ResponseTransport } from './invitation-response';
-import { CompanionWalkStrip, FinaleDioramaStage } from './invitation-motion-art';
+import { InvitationFinale } from './invitation-finale';
 import { useInvitationMotion } from './use-invitation-motion';
 import { useInvitationMusic } from './use-invitation-music';
-import { WovenPattern } from './stationery-art';
 import s from './jamdani.module.css';
 import { withTemplateWording } from '@/features/production/template-wording';
 import { findTemplate, type TemplateId } from '@/features/production/catalog';
 import { SceneBackdrop, SceneCover } from './scene';
-import { RoseStory } from './bespoke/rose-story';
 import { SagePage } from './bespoke/sage-page';
 import { coverOf, openingMs } from '@/features/invitation/scene-art';
 
@@ -279,7 +277,7 @@ export function GuestInvitation({
         }
       : photo,
   );
-  const bespoke = design.id === 'rose' || design.id === 'jamdani';
+  const bespoke = design.id === 'jamdani';
   const messageLang = locale === 'en' && !wording.messageEn ? 'bn' : locale;
   const reply = query.design ? (
     <section id="rsvp" className={s.previewPanel} tabIndex={-1}>
@@ -383,7 +381,7 @@ export function GuestInvitation({
       data-template={design.id}
       data-motion={motionOff || motionPaused ? 'quiet' : 'full'}
     >
-      {!bespoke && <SceneBackdrop id={design.id} />}
+      {!bespoke && <SceneBackdrop id={design.id} phase={phase} />}
       {(query.design || !authority) && <div className={s.demoNote}>{query.design ? t.preview : t.demo}</div>}
       {(sampleMode ? sample.storageError : storageError) && (
         <p className={s.feedback} role="alert">
@@ -423,6 +421,7 @@ export function GuestInvitation({
         </p>
       )}
       <SceneCover
+        templateId={design.id}
         phase={phase}
         names={[names[0], names[1]]}
         hosts={hosts}
@@ -435,39 +434,23 @@ export function GuestInvitation({
         cover={coverOf(design.id)}
         overlay={bespoke}
       />
-      {hasOpened &&
-        bespoke &&
-        (design.id === 'rose' ? (
-          <RoseStory
-            names={[names[0], names[1]]}
-            hosts={hosts}
-            message={message}
-            messageLang={messageLang}
-            events={events}
-            locale={locale}
-            greeting={recipient?.greeting}
-          >
-            {reply}
-            {whatsapp}
-            <div className={s.bespokeCredit}>{credit}</div>
-          </RoseStory>
-        ) : (
-          <SagePage
-            names={[names[0], names[1]]}
-            hosts={hosts}
-            message={message}
-            messageLang={messageLang}
-            events={events}
-            invitation={invitation}
-            photos={photos}
-            locale={locale}
-            greeting={recipient?.greeting}
-          >
-            {reply}
-            {whatsapp}
-            <div className={s.bespokeCredit}>{credit}</div>
-          </SagePage>
-        ))}
+      {hasOpened && bespoke && (
+        <SagePage
+          names={[names[0], names[1]]}
+          hosts={hosts}
+          message={message}
+          messageLang={messageLang}
+          events={events}
+          invitation={invitation}
+          photos={photos}
+          locale={locale}
+          greeting={recipient?.greeting}
+        >
+          {reply}
+          {whatsapp}
+          <div className={s.bespokeCredit}>{credit}</div>
+        </SagePage>
+      )}
       {hasOpened && !bespoke && (
         <>
           <nav
@@ -514,29 +497,13 @@ export function GuestInvitation({
           <PhotoMoments photos={photos} locale={locale} templateId={design.id} />
           {reply}
           {whatsapp}
-          <footer className={s.closing}>
-            <FinaleDioramaStage id={design.id} />
-            <WovenPattern className={s.closingPattern} />
-            <div className={s.closingStage}>
-              <CompanionWalkStrip />
-              <div className={s.finaleOpen}>
-                <span className={s.kicker}>{t.closing}</span>
-                <h2>
-                  <span>{names[0]}</span>
-                  <i>&amp;</i>
-                  <span>{names[1]}</span>
-                </h2>
-                <p className={s.familySignature}>{t.signature}</p>
-                <Flourish />
-                <p>{t.closingBn}</p>
-                <button type="button" className={s.replayBtn} onClick={replayOpening}>
-                  <RotateCcw size={14} aria-hidden="true" />
-                  {locale === 'bn' ? 'আবার শুরু থেকে দেখুন' : 'Go through this again'}
-                </button>
-              </div>
-              {credit}
-            </div>
-          </footer>
+          <InvitationFinale
+            templateId={design.id}
+            names={[names[0], names[1]]}
+            locale={locale}
+            onReplay={replayOpening}
+            credit={credit}
+          />
         </>
       )}
     </div>

@@ -259,41 +259,199 @@ export function LaceMedallion({ initials }: { initials: [string, string] }) {
 
 export function DoorRing() {
   return (
-    <svg className={k.ring} viewBox="0 0 120 120" aria-hidden="true">
+    <span className={k.ringWrap}>
+      <svg className={k.orbitSpark} viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#f6e09e" strokeWidth="1" strokeDasharray="3 5" opacity="0.55" />
+        <circle cx="60" cy="6" r="3.4" fill="#fff7dc" />
+      </svg>
+      <svg className={k.ring} viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f7e2a6" />
+            <stop offset=".5" stopColor="#b98a35" />
+            <stop offset="1" stopColor="#f0d48a" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="34" r="14" fill="url(#brass)" stroke="#7d5a1c" />
+        <circle cx="60" cy="72" r="32" fill="none" stroke="url(#brass)" strokeWidth="8" />
+        <circle cx="60" cy="72" r="32" fill="none" stroke="#7d5a1c" strokeWidth="1" opacity=".5" />
+        <circle cx="60" cy="34" r="5" fill="#7d5a1c" />
+      </svg>
+    </span>
+  );
+}
+
+/** Intricate circular gold mandala seal for Moonlit (Royal Peacock). */
+export function MandalaSeal({ initials }: { initials: [string, string] }) {
+  const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <span className={k.mandalaSeal}>
+      <svg viewBox="-72 -72 144 144" aria-hidden="true">
+        <defs>
+          <radialGradient id="mandalaGold" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fff2c2" />
+            <stop offset="55%" stopColor="#d2a44a" />
+            <stop offset="100%" stopColor="#7a5718" />
+          </radialGradient>
+        </defs>
+        <circle r="64" fill="#091836" stroke="url(#mandalaGold)" strokeWidth="2.4" />
+        <circle r="56" fill="none" stroke="#e8c87a" strokeWidth="0.9" strokeDasharray="2 3" opacity="0.8" />
+        {petals.map((deg) => (
+          <path
+            key={deg}
+            d="M0 -55 C7 -45 7 -36 0 -28 C-7 -36 -7 -45 0 -55 Z"
+            fill="none"
+            stroke="url(#mandalaGold)"
+            strokeWidth="1.2"
+            transform={`rotate(${deg})`}
+          />
+        ))}
+        <circle r="33" fill="#0b1f44" stroke="url(#mandalaGold)" strokeWidth="1.6" />
+      </svg>
+      <span className={k.mandalaText}>
+        <span>{initials[0]}</span>
+        <small>&amp;</small>
+        <span>{initials[1]}</span>
+      </span>
+    </span>
+  );
+}
+
+/** Pressed pearl-and-gold botanical seal for Ivory (Morning-Mist Vellum). */
+export function PearlBotanicalSeal({ initials }: { initials: [string, string] }) {
+  return (
+    <span className={k.pearlSeal}>
+      <svg viewBox="-70 -70 140 140" aria-hidden="true">
+        <circle r="60" fill="#fffaf1" stroke="#c9a86b" strokeWidth="1.4" />
+        <circle r="52" fill="none" stroke="#8f2d3a" strokeWidth="0.7" strokeDasharray="2 3.5" opacity="0.6" />
+        <path
+          d="M-38 24 C-46 -4 -30 -34 0 -46 C30 -34 46 -4 38 24"
+          fill="none"
+          stroke="#6b7a54"
+          strokeWidth="1.3"
+          opacity="0.7"
+        />
+        <circle cx="0" cy="-46" r="4" fill="#f7e5c6" stroke="#b99352" strokeWidth="1" />
+        <circle cx="-38" cy="24" r="3" fill="#f2b8c2" />
+        <circle cx="38" cy="24" r="3" fill="#f2b8c2" />
+      </svg>
+      <span className={k.pearlText}>
+        <span>{initials[0]}</span>
+        <small>&amp;</small>
+        <span>{initials[1]}</span>
+      </span>
+    </span>
+  );
+}
+
+/** Ornate antique-gold sun medallion for Holud (Zardozi Silk). */
+export function ZardoziMedallion({ initials }: { initials: [string, string] }) {
+  const rays = Array.from({ length: 16 }, (_, i) => i * 22.5);
+  return (
+    <span className={k.zardoziSeal}>
+      <svg viewBox="-72 -72 144 144" aria-hidden="true">
+        <defs>
+          <radialGradient id="zardoziGold" cx="38%" cy="32%" r="72%">
+            <stop offset="0%" stopColor="#fff3c4" />
+            <stop offset="52%" stopColor="#e0ad42" />
+            <stop offset="100%" stopColor="#8c540e" />
+          </radialGradient>
+        </defs>
+        {rays.map((deg) => (
+          <path
+            key={deg}
+            d="M0 -68 L6 -50 L-6 -50 Z"
+            fill="url(#zardoziGold)"
+            transform={`rotate(${deg})`}
+          />
+        ))}
+        <circle r="51" fill="#6b160c" stroke="url(#zardoziGold)" strokeWidth="3" />
+        <circle r="42" fill="none" stroke="#f7d687" strokeWidth="1" strokeDasharray="2 3" />
+      </svg>
+      <span className={k.zardoziText}>
+        <span>{initials[0]}</span>
+        <small>&amp;</small>
+        <span>{initials[1]}</span>
+      </span>
+    </span>
+  );
+}
+
+/** Glowing hanging brass lanterns for Garden Vows (inspired by Panna / Dolna). */
+export function HangingLanterns({ lit = false }: { lit?: boolean }) {
+  const lantern = (x: number, len: number, key: string) => (
+    <g key={key} transform={`translate(${x} 0)`} className={k.lanternSwing}>
+      <line x1="0" y1="0" x2="0" y2={len} stroke="#d9b66b" strokeWidth="1.2" opacity="0.8" />
+      <g transform={`translate(0 ${len})`}>
+        {lit && <circle cx="0" cy="24" r="38" fill="url(#lanternGlow)" className={k.lanternHalo} />}
+        <path d="M-4 0 L4 0 L9 8 L-9 8 Z" fill="#c79e4b" />
+        <path
+          d="M-9 8 L9 8 L12 24 L9 38 L-9 38 L-12 24 Z"
+          fill={lit ? '#ffebb3' : '#2a4236'}
+          fillOpacity={lit ? '0.88' : '0.68'}
+          stroke="#dfc077"
+          strokeWidth="1.3"
+        />
+        <line x1="0" y1="8" x2="0" y2="38" stroke="#b38835" strokeWidth="1" />
+        <path d="M-7 38 L7 38 L0 46 Z" fill="#c79e4b" />
+      </g>
+    </g>
+  );
+  return (
+    <svg className={k.lanternsSvg} viewBox="0 0 360 170" aria-hidden="true">
       <defs>
-        <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f7e2a6" />
-          <stop offset=".5" stopColor="#b98a35" />
-          <stop offset="1" stopColor="#f0d48a" />
-        </linearGradient>
+        <radialGradient id="lanternGlow">
+          <stop offset="0%" stopColor="#ffe8a3" stopOpacity="0.85" />
+          <stop offset="45%" stopColor="#e8b84b" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#e8b84b" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <circle cx="60" cy="34" r="14" fill="url(#brass)" stroke="#7d5a1c" />
-      <circle cx="60" cy="72" r="32" fill="none" stroke="url(#brass)" strokeWidth="8" />
-      <circle cx="60" cy="72" r="32" fill="none" stroke="#7d5a1c" strokeWidth="1" opacity=".5" />
-      <circle cx="60" cy="34" r="5" fill="#7d5a1c" />
+      {lantern(122, 42, 'l')}
+      {lantern(238, 54, 'r')}
     </svg>
   );
 }
 
-/** Everything behind the address and seal: what the guest sees closed, and what moves on opening. */
-export function CoverArt({ kind }: { kind: Exclude<CoverKind, 'envelope'> }) {
-  if (kind === 'gatefold')
-    return (
-      <>
-        <ScallopReveal />
-        <div className={`${k.door} ${k.doorL}`} aria-hidden="true">
-          <RoseVinePrint />
-        </div>
-        <div className={`${k.door} ${k.doorR}`} aria-hidden="true">
-          <RoseVinePrint />
-        </div>
-        <div className={k.ribbon} aria-hidden="true">
-          <i />
-          <i />
-          <SatinBow />
-        </div>
-      </>
-    );
+/** Majestic fanned emerald-and-gold royal peacock crest for Moonlit hero (inspired by Mayur). */
+export function PeacockPlume() {
+  const feathers = Array.from({ length: 13 }, (_, i) => -66 + i * 11);
+  return (
+    <svg className={k.peacockPlume} viewBox="-140 -120 280 140" aria-hidden="true">
+      <defs>
+        <radialGradient id="plumeEye">
+          <stop offset="0%" stopColor="#0a1f4a" />
+          <stop offset="42%" stopColor="#1b6b64" />
+          <stop offset="72%" stopColor="#e2be6b" />
+          <stop offset="100%" stopColor="#134540" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {feathers.map((deg, idx) => (
+        <g key={deg} transform={`rotate(${deg})`} style={{ '--fi': idx } as CSSProperties}>
+          <path
+            d="M0 12 Q-6 -45 0 -104 Q6 -45 0 12 Z"
+            fill="#144c47"
+            fillOpacity="0.65"
+            stroke="#d8b562"
+            strokeWidth="0.9"
+          />
+          <ellipse cx="0" cy="-90" rx="7" ry="10" fill="url(#plumeEye)" stroke="#e6c87a" strokeWidth="0.8" />
+          <circle cx="0" cy="-91" r="2.8" fill="#07132c" />
+        </g>
+      ))}
+      <circle cx="0" cy="6" r="14" fill="#0b1f44" stroke="#e2be6b" strokeWidth="1.4" />
+      <circle cx="0" cy="6" r="5" fill="#e2be6b" />
+    </svg>
+  );
+}
+
+/** Everything behind the address and seal: real bespoke photorealistic split doors, velvet envelopes & arches. */
+export function CoverArt({
+  kind,
+  plateSrc,
+}: {
+  kind: Exclude<CoverKind, 'envelope'>;
+  plateSrc?: string | null;
+}) {
   if (kind === 'curtain')
     return (
       <>
@@ -310,12 +468,57 @@ export function CoverArt({ kind }: { kind: Exclude<CoverKind, 'envelope'> }) {
         </div>
       </>
     );
+
+  // Photorealistic 3D split doors (Marble Palace Gate, Carved Rose Doors, Zardozi Silk Doors)
+  if ((kind === 'doors' || kind === 'gatefold' || kind === 'zardozi') && plateSrc) {
+    const bgStyle = { backgroundImage: `url(${plateSrc})` } as CSSProperties;
+    return (
+      <div className={k.photoDoorsStage} data-style={kind} aria-hidden="true">
+        <div className={`${k.photoLeaf} ${k.photoLeafL}`} style={bgStyle} />
+        <div className={`${k.photoLeaf} ${k.photoLeafR}`} style={bgStyle} />
+        <div className={k.seamLight} />
+        <div className={k.bloom} />
+      </div>
+    );
+  }
+
+  // Photorealistic Midnight Navy Velvet Pocket Envelope with 3D lifting triangular V-flap
+  if (kind === 'peacock' && plateSrc) {
+    const bgStyle = { backgroundImage: `url(${plateSrc})` } as CSSProperties;
+    return (
+      <div className={k.photoEnvelopeStage} aria-hidden="true">
+        <div className={k.photoEnvBody} style={bgStyle} />
+        <div className={k.photoEnvFlap} style={bgStyle} />
+        <div className={k.bloom} />
+      </div>
+    );
+  }
+
+  // Photorealistic Pastel Blush-and-Gold Bengal Lotus Palace Archway zoom-and-dissolve
+  if (kind === 'vellum' && plateSrc) {
+    const bgStyle = { backgroundImage: `url(${plateSrc})` } as CSSProperties;
+    return (
+      <div className={k.photoArchStage} aria-hidden="true">
+        <div className={k.photoArchPlate} style={bgStyle} />
+      </div>
+    );
+  }
+
+  // Fallback for gatefold without custom plate
   return (
-    <div className={k.arch} aria-hidden="true">
-      <div className={`${k.leaf} ${k.leafL}`} />
-      <div className={`${k.leaf} ${k.leafR}`} />
-      <img className={k.archBloomL} src="/artwork/garden-editorial-blooms-480.webp" alt="" decoding="async" />
-      <img className={k.archBloomR} src="/artwork/garden-royal-sprig-360.webp" alt="" decoding="async" />
-    </div>
+    <>
+      <ScallopReveal />
+      <div className={`${k.door} ${k.doorL}`} aria-hidden="true">
+        <RoseVinePrint />
+      </div>
+      <div className={`${k.door} ${k.doorR}`} aria-hidden="true">
+        <RoseVinePrint />
+      </div>
+      <div className={k.ribbon} aria-hidden="true">
+        <i />
+        <i />
+        <SatinBow />
+      </div>
+    </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export const INVITATION_MUSIC = '/audio/canon-in-d-invitation.mp3';
+export const INVITATION_MUSIC = '/audio/noor-sajna-wedding.m4a';
 
 export function useInvitationMusic(scope: string, available: boolean) {
   const audio = useRef<HTMLAudioElement>(null);

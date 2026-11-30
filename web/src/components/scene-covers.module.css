@@ -646,3 +646,451 @@
 .jacket[data-cover='doors'] .plaque {
   margin-bottom: clamp(26px, 7svh, 64px);
 }
+
+/* ── Marble Jali Glow, Orbital Spark & Hanging Brass Lanterns (Garden) ── */
+.ringWrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+}
+.orbitSpark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: orbitSpin 8s linear infinite;
+}
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.jaliGlow {
+  position: absolute;
+  inset: 22% 18% 12%;
+  border-radius: 48% 48% 4px 4px / 24% 24% 4px 4px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 7px, #d8b56228 7px 8px),
+    repeating-linear-gradient(-45deg, transparent 0 7px, #d8b56228 7px 8px),
+    radial-gradient(ellipse at 50% 60%, #ffdf8c52, #b8832b12 72%);
+  border: 1px solid #d8b56255;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+[data-phase='opening'] .jaliGlow {
+  opacity: 1;
+  box-shadow: 0 0 28px #ffdf8c66;
+}
+.lanternsSvg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 380px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+}
+.lanternSwing {
+  transform-origin: 0 0;
+  animation: lanternSway 5.5s ease-in-out infinite alternate;
+}
+.lanternHalo {
+  animation: lanternPulse 3.6s ease-in-out infinite alternate;
+}
+@keyframes lanternSway {
+  0% { transform: rotate(-1.6deg); }
+  100% { transform: rotate(1.6deg); }
+}
+@keyframes lanternPulse {
+  0% { opacity: 0.72; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ── Royal Peacock Midnight Velvet Envelope (Moonlit / Mayur-inspired) ── */
+.peacockBase {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(120% 70% at 50% 24%, #15316680, transparent 62%),
+    url('/brand/paper-grain.svg'),
+    linear-gradient(175deg, #07132c, #0a1b3e 54%, #061026);
+  transition: opacity 720ms ease-in 1450ms;
+}
+[data-phase='opening'] .peacockBase {
+  opacity: 0;
+}
+.velvetBorder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.peacockCorner {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: clamp(135px, 38vw, 195px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px #00000080);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 700ms, opacity 700ms ease 1100ms;
+}
+[data-phase='opening'] .peacockCorner {
+  transform: translate3d(-24px, 24px, 0) scale(1.06);
+  opacity: 0;
+}
+.peacockFlapTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  z-index: 3;
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 50% 100%, 0 44%);
+  background:
+    linear-gradient(180deg, #102552, #091836 88%),
+    url('/brand/paper-grain.svg');
+  border-bottom: 1.5px solid #d8b56280;
+  box-shadow: 0 18px 38px #0000008c;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+  transition:
+    transform 1250ms cubic-bezier(0.58, 0.04, 0.22, 1) 720ms,
+    opacity 450ms ease 1650ms;
+}
+[data-phase='opening'] .peacockFlapTop {
+  transform: perspective(1400px) rotateX(118deg);
+  opacity: 0;
+}
+.mandalaSeal,
+.pearlSeal,
+.zardoziSeal {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 106px;
+  height: 106px;
+  filter: drop-shadow(0 10px 20px #00000066);
+}
+.mandalaSeal svg,
+.pearlSeal svg,
+.zardoziSeal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mandalaText,
+.pearlText,
+.zardoziText {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font: 500 22px/1 var(--font-display), var(--font-bangla), serif;
+}
+.mandalaText {
+  color: #f6df9e;
+}
+.mandalaText small,
+.zardoziText small {
+  font-size: 13px;
+  font-style: italic;
+  color: #d8b562;
+}
+.peacockPlume {
+  width: clamp(160px, 44vw, 230px);
+  height: auto;
+  margin-bottom: 8px !important;
+  filter: drop-shadow(0 10px 22px #020816aa);
+  animation: plumeBloom 1300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes plumeBloom {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.76);
+  }
+}
+
+/* ── Morning-Mist Vellum Arch (Ivory / Alpona & Shiuli-inspired) ──────── */
+.vellumSheet {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(120% 80% at 50% 28%, #ffffffeb, #f7ecdcde 65%, #efe0c9eb 100%),
+    url('/brand/paper-grain.svg');
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  will-change: transform, opacity;
+  transition:
+    transform 1650ms cubic-bezier(0.45, 0.02, 0.2, 1) 360ms,
+    opacity 720ms ease 1280ms;
+}
+[data-phase='opening'] .vellumSheet {
+  transform: translate3d(0, -106%, 0);
+  opacity: 0;
+}
+.vellumArch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.vellumMist {
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+  background: linear-gradient(180deg, transparent, #fffaf2e6);
+}
+.pearlText {
+  color: #782330;
+}
+.pearlText small {
+  font-size: 13px;
+  font-style: italic;
+  color: #6b7a54;
+}
+.jacket[data-cover='vellum'] :is(.plaque, .foot) {
+  background: color-mix(in srgb, #fffaf2 84%, transparent);
+  color: #4f2027;
+}
+
+/* ── Zardozi Embroidered Silk & Sun Medallion (Holud / Zardozi-inspired) ─ */
+.zardoziFlap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 12px, #f2c96b14 12px 13px),
+    url('/brand/paper-grain.svg'),
+    linear-gradient(165deg, #8e230d, #621307 68%, #470d04);
+  box-shadow:
+    inset 0 0 0 10px #6b1608,
+    inset 0 0 0 12px #e5b75566,
+    inset 0 0 40px #2b070299;
+  will-change: transform, opacity;
+  transition:
+    transform 1350ms cubic-bezier(0.6, 0.04, 0.22, 1) 700ms,
+    filter 1300ms ease 700ms,
+    opacity 450ms ease 1650ms;
+}
+.zardoziL {
+  left: 0;
+  transform-origin: 0% 50%;
+}
+.zardoziR {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+[data-phase='opening'] .zardoziL {
+  transform: perspective(1600px) rotateY(-112deg);
+  filter: brightness(0.65);
+  opacity: 0;
+}
+[data-phase='opening'] .zardoziR {
+  transform: perspective(1600px) rotateY(112deg);
+  filter: brightness(0.65);
+  opacity: 0;
+}
+.zardoziText {
+  color: #fff3cf;
+}
+[data-phase='opening'] .jacket:is([data-cover='peacock'], [data-cover='zardozi']) .seal {
+  animation-delay: 620ms !important;
+}
+[data-phase='opening'] .jacket:is([data-cover='peacock'], [data-cover='zardozi']) .address {
+  transition-delay: 680ms;
+}
+
+/* ── Photorealistic 3D Split-Door Luxury Plates (Garden, Rose, Holud) ─── */
+.photoDoorsStage,
+.photoEnvelopeStage,
+.photoArchStage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1650px;
+  overflow: hidden;
+  background: transparent;
+}
+.photoLeaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  backface-visibility: visible;
+  will-change: transform, filter, opacity;
+  transition:
+    transform 1500ms cubic-bezier(0.56, 0.04, 0.22, 1) 420ms,
+    filter 1400ms ease 420ms,
+    opacity 500ms ease-in 1520ms;
+}
+.photoLeafL {
+  left: 0;
+  background-position: 0% center;
+  transform-origin: 0% 50%;
+  box-shadow: inset -1px 0 0 #00000040;
+}
+.photoLeafR {
+  right: 0;
+  background-position: 100% center;
+  transform-origin: 100% 50%;
+  box-shadow: inset 1px 0 0 #00000040;
+}
+/* Marble palace doors swing INWARD while the camera glides forward through the gate */
+[data-phase='opening'] .photoDoorsStage[data-style='doors'] {
+  transition: transform 1700ms cubic-bezier(0.45, 0.02, 0.22, 1) 520ms;
+  transform: scale(1.16);
+}
+[data-phase='opening'] .photoDoorsStage[data-style='doors'] .photoLeafL {
+  transform: rotateY(104deg);
+  filter: brightness(0.68);
+  opacity: 0;
+}
+[data-phase='opening'] .photoDoorsStage[data-style='doors'] .photoLeafR {
+  transform: rotateY(-104deg);
+  filter: brightness(0.68);
+  opacity: 0;
+}
+/* Carved rose doors & zardozi silk doors swing gracefully OUTWARD like physical gatefolds */
+[data-phase='opening'] .photoDoorsStage[data-style='gatefold'] .photoLeafL,
+[data-phase='opening'] .photoDoorsStage[data-style='zardozi'] .photoLeafL {
+  transform: rotateY(-108deg);
+  filter: brightness(0.68);
+  opacity: 0;
+}
+[data-phase='opening'] .photoDoorsStage[data-style='gatefold'] .photoLeafR,
+[data-phase='opening'] .photoDoorsStage[data-style='zardozi'] .photoLeafR {
+  transform: rotateY(108deg);
+  filter: brightness(0.68);
+  opacity: 0;
+}
+.seamLight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #fff3c4 30% 70%, transparent);
+  box-shadow: 0 0 28px 8px #f5c35ccc;
+  transition: opacity 420ms ease;
+}
+[data-phase='opening'] .seamLight {
+  animation: seamFlash 1100ms ease-out both;
+}
+@keyframes seamFlash {
+  0% { opacity: 0; transform: scaleY(0.2); }
+  35% { opacity: 0.95; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1.1); }
+}
+
+/* ── Photorealistic Midnight Navy Velvet Pocket Envelope (Moonlit) ─────── */
+.photoEnvBody {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+  transition:
+    transform 1250ms cubic-bezier(0.45, 0.02, 0.22, 1) 820ms,
+    opacity 720ms ease-in 1280ms;
+}
+.photoEnvFlap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-size: cover;
+  background-position: center;
+  clip-path: polygon(0 0, 100% 0, 100% 6%, 50% 34%, 0 6%);
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 12px 24px #00000099);
+  transition:
+    transform 1250ms cubic-bezier(0.55, 0.04, 0.22, 1) 520ms,
+    opacity 500ms ease 1450ms;
+}
+[data-phase='opening'] .photoEnvFlap {
+  transform: rotateX(128deg);
+  opacity: 0;
+}
+[data-phase='opening'] .photoEnvBody {
+  transform: translateY(8%) scale(1.04);
+  opacity: 0;
+}
+
+/* ── Photorealistic Pastel Bengal Lotus Palace Archway (Ivory) ────────── */
+.photoArchPlate {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform-origin: 50% 45%;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 1650ms cubic-bezier(0.42, 0.04, 0.2, 1) 240ms,
+    opacity 900ms ease-in 980ms,
+    filter 1100ms ease 420ms;
+}
+[data-phase='opening'] .photoArchPlate {
+  transform: scale(1.26);
+  filter: blur(5px) brightness(1.08);
+  opacity: 0;
+}
+
+/* ── Refined Tap Controls over Photorealistic Plates ──────────────────── */
+.jacket:is([data-cover='doors'], [data-cover='gatefold'], [data-cover='zardozi'], [data-cover='peacock'], [data-cover='vellum']) .address {
+  background: linear-gradient(
+    180deg,
+    #0a050830 0%,
+    transparent 24% 66%,
+    #0a0508a8 100%
+  );
+}
+.jacket[data-cover='vellum'] .address {
+  background: linear-gradient(
+    180deg,
+    transparent 0% 62%,
+    #fff8eecc 100%
+  );
+}
+.jacket[data-cover='doors'] .address,
+.jacket[data-cover='gatefold'] .address,
+.jacket[data-cover='zardozi'] .address,
+.jacket[data-cover='peacock'] .address,
+.jacket[data-cover='vellum'] .address {
+  grid-template-rows: 1fr auto auto;
+  padding-bottom: max(26px, env(safe-area-inset-bottom));
+}
+.jacket[data-cover='peacock'] .seal {
+  margin-top: -12svh;
+}
+.jacket:is([data-cover='doors'], [data-cover='gatefold'], [data-cover='zardozi'], [data-cover='peacock']) .plaque {
+  background: color-mix(in srgb, #140b0e 66%, transparent);
+  border: 1px solid #e6cb8e66;
+  color: #fff6e6;
+}
+.jacket:is([data-cover='doors'], [data-cover='gatefold'], [data-cover='zardozi'], [data-cover='peacock']) .foot {
+  background: color-mix(in srgb, #12090d 72%, transparent);
+  border: 1px solid #e6cb8e45;
+  color: #fff6e6;
+}
+.jacket[data-cover='vellum'] :is(.plaque, .foot) {
+  background: color-mix(in srgb, #fffaf2 88%, transparent);
+  border: 1px solid #c9a56677;
+  color: #4f2027;
+}

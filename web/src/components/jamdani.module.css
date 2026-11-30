@@ -1523,14 +1523,14 @@
    with double-inset handmade paper panels, unrolling damask scrolls,
    royal RSVP cards and a converging botanical finale stage. */
 .page[data-template='garden'] {
-  --scrim: #0c2a21cc;
+  --scrim: #0c271fcc;
   --band: #163d2f;
   --band-ink: #f8efd9;
   --band-accent: #e6d3a1;
-  --scene-bg: #12352a;
+  --scene-bg: #102b22;
   --veil:
-    radial-gradient(95% 75% at 50% 42%, #0c2a2138, #081e17cc 100%),
-    linear-gradient(#0c2a21b8 0%, #0c2a2145 34%, #0c2a2159 68%, #092119db 100%);
+    radial-gradient(95% 75% at 50% 42%, transparent 32%, #07191399 100%),
+    linear-gradient(#0a21198c 0%, transparent 28% 66%, #081c15b8 100%);
   --hero-ink: #f8efd9;
   --hero-soft: #e6d3a1;
   --hero-shadow: 0 2px 18px #04130ecc;
@@ -1573,10 +1573,10 @@
   --band: #10234f;
   --band-ink: #f7edd3;
   --band-accent: #e0c583;
-  --scene-bg: #0a1836;
+  --scene-bg: #08142e;
   --veil:
-    radial-gradient(95% 75% at 50% 44%, #07122b26, #040b1ccc 100%),
-    linear-gradient(#07122bad, #07122b26 30%, #07122b33 64%, #050e24d6);
+    radial-gradient(95% 75% at 50% 44%, transparent 40%, #03091794 100%),
+    linear-gradient(#0610265c 0%, transparent 30% 60%, #040c20b8 100%);
   --hero-ink: #f7edd3;
   --hero-soft: #dcc282;
   --hero-shadow: 0 2px 16px #030a1ccc;
@@ -1621,8 +1621,8 @@
   --band-accent: #efd5a7;
   --scene-bg: #f6ecdc;
   --veil:
-    radial-gradient(95% 75% at 50% 45%, transparent 35%, #e9dcc68c 100%),
-    linear-gradient(#fbf3e6bf, #fbf3e64d 34%, transparent 60%, #f3e6d2ad 100%);
+    radial-gradient(95% 75% at 50% 45%, transparent 44%, #e9dcc666 100%),
+    linear-gradient(#fbf3e68c 0%, transparent 28% 66%, #f3e6d285 100%);
   --hero-ink: #5a232b;
   --hero-soft: #6f5b3e;
   --hero-name: #73202d;
@@ -1666,10 +1666,10 @@
   --band: #73131f;
   --band-ink: #fff1cf;
   --band-accent: #f8d48f;
-  --scene-bg: #a8330f;
+  --scene-bg: #8c280b;
   --veil:
-    radial-gradient(90% 65% at 50% 45%, #7a1d0a38, #420c04bd 100%),
-    linear-gradient(#5a1407a6, transparent 26% 74%, #4d1005cf);
+    radial-gradient(90% 65% at 50% 45%, transparent 36%, #3f0b0399 100%),
+    linear-gradient(#53120678 0%, transparent 26% 70%, #420c04ad 100%);
   --hero-ink: #fff1cf;
   --hero-soft: #f8d48f;
   --hero-shadow: 0 2px 14px #4a1005cc;
@@ -2141,7 +2141,7 @@
   text-shadow: none;
   font-weight: 600;
 }
-.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani']) .events .eventActions a {
+.page:is([data-template='ivory'], [data-template='jamdani']) .events .eventActions a {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff8ee;
@@ -2207,7 +2207,7 @@
   text-shadow: none;
   font-weight: 600;
 }
-.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani']) .rsvp .choices .chosen {
+.page:is([data-template='ivory'], [data-template='jamdani']) .rsvp .choices .chosen {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff8ee;
@@ -2225,7 +2225,7 @@
     inset 0 1.5px 0 #ffffff66,
     0 12px 24px -12px #00000080;
 }
-.page:is([data-template='ivory'], [data-template='rose'], [data-template='jamdani'])
+.page:is([data-template='ivory'], [data-template='jamdani'])
   :is(.rsvp .primary, .previewPanel .primary, .wish .outline) {
   background: var(--wine);
   border-color: var(--wine);
@@ -2440,53 +2440,53 @@
   color: var(--hero-ink);
 }
 
-/* Rose Gate: cream stationery, burgundy roses, olive vines. */
+/* Rose Gate: dusty-rose couture silk doors & blush linen atelier with champagne rose-gold. */
 .page[data-template='rose'] {
-  --scrim: #f7efe4e8;
-  --band: #7a1f2b;
-  --band-ink: #fff5ec;
-  --band-accent: #edcfa6;
-  --scene-bg: #f3eadf;
+  --scrim: #522d32d6;
+  --band: #723f44;
+  --band-ink: #fff6ee;
+  --band-accent: #f2d5b2;
+  --scene-bg: #7a4c50;
   --veil:
-    radial-gradient(95% 75% at 50% 45%, transparent 38%, #e7d9c58c 100%),
-    linear-gradient(#f7efe4c4, #f7efe452 34%, transparent 60%, #efe3d2a8 100%);
-  --hero-ink: #5b1a24;
-  --hero-soft: #6c6243;
-  --hero-name: #7a1f2b;
-  --hero-shadow: 0 1px 12px #fff8eee6;
-  --foliage-deep: #4a5233;
-  --foliage-mid: #6f7547;
-  --cloud-ink: #fffdf8;
-  --env: #f3ebe0;
-  --env-glow: #ffffffb3;
-  --env-crease: #7a5a3a33;
-  --env-line: #b48e6a99;
-  --env-ink: #5b1a24;
-  --env-soft: #7a5b4b;
-  --seal: #8c1d2c;
-  --seal-hi: #c45a68;
-  --seal-deep: #560c17;
-  --seal-ink: #fbe6cf;
-  --mote-a: #fff2f2;
-  --mote-b: #c2505f;
-  --mote-c: #8c1d2c;
-  --paper: #fffaf3;
-  --cream: #f6ece0;
-  --panel: #fffaf3f2;
-  --panel-line: #b48e6a80;
+    radial-gradient(95% 80% at 50% 48%, transparent 48%, #3c1e2278 100%),
+    linear-gradient(#4c282d66 0%, transparent 24% 72%, #3a1d2194 100%);
+  --hero-ink: #fff7ef;
+  --hero-soft: #f2d5b2;
+  --hero-name: #fff9f2;
+  --hero-shadow: 0 2px 16px #3a1a1fcc;
+  --foliage-deep: #4c2d31;
+  --foliage-mid: #7d5357;
+  --cloud-ink: #fff8f3;
+  --env: #8c5d5b;
+  --env-glow: #e8c3b855;
+  --env-crease: #38181c44;
+  --env-line: #ebd0b099;
+  --env-ink: #fff7ef;
+  --env-soft: #f0d3b3;
+  --seal: #b97c74;
+  --seal-hi: #f2d4b8;
+  --seal-deep: #6b3b3d;
+  --seal-ink: #fff8ef;
+  --mote-a: #fff7f2;
+  --mote-b: #f2c4c0;
+  --mote-c: #d99592;
+  --paper: #fffaf5;
+  --cream: #f6ece4;
+  --panel: #fffaf5f2;
+  --panel-line: #d4b09980;
   --ink: #3d1f22;
-  --faded: #6b5049;
-  --wine: #7a1f2b;
-  --brass: #6f7547;
-  --rule: #dccab2;
-  --on-wine: #fff6ec;
-  --rsvp-bg: #6e1a26;
-  --rsvp-deep: #470d16;
-  --rsvp-ink: #fbf2e8;
-  --rsvp-accent: #e8cda3;
-  --itin-ink: #7a1f2b;
-  --itin-fill: #6f754733;
-  --surround: #3b2224;
+  --faded: #6e504c;
+  --wine: #7d3640;
+  --brass: #a87b56;
+  --rule: #dcc6b6;
+  --on-wine: #fff6ee;
+  --rsvp-bg: #5d3237;
+  --rsvp-deep: #3d1e22;
+  --rsvp-ink: #fff6ee;
+  --rsvp-accent: #f2d5b2;
+  --itin-ink: #7d3640;
+  --itin-fill: #d4b09933;
+  --surround: #33191d;
 }
 /* Sage Curtain: sage card, ivory drapes with pearls, a garden behind them. */
 .page[data-template='jamdani'] {
@@ -2546,6 +2546,569 @@
   padding: 10px 24px 40px;
   text-align: center;
 }
-.page:is([data-template='rose'], [data-template='jamdani']) {
+.page[data-template='jamdani'] {
   background: #f4ede2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DISTINCT PER-CARD ARCHITECTURES & PICTURE PLACEMENT STYLES
+   Zero cookie-cutter layouts: every template carries its own photo frame,
+   countdown silhouette, itinerary framing, and visual rhythm!
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1. GARDEN (মায়াবন — Royal Mughal Cinema Arch):
+      Pointed Mughal Ogee Arch photo frame, gilded emerald glass cells */
+.page[data-template='garden'] .reelStage {
+  max-width: 360px;
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 50% 50% 16px 16px / 28% 28% 16px 16px;
+  border: 1.5px solid rgb(230 211 161 / 0.6);
+  background: linear-gradient(180deg, rgb(12 39 31 / 0.72), rgb(8 24 19 / 0.88));
+  box-shadow:
+    inset 0 0 0 5px rgb(230 211 161 / 0.14),
+    0 26px 48px -22px rgb(0 0 0 / 0.75);
+}
+.page[data-template='garden'] .reelPhoto {
+  border-radius: 50% 50% 10px 10px / 27% 27% 10px 10px;
+  overflow: hidden;
+}
+.page[data-template='garden'] .clockUnit {
+  border-radius: 50% 50% 10px 10px / 26% 26% 10px 10px;
+  border: 1px solid rgb(230 211 161 / 0.42);
+  background: rgb(9 31 24 / 0.62);
+  padding: 14px 6px;
+}
+
+/* 2. ROSE (গোলাপ দুয়ার — Parisian-Dhaka Couture Atelier):
+      Romantic tilted ivory Atelier Polaroid photo frame, hairline chronograph,
+      editorial italic headings, blush-pearl silk rhythm */
+.page[data-template='rose'] h2 {
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.page[data-template='rose'] .reelStage {
+  max-width: 344px;
+  margin-inline: auto;
+  padding: 12px 12px 46px;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #fffaf4, #f5e6dc);
+  border: 1px solid rgb(235 204 180 / 0.85);
+  box-shadow:
+    0 26px 46px -22px rgb(42 14 20 / 0.78),
+    0 4px 14px rgb(0 0 0 / 0.25);
+  transform: rotate(-1.6deg);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-template='rose'] .reelStage:hover {
+  transform: rotate(0deg);
+}
+.page[data-template='rose'] .reelPhoto {
+  border-radius: 2px;
+  overflow: hidden;
+}
+.page[data-template='rose'] .reelIndex {
+  bottom: 14px;
+  top: auto;
+  background: transparent;
+  color: #6f3b42;
+  font-style: italic;
+  border: 0;
+  box-shadow: none;
+}
+.page[data-template='rose'] .clock {
+  gap: 0;
+  border-top: 1px solid rgb(242 213 178 / 0.5);
+  border-bottom: 1px solid rgb(242 213 178 / 0.5);
+  padding-block: 16px;
+}
+.page[data-template='rose'] .clockUnit {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgb(242 213 178 / 0.3);
+  border-radius: 0;
+  padding-inline: 10px;
+}
+.page[data-template='rose'] .clockUnit:last-child {
+  border-right: 0;
+}
+.page[data-template='rose'] .events .event {
+  padding: 20px 18px;
+  border-radius: 24px;
+  background: rgb(82 45 50 / 0.45);
+  border: 1px solid rgb(242 213 178 / 0.36);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* 3. MIDNIGHT (চাঁদের আলো — Art-Deco Celestial Gala):
+      Chamfered 8-corner Octagonal cinema photo frame, Gatsby gold brackets,
+      geometric beveled chronograph plaques */
+.page[data-template='midnight'] .reelStage {
+  max-width: 372px;
+  margin-inline: auto;
+  padding: 12px;
+  background: linear-gradient(145deg, rgb(220 194 130 / 0.6), rgb(14 31 68 / 0.85));
+  clip-path: polygon(9% 0, 91% 0, 100% 7%, 100% 93%, 91% 100%, 9% 100%, 0 93%, 0 7%);
+  filter: drop-shadow(0 24px 36px rgb(2 8 24 / 0.8));
+}
+.page[data-template='midnight'] .reelPhoto {
+  clip-path: polygon(8% 0, 92% 0, 100% 6%, 100% 94%, 92% 100%, 8% 100%, 0 94%, 0 6%);
+  overflow: hidden;
+}
+.page[data-template='midnight'] .clockUnit {
+  background: rgb(9 22 52 / 0.72);
+  border: 1px solid rgb(220 194 130 / 0.52);
+  clip-path: polygon(14% 0, 86% 0, 100% 18%, 100% 82%, 86% 100%, 14% 100%, 0 82%, 0 18%);
+  padding: 16px 8px;
+}
+.page[data-template='midnight'] .events .event {
+  padding: 20px;
+  background: rgb(7 18 43 / 0.56);
+  border-top: 2px solid rgb(220 194 130 / 0.55);
+  border-bottom: 1px solid rgb(220 194 130 / 0.28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* 4. IVORY (শুভ্র — Shantiniketan Airy Fine-Art Dawn):
+      Full Oval Botanical Cameo photo frame, luminous sunlit parchment chapters,
+      soft pill countdown medallions, light serene minimalism */
+.page[data-template='ivory'] .welcome,
+.page[data-template='ivory'] .countdown,
+.page[data-template='ivory'] .moments,
+.page[data-template='ivory'] .rsvp,
+.page[data-template='ivory'] .wish {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(255 250 242 / 0.82) 15%,
+    rgb(255 250 242 / 0.86) 85%,
+    transparent 100%
+  );
+}
+.page[data-template='ivory'] .reelStage {
+  max-width: 318px;
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 999px;
+  background: rgb(255 252 246 / 0.92);
+  border: 1px solid rgb(138 74 79 / 0.34);
+  box-shadow:
+    0 0 0 6px rgb(255 250 242 / 0.52),
+    0 22px 42px -22px rgb(90 35 43 / 0.35);
+}
+.page[data-template='ivory'] .reelPhoto {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.page[data-template='ivory'] .clockUnit {
+  border-radius: 999px;
+  padding: 14px 8px;
+  background: rgb(255 250 242 / 0.86);
+  border: 1px solid rgb(138 74 79 / 0.32);
+}
+.page[data-template='ivory'] .events .event {
+  padding: 20px 22px;
+  border-radius: 28px;
+  background: rgb(255 251 244 / 0.84);
+  border: 1px solid rgb(138 74 79 / 0.24);
+}
+
+/* 5. HOLUD (হলুদ সন্ধ্যা — Bengali Heritage Festive Utsav):
+      Festive double-gold tilted heritage tapestry stamp frame, warm terracotta
+      celebration bands, saffron-gold double borders */
+.page[data-template='holud'] .reelStage {
+  max-width: 356px;
+  margin-inline: auto;
+  padding: 11px;
+  border-radius: 14px;
+  border: 3px double rgb(248 212 143 / 0.88);
+  background: linear-gradient(155deg, rgb(118 24 12 / 0.84), rgb(74 14 5 / 0.92));
+  box-shadow:
+    0 0 0 6px rgb(248 212 143 / 0.14),
+    0 24px 44px -18px rgb(46 8 2 / 0.82);
+  transform: rotate(1.4deg);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-template='holud'] .reelStage:hover {
+  transform: rotate(0deg);
+}
+.page[data-template='holud'] .reelPhoto {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.page[data-template='holud'] .clockUnit {
+  border-radius: 10px;
+  border: 2px double rgb(248 212 143 / 0.65);
+  background: rgb(92 20 8 / 0.66);
+  padding: 14px 6px;
+}
+.page[data-template='holud'] .events .event {
+  padding: 20px;
+  border-radius: 14px;
+  border: 2px double rgb(248 212 143 / 0.56);
+  background: linear-gradient(145deg, rgb(96 20 9 / 0.66), rgb(64 12 5 / 0.72));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5 DISTINCT FORM CARDS (RSVP & WISHES), WELCOME LETTERS, ITINERARIES & NAVS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── GARDEN: Emerald Velvet Arch Pavilion Forms & Mughal Spine Itinerary ─ */
+.page[data-template='garden'] .welcome {
+  border-top: 1px solid rgb(230 211 161 / 0.25);
+}
+.page[data-template='garden'] .events .event {
+  padding: 22px 20px;
+  border-left: 3px solid #e6d3a1;
+  border-radius: 0 22px 22px 0;
+  background: linear-gradient(135deg, rgb(12 39 31 / 0.72), rgb(7 24 19 / 0.84));
+  box-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.7);
+}
+.page[data-template='garden'] .formPaper,
+.page[data-template='garden'] .wish .form {
+  padding: 28px 24px;
+  border-radius: 42px 42px 18px 18px;
+  border: 1.5px solid rgb(230 211 161 / 0.52);
+  background: radial-gradient(circle at 50% 0%, rgb(20 58 46 / 0.78), rgb(7 23 18 / 0.92));
+  box-shadow:
+    inset 0 0 0 6px rgb(230 211 161 / 0.1),
+    0 24px 48px -22px rgb(0 0 0 / 0.75);
+}
+.page[data-template='garden'] .chapterNav {
+  background: rgb(7 25 20 / 0.86);
+  border-color: rgb(230 211 161 / 0.42);
+}
+
+/* ── ROSE: Physical Ivory-Linen Couture Paper Folios & Left-Aligned Magazine ── */
+.page[data-template='rose'] .itinPath {
+  display: none;
+}
+.page[data-template='rose'] .welcome {
+  text-align: left;
+  max-width: min(calc(100% - 32px), 520px);
+  margin: 28px auto;
+  padding: 36px clamp(24px, 6vw, 40px);
+  border-radius: 6px;
+  background: linear-gradient(165deg, #fffbf6, #f5e6dc);
+  border: 1px solid rgb(224 188 168 / 0.85);
+  box-shadow:
+    0 24px 48px -22px rgb(34 10 15 / 0.72),
+    inset 0 0 0 8px #fffbf6,
+    inset 0 0 0 9px rgb(164 114 118 / 0.28);
+  --hero-ink: #4b1d25;
+  --hero-soft: #8a434d;
+  --faded: #6e454b;
+  --brass: #8a434d;
+  color: #4b1d25;
+  text-shadow: none;
+}
+.page[data-template='rose'] .events .eventList {
+  gap: 24px;
+}
+.page[data-template='rose'] .events .event,
+.page[data-template='rose'] .events .eventAlt {
+  grid-template-columns: auto minmax(0, 1fr);
+  text-align: left;
+  padding: 24px 22px;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #fffbf6, #f5e6dc);
+  border: 1px solid rgb(224 188 168 / 0.85);
+  box-shadow:
+    0 22px 40px -22px rgb(34 10 15 / 0.72),
+    inset 0 0 0 7px #fffbf6,
+    inset 0 0 0 8px rgb(164 114 118 / 0.25);
+  --hero-ink: #4b1d25;
+  --faded: #6e454b;
+  --hero-soft: #8d434d;
+  --scene-bg: #fff9f2;
+  color: #4b1d25;
+  text-shadow: none;
+}
+.page[data-template='rose'] .events .eventAlt > :first-child {
+  order: 0;
+}
+.page[data-template='rose'] .events .eventAlt .eventContent {
+  text-align: left;
+}
+.page[data-template='rose'] .events .eventAlt .eventDate,
+.page[data-template='rose'] .events .eventAlt .eventActions,
+.page[data-template='rose'] .events .eventAlt .secondaryActions {
+  justify-content: flex-start;
+}
+.page[data-template='rose'] .events .eventActions a {
+  background: #7d3640;
+  border-color: #7d3640;
+  color: #fff8f0;
+}
+.page[data-template='rose'] .events .eventActions button {
+  background: transparent;
+  border-color: #7d364080;
+  color: #5c242d;
+  backdrop-filter: none;
+}
+.page[data-template='rose'] .formPaper,
+.page[data-template='rose'] .wish .form {
+  padding: 28px 24px;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #fffbf6, #f5e6dc);
+  border: 1px solid rgb(224 188 168 / 0.9);
+  box-shadow:
+    0 24px 48px -20px rgb(34 10 15 / 0.78),
+    inset 0 0 0 8px #fffbf6,
+    inset 0 0 0 9px rgb(156 104 110 / 0.34);
+  color: #4b1d25;
+  text-shadow: none;
+  --hero-ink: #4b1d25;
+  --hero-soft: #7d3640;
+  --faded: #6e454b;
+}
+.page[data-template='rose'] :is(.formPaper, .wish .form) :is(label, legend, span, p, strong, small, h3) {
+  color: #4b1d25;
+  text-shadow: none;
+}
+.page[data-template='rose'] :is(.formPaper, .wish .form) :is(input, textarea, select) {
+  background: transparent;
+  color: #3f1820;
+  border: 0;
+  border-bottom: 1.5px solid #a8757c;
+  border-radius: 0;
+  padding-inline: 2px;
+}
+.page[data-template='rose'] .rsvp .choices label {
+  background: #fffdf9;
+  color: #5c242d;
+  border-color: #b4858b;
+}
+.page[data-template='rose'] .rsvp .choices .chosen,
+.page[data-template='rose'] :is(.rsvp .primary, .wish .outline) {
+  background: #7d3640;
+  border-color: #7d3640;
+  color: #fff8f0;
+}
+.page[data-template='rose'] .chapterNav {
+  background: rgb(255 248 242 / 0.92);
+  border-color: rgb(164 114 118 / 0.45);
+}
+.page[data-template='rose'] .chapterNav a {
+  color: #6b3d44;
+}
+.page[data-template='rose'] .chapterNav a[aria-current='location'] {
+  color: #4b1d25;
+  border-bottom-color: #7d3640;
+}
+
+/* ── MIDNIGHT: Art-Deco Symmetrical Gatsby Gala & Sharp Geometry ──────── */
+.page[data-template='midnight'] .itinPath {
+  display: none;
+}
+.page[data-template='midnight'] .welcome {
+  border-top: 2px solid rgb(220 194 130 / 0.48);
+  border-bottom: 2px solid rgb(220 194 130 / 0.48);
+}
+.page[data-template='midnight'] .events .eventList {
+  gap: 24px;
+}
+.page[data-template='midnight'] .events .event,
+.page[data-template='midnight'] .events .eventAlt {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  border-radius: 0;
+  border: 1px solid rgb(220 194 130 / 0.42);
+  border-top: 3px solid #dcc282;
+  background: rgb(7 18 43 / 0.78);
+  padding: 26px 22px;
+}
+.page[data-template='midnight'] .events .eventAlt > :first-child {
+  order: 0;
+}
+.page[data-template='midnight'] .events .eventContent,
+.page[data-template='midnight'] .events .eventAlt .eventContent {
+  text-align: center;
+}
+.page[data-template='midnight'] .events .eventDate,
+.page[data-template='midnight'] .events .eventActions,
+.page[data-template='midnight'] .events .secondaryActions,
+.page[data-template='midnight'] .events .eventAlt .eventDate,
+.page[data-template='midnight'] .events .eventAlt .eventActions,
+.page[data-template='midnight'] .events .eventAlt .secondaryActions {
+  justify-content: center;
+}
+.page[data-template='midnight'] .events .eventActions :is(a, button) {
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+}
+.page[data-template='midnight'] .formPaper,
+.page[data-template='midnight'] .wish .form {
+  padding: 28px 24px;
+  background: rgb(8 20 48 / 0.86);
+  border: 1.5px solid rgb(220 194 130 / 0.6);
+  clip-path: polygon(5% 0, 95% 0, 100% 4%, 100% 96%, 95% 100%, 5% 100%, 0 96%, 0 4%);
+}
+.page[data-template='midnight'] :is(.formPaper, .wish .form) :is(input, textarea, select),
+.page[data-template='midnight'] .rsvp .choices label,
+.page[data-template='midnight'] :is(.rsvp .primary, .wish .outline) {
+  border-radius: 3px;
+}
+.page[data-template='midnight'] .chapterNav {
+  border-radius: 4px;
+  background: rgb(6 16 38 / 0.9);
+  border-color: rgb(220 194 130 / 0.55);
+}
+
+/* ── IVORY: Sunlit Shantiniketan Open Fine-Art Book Ledger (Light Mode) ─ */
+.page[data-template='ivory'] .itinPath {
+  display: none;
+}
+.page[data-template='ivory'] .events {
+  background: linear-gradient(180deg, transparent 0%, rgb(255 251 245 / 0.92) 10%, rgb(255 251 245 / 0.94) 90%, transparent 100%);
+}
+.page[data-template='ivory'] .events .eventList {
+  gap: 8px;
+}
+.page[data-template='ivory'] .events .event,
+.page[data-template='ivory'] .events .eventAlt {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(138 74 79 / 0.24);
+  border-radius: 0;
+  padding: 26px 8px;
+}
+.page[data-template='ivory'] .events .eventAlt > :first-child {
+  order: 0;
+}
+.page[data-template='ivory'] .events .eventContent,
+.page[data-template='ivory'] .events .eventAlt .eventContent {
+  text-align: center;
+}
+.page[data-template='ivory'] .events .eventDate,
+.page[data-template='ivory'] .events .eventActions,
+.page[data-template='ivory'] .events .secondaryActions,
+.page[data-template='ivory'] .events .eventAlt .eventDate,
+.page[data-template='ivory'] .events .eventAlt .eventActions,
+.page[data-template='ivory'] .events .eventAlt .secondaryActions {
+  justify-content: center;
+}
+.page[data-template='ivory'] .formPaper,
+.page[data-template='ivory'] .wish .form {
+  padding: 28px 24px;
+  border-radius: 28px;
+  background: rgb(255 253 249 / 0.94);
+  border: 1px solid rgb(138 74 79 / 0.28);
+  box-shadow: 0 20px 44px -26px rgb(90 35 43 / 0.34);
+  text-shadow: none;
+}
+.page[data-template='ivory'] :is(.formPaper, .wish .form) :is(input, textarea, select) {
+  background: #fbf4ea;
+  color: #3c2125;
+  border-color: rgb(138 74 79 / 0.32);
+  border-radius: 14px;
+}
+.page[data-template='ivory'] .chapterNav {
+  background: rgb(255 251 244 / 0.94);
+  border-color: rgb(138 74 79 / 0.32);
+}
+.page[data-template='ivory'] .chapterNav a {
+  color: #7c4b50;
+}
+.page[data-template='ivory'] .chapterNav a[aria-current='location'] {
+  color: #5a232b;
+  border-bottom-color: #782330;
+}
+
+/* ── HOLUD: Festive Heritage Shagun Envelope Forms & Saffron Double-Frame */
+.page[data-template='holud'] .itinPath {
+  display: none;
+}
+.page[data-template='holud'] .welcome {
+  max-width: min(calc(100% - 28px), 540px);
+  margin: 24px auto;
+  border-radius: 16px;
+  border: 3px double rgb(248 212 143 / 0.72);
+  background: linear-gradient(155deg, rgb(104 20 9 / 0.84), rgb(64 10 4 / 0.92));
+}
+.page[data-template='holud'] .events .eventList {
+  gap: 22px;
+}
+.page[data-template='holud'] .formPaper,
+.page[data-template='holud'] .wish .form {
+  padding: 26px 22px;
+  border-radius: 14px;
+  border: 3px double rgb(248 212 143 / 0.85);
+  background: linear-gradient(155deg, rgb(104 20 9 / 0.88), rgb(64 10 4 / 0.94));
+  box-shadow:
+    0 0 0 6px rgb(248 212 143 / 0.12),
+    0 24px 48px -20px rgb(38 6 2 / 0.82);
+}
+.page[data-template='holud'] :is(.formPaper, .wish .form) :is(input, textarea, select) {
+  background: rgb(52 9 3 / 0.72);
+  border-color: rgb(248 212 143 / 0.55);
+}
+.page[data-template='holud'] .chapterNav {
+  background: rgb(74 13 5 / 0.9);
+  border: 1.5px solid rgb(248 212 143 / 0.58);
+}
+
+/* ── 5 Distinct Scroll-Reveal Section Choreographies (no uniform slide-up!) ─ */
+.page[data-template='rose'] [data-reveal][data-entered='true'] {
+  animation: roseEditorialGlide 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes roseEditorialGlide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page[data-template='midnight'] [data-reveal][data-entered='true'] {
+  animation: midnightUnclip 980ms cubic-bezier(0.18, 0.9, 0.24, 1) both;
+}
+@keyframes midnightUnclip {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    clip-path: inset(12% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.page[data-template='ivory'] [data-reveal][data-entered='true'] {
+  animation: ivoryMistReveal 1150ms cubic-bezier(0.25, 0.85, 0.3, 1) both;
+}
+@keyframes ivoryMistReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page[data-template='holud'] [data-reveal][data-entered='true'] {
+  animation: holudFestiveBloom 880ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+@keyframes holudFestiveBloom {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

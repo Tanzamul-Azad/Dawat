@@ -9,6 +9,8 @@ import { StorefrontFrame, StickyCta } from './storefront-chrome';
 import { Pricing, TemplateCollection } from './storefront';
 import { FAQ, FounderNote, PromiseBlock, Reviews } from './storefront-trust';
 import { HowItWorks, JourneyStrip, RsvpDemo } from './storefront-how';
+import { HomepageLiveShowcase } from './storefront-preview';
+import { ComparisonMatrix, WhatsAppShowcase } from './storefront-sections-extra';
 import { NAME_LIMIT, type CoupleNames } from './storefront-names';
 import { BondHero } from './storefront-hero';
 import s from './storefront-home.module.css';
@@ -112,26 +114,75 @@ function Story() {
   );
 }
 
-/** What the guest sees: the seal breaks, the flap lifts and the letter rises with their names. */
+/** What the guest sees: tap the wax seal (or scroll) for a silky 3D velvet envelope & gilded letter reveal. */
 function EnvelopeMoment() {
   const { locale } = useProductLocale();
-  const t = (bn: string, en: string) => (locale === 'bn' ? bn : en);
+  const bn = locale === 'bn';
+  const t = (b: string, e: string) => (bn ? b : e);
   const [names, setNames] = useState<CoupleNames>({ first: '', second: '' });
+  const [manualStep, setManualStep] = useState<number | null>(null);
   const couple = [names.first || t('মেহরিন', 'Mehrin'), names.second || t('আরিব', 'Arib')];
+
+  const steps = [
+    t('সিলমোহর ভাঙে', 'The gold seal opens'),
+    t('মখমল খাম খোলে', 'The velvet flap lifts'),
+    t('দাওয়াতপত্র উঠে আসে', 'The cotton card rises'),
+    t('আপনাদের নাম, আপনাদের দিন', 'Your names, your day'),
+  ];
+
+  // Smooth interactive step-through when visitor taps the seal or button
+  function playSequence() {
+    setManualStep(0);
+    window.setTimeout(() => setManualStep(1), 220);
+    window.setTimeout(() => setManualStep(2), 680);
+    window.setTimeout(() => setManualStep(3), 1220);
+  }
+
+  const manualVars: CSSProperties | undefined =
+    manualStep === null
+      ? undefined
+      : ({
+          '--p': manualStep === 0 ? '0' : manualStep === 1 ? '0.32' : manualStep === 2 ? '0.68' : '1',
+        } as CSSProperties);
+
   return (
-    <section className={s.envelopeScene} data-scene="pin" data-stages aria-labelledby="envelope-title">
+    <section
+      className={s.envelopeScene}
+      data-scene={manualStep === null ? 'pin' : undefined}
+      data-stages={manualStep === null ? '' : undefined}
+      data-stage={manualStep !== null ? String(manualStep) : undefined}
+      data-flap={manualStep !== null ? (manualStep >= 1 ? 'open' : 'closed') : undefined}
+      data-manual={manualStep !== null ? 'true' : undefined}
+      style={manualVars}
+      aria-labelledby="envelope-title"
+    >
       <div className={s.sticky} data-motion="static">
         <div className={s.steps}>
           <span className={st.eyebrow}>{t('অতিথি যা দেখেন', 'WHAT YOUR GUESTS SEE')}</span>
           <h2 id="envelope-title">{t('খাম খুললেই উৎসব', 'The celebration begins with the envelope')}</h2>
+          <p className={s.envLead}>
+            {t(
+              'স্ক্রল করুন অথবা খামের সোনালি সিলমোহরে ক্লিক করুন — নিচে নিজের নাম লিখলেই চিঠির ভেতরে সাথে সাথে বসে যাবে।',
+              'Scroll gently or tap the gold wax seal — type your names below to watch them embossed live onto the card.',
+            )}
+          </p>
           <ol>
-            <li>{t('সিলমোহর ভাঙে', 'The seal breaks')}</li>
-            <li>{t('খাম খোলে', 'The flap lifts')}</li>
-            <li>{t('চিঠি উঠে আসে', 'The letter rises')}</li>
-            <li>{t('আপনাদের নাম, আপনাদের দিন', 'Your names, your day')}</li>
+            {steps.map((label, idx) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  className={s.stepTrigger}
+                  onClick={() => setManualStep(idx)}
+                  aria-current={manualStep === idx ? 'step' : undefined}
+                >
+                  <span className={s.stepNum}>{bn ? `০${['১', '২', '৩', '৪'][idx]}` : `0${idx + 1}`}</span>
+                  <span>{label}</span>
+                </button>
+              </li>
+            ))}
           </ol>
           <fieldset className={s.nameFields}>
-            <legend>{t('নিজেদের নাম লিখে দেখুন', 'Try your own names')}</legend>
+            <legend>{t('নিজেদের নাম লিখে দেখুন', 'Try your own names live')}</legend>
             <label>
               <span>{t('প্রথম নাম', 'First name')}</span>
               <input
@@ -153,11 +204,17 @@ function EnvelopeMoment() {
           </fieldset>
         </div>
         <div className={s.stage}>
+          <div className={s.envHalo} aria-hidden="true" />
           <div className={s.envelope}>
-            <div className={s.back} aria-hidden="true" />
+            <div className={s.back} aria-hidden="true">
+              <div className={s.goldLiner} />
+            </div>
             <article className={s.letter} aria-label={t('নমুনা দাওয়াত', 'Sample invitation')}>
               <div className={s.letterInner}>
-                <span>{t('শুভ বিবাহ', 'THE WEDDING OF')}</span>
+                <em className={s.letterCrest} aria-hidden="true">
+                  ✦
+                </em>
+                <span>{t('শুভ বিবাহ · সাদর আমন্ত্রণ', 'THE WEDDING OF')}</span>
                 <strong>{couple[0]}</strong>
                 <i>{t('ও', '&')}</i>
                 <strong>{couple[1]}</strong>
@@ -171,10 +228,26 @@ function EnvelopeMoment() {
             </article>
             <div className={s.pocket} aria-hidden="true" />
             <div className={s.flap} aria-hidden="true" />
-            <div className={s.seal} aria-hidden="true">
-              <span>{t('দ', 'D')}</span>
-              <span>{t('দ', 'D')}</span>
-            </div>
+            <button
+              type="button"
+              className={s.seal}
+              onClick={playSequence}
+              aria-label={t('সিলমোহরে ক্লিক করে খাম খুলুন', 'Click the wax seal to open the envelope')}
+            >
+              <span className={s.sealCore}>
+                <b>{t('দ', 'D')}</b>
+              </span>
+            </button>
+          </div>
+          <div className={s.envActions}>
+            <button type="button" className={s.envPlayBtn} onClick={playSequence}>
+              {manualStep === 3 ? t('আবার খুলে দেখুন', 'Replay opening') : t('খাম খুলে দেখুন', 'Open envelope')}
+            </button>
+            {manualStep !== null && (
+              <button type="button" className={s.envResetBtn} onClick={() => setManualStep(null)}>
+                {t('স্ক্রল মোডে ফিরুন', 'Return to scroll')}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -218,13 +291,16 @@ export function StorefrontHome({ paymentPromise }: { paymentPromise?: PaymentRev
       <div className={s.root}>
         <BondHero />
         <Story />
+        <HomepageLiveShowcase />
         <TemplateCollection />
         <EnvelopeMoment />
+        <WhatsAppShowcase />
         <JourneyStrip />
         <div className={x.bandIvory}>
           <HowItWorks />
           <RsvpDemo />
         </div>
+        <ComparisonMatrix />
         <div className={x.bandWine}>
           <PromiseBlock paymentPromise={paymentPromise} />
         </div>

@@ -34,9 +34,33 @@
     filter 2000ms ease-out;
 }
 
-.backdrop:has(~ .cover[data-phase='closed']) .painting {
+.backdrop:not([data-cinema='true']):has(~ .cover[data-phase='closed']) .painting {
   transform: scale(1.24);
   filter: blur(11px) brightness(0.84);
+}
+
+.cinemaVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 640ms ease;
+  pointer-events: none;
+}
+
+.cinemaVisible {
+  opacity: 1;
+}
+
+.backdrop[data-cinema='true'][data-phase='closed'] .veil {
+  opacity: 0.35;
+}
+
+.backdrop[data-cinema='true'][data-phase='opening'] .veil {
+  opacity: 0.16;
+  transition: opacity 700ms ease;
 }
 
 .painting img {
@@ -608,7 +632,7 @@
 
 .first {
   grid-area: 1 / 1;
-  align-self: center;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -619,30 +643,62 @@
   text-shadow: var(--hero-shadow, 0 2px 18px #000000cc);
 }
 
-.cover[data-phase='closed'] .first {
+/* Precision per-plate typography placement inside each bespoke plate's open breathing space */
+.cover[data-template='garden'] .first {
+  justify-content: flex-start;
+  padding-top: clamp(72px, 11svh, 120px);
+}
+
+.cover[data-template='midnight'] .first {
+  justify-content: flex-end;
+  padding-top: clamp(220px, 44svh, 390px);
+  padding-bottom: clamp(54px, 8svh, 88px);
+}
+
+.cover[data-template='ivory'] .first {
+  justify-content: flex-start;
+  padding-top: clamp(64px, 10svh, 110px);
+}
+
+.cover[data-template='holud'] .first {
+  justify-content: flex-start;
+  padding-top: clamp(82px, 13svh, 132px);
+}
+
+.cover[data-template='rose'] .first {
+  justify-content: center;
+  padding-block: clamp(72px, 11svh, 118px);
+}
+
+/* Keep hero completely hidden while closed OR while the cinema opening video reveals the full background first! */
+.cover[data-phase='closed'] .first,
+.cover[data-cinema='true'][data-phase='opening'] .first {
   visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .heroOpen {
   position: relative;
   isolation: isolate;
-  width: min(100%, 540px);
+  width: min(100%, 520px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(20px, 4vw, 36px) clamp(12px, 3vw, 24px);
+  padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 22px);
 }
 
+/* Subtle, edge-free open-air contrast whisper only — ZERO blurry boxes over the artwork! */
 .heroOpen:before {
   content: '';
   position: absolute;
-  inset: -14% -18%;
+  inset: -10% -14%;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--scrim, #091d16) 64%, transparent),
-    transparent 84%
+    color-mix(in srgb, var(--scrim, #091d16) 24%, transparent),
+    transparent 76%
   );
 }
 
@@ -650,14 +706,105 @@
   margin: 0;
 }
 
-.cover[data-phase='opening'] .heroOpen > *,
+/* Default staggered reveal once the background design has fully opened */
 .cover[data-phase='open'] .heroOpen > * {
-  animation: arrive 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--step, 0) * 140ms + var(--wait, 0ms));
+  animation: arrive 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--step, 0) * 165ms + 320ms);
 }
 
-.cover[data-phase='opening'] .heroOpen {
-  --wait: 860ms;
+.cover:not([data-cinema='true'])[data-phase='opening'] .heroOpen > * {
+  animation: arrive 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--step, 0) * 140ms + var(--wait, 860ms));
+}
+
+/* 5 Distinct Per-Card Bespoke Hero Reveal Choreographies (after background unveils!) */
+/* 1. GARDEN: Royal Mughal golden ink-rise with breathing letter-spacing settle */
+.cover[data-template='garden'][data-phase='open'] .heroOpen > * {
+  animation: mughalInkRise 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--step, 0) * 170ms + 340ms);
+}
+@keyframes mughalInkRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* 2. ROSE: Parisian Couture silken calligraphic horizontal wipe */
+.cover[data-template='rose'][data-phase='open'] .heroOpen > * {
+  animation: coutureSilkWipe 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--step, 0) * 175ms + 320ms);
+}
+@keyframes coutureSilkWipe {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* 3. MIDNIGHT: Celestial starlight iris bloom right beneath the fanned peacock */
+.cover[data-template='midnight'][data-phase='open'] .heroOpen > * {
+  animation: celestialStarBloom 1200ms cubic-bezier(0.18, 0.9, 0.24, 1) both;
+  animation-delay: calc(var(--step, 0) * 165ms + 360ms);
+}
+@keyframes celestialStarBloom {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+    letter-spacing: 0.12em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 4. IVORY: Shantiniketan morning-mist petal drift downward */
+.cover[data-template='ivory'][data-phase='open'] .heroOpen > * {
+  animation: dawnMistFloat 1350ms cubic-bezier(0.25, 0.85, 0.3, 1) both;
+  animation-delay: calc(var(--step, 0) * 175ms + 340ms);
+}
+@keyframes dawnMistFloat {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. HOLUD: Festive marigold spring-bloom settle */
+.cover[data-template='holud'][data-phase='open'] .heroOpen > * {
+  animation: utsavSpringBloom 1100ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+  animation-delay: calc(var(--step, 0) * 155ms + 320ms);
+}
+@keyframes utsavSpringBloom {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cover[data-phase='open'] .scroll {
+  animation: arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) 1450ms both;
 }
 
 .heroOpen > :nth-child(2) {
@@ -1673,6 +1820,107 @@
 }
 .cover[data-cover='doors'][data-phase='opening'] .heroOpen {
   --wait: 2000ms;
+}
+
+/* Cinema-video cards let the real MP4 opening play cleanly by fading out the static cover immediately on tap! */
+.cover[data-cinema='true'][data-phase='opening'] .envelope {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+.cover[data-cinema='true'][data-phase='opening'] .heroOpen {
+  --wait: 2800ms;
+}
+.cover[data-cover='doors'][data-cinema='true'][data-phase='opening'] .heroOpen {
+  --wait: 3300ms;
+}
+
+/* Open-air delicate per-card hero typography & monogram voices — ZERO blurry boxes! */
+.cover[data-template='garden'] .heroOpen {
+  padding: clamp(18px, 4vw, 28px) clamp(16px, 4vw, 28px);
+}
+.cover[data-template='rose'] .heroOpen {
+  padding-block: clamp(20px, 4vw, 30px);
+}
+.cover[data-template='rose'] .heroMonogram {
+  border-radius: 2px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-inline: 0;
+  letter-spacing: 0.22em;
+}
+.cover[data-template='rose'] .heroOpen::after {
+  content: '';
+  position: absolute;
+  inset: 0 14%;
+  border-top: 1px solid rgb(242 213 178 / 0.56);
+  border-bottom: 1px solid rgb(242 213 178 / 0.56);
+  pointer-events: none;
+  transform: scaleX(0);
+}
+.cover[data-template='rose'][data-phase='open'] .heroOpen::after {
+  animation: lineDrawOut 1100ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+@keyframes lineDrawOut {
+  to {
+    transform: scaleX(1);
+  }
+}
+.cover[data-template='rose'] .names {
+  font: italic 400 clamp(44px, 12.5vw, 76px) / 1.06 var(--font-display), var(--font-bangla), serif !important;
+  letter-spacing: 0.02em;
+}
+.cover[data-template='rose']:lang(bn) .names {
+  font: 500 clamp(38px, 11vw, 66px) / 1.28 var(--font-bangla), serif !important;
+}
+.cover[data-template='midnight'] .heroOpen {
+  padding: clamp(12px, 2.5vw, 20px) clamp(16px, 4vw, 28px);
+}
+.cover[data-template='midnight'] .heroMonogram {
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgb(220 194 130 / 0.65);
+  letter-spacing: 0.24em;
+}
+.cover[data-template='midnight'] .names {
+  font: 500 clamp(36px, 10.5vw, 62px) / 1.12 var(--font-display), var(--font-bangla), serif !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cover[data-template='midnight']:lang(bn) .names {
+  font: 600 clamp(36px, 10.5vw, 62px) / 1.3 var(--font-bangla), serif !important;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.cover[data-template='ivory'] .heroOpen {
+  padding: clamp(14px, 3vw, 24px) clamp(16px, 4vw, 28px);
+}
+.cover[data-template='ivory'] .heroMonogram {
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  letter-spacing: 0.2em;
+}
+.cover[data-template='ivory'] .names {
+  font: 400 clamp(44px, 13vw, 78px) / 1.08 'Dawat Ivory Serif', var(--font-display), serif !important;
+  letter-spacing: 0.03em;
+}
+.cover[data-template='ivory']:lang(bn) .names {
+  font: 400 clamp(40px, 11.5vw, 68px) / 1.32 var(--font-bangla), serif !important;
+}
+.cover[data-template='holud'] .heroOpen {
+  padding: clamp(16px, 3.4vw, 26px) clamp(16px, 4vw, 28px);
+}
+.cover[data-template='holud'] .heroMonogram {
+  border-radius: 4px;
+  border: 2px double rgb(248 212 143 / 0.78);
+  background: rgb(74 14 5 / 0.65);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Designs with their own first page: the cover lies over it until opened. */
