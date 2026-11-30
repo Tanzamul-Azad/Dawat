@@ -20,3 +20,5 @@
 !**/.env.example
 *.pem
 *.key
+
+.worktrees/
