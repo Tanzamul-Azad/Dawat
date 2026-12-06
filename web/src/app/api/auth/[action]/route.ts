@@ -46,11 +46,20 @@ export async function POST(request: Request, context: { params: Promise<{ action
         );
       return { verified: true };
     }
-    const s = await session();
     if (action === 'logout') {
-      const { error } = await s.db.auth.signOut();
+      const { error } = await db.auth.signOut();
       if (error) throw new HttpError(503, 'SIGNOUT_FAILED', 'Could not sign out. Please retry.');
       return { signedOut: true };
+    }
+    const s = await session();
+    if (action === 'mfa-enroll' || action === 'mfa-verify') {
+      const role = await s.db
+        .from('staff_roles')
+        .select('active')
+        .eq('user_id', s.user.id)
+        .maybeSingle();
+      if (role.error) throw new HttpError(503, 'MFA_FAILED', 'Could not verify seller access.');
+      if (!role.data?.active) throw new HttpError(403, 'FORBIDDEN', 'Verified seller access is required.');
     }
     if (action === 'mfa-enroll') {
       const factors = await s.db.auth.mfa.listFactors();

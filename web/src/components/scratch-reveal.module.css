@@ -58,7 +58,7 @@
 }
 :global([data-template='holud']) .under,
 :global([data-template='holud']) .foil {
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(16% 0, 84% 0, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0 84%, 0 16%);
 }
 .title {
   margin: 4px 0 18px !important;

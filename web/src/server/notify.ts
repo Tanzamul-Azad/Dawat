@@ -88,7 +88,7 @@ export function afterPaymentCommand(db: Db, input: PaymentCommand, result: unkno
 export function afterSellerCommand(db: Db, input: { kind: string; orderId?: string }, result: unknown) {
   return quietly(async () => {
     const out = result as { weddingId?: string; orderId?: string };
-    if (input.kind !== 'activate' || !out?.weddingId || !out.orderId) return;
+    if (!['activate', 'verify-confirm-activate'].includes(input.kind) || !out?.weddingId || !out.orderId) return;
     const r = (await db.from('sales_requests').select('*').eq('order_id', out.orderId).maybeSingle())
       .data as SalesRequest | null;
     const order = r

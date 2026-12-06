@@ -45,6 +45,7 @@ export function SalesDesk({
   const [origin, setOrigin] = useState('');
   useEffect(() => setOrigin(window.location.origin), []);
   const [dirty, setDirty] = useState(false);
+  const initialTemplate = templateId === 'custom' ? 'custom' : findTemplate(templateId).id;
   const [restoredDraft, setRestoredDraft] = useState(false);
   const [draft, setDraft] = useState<{
     name: string;
@@ -52,13 +53,12 @@ export function SalesDesk({
     brief: string;
     phone: string;
     template: TemplateId | 'custom';
-  } | null>(names ? { name: '', date: '', brief: namesNote, phone: '', template: templates[0].id } : null);
+  } | null>(names ? { name: '', date: '', brief: namesNote, phone: '', template: initialTemplate } : null);
   const draftKey = `dawat:request-draft:${email}`;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [filter, setFilter] = useState('all');
-  const initialTemplate = templateId === 'custom' ? 'custom' : findTemplate(templateId).id;
   const [chosen, setChosen] = useState<TemplateId | 'custom'>(initialTemplate);
   const [cursors, setCursors] = useState<(string | undefined)[]>([undefined]);
   const attempt = useRef<{ signature: string; key: string } | null>(null);
@@ -102,8 +102,9 @@ export function SalesDesk({
         typeof saved.date === 'string' &&
         typeof saved.brief === 'string'
       ) {
-        const template =
-          saved.template === 'custom' || templates.some((d) => d.id === saved.template)
+        const template = templateId
+          ? initialTemplate
+          : saved.template === 'custom' || templates.some((d) => d.id === saved.template)
             ? saved.template
             : initialTemplate;
         setDraft({
@@ -921,7 +922,40 @@ export function SalesDesk({
                                 'যাচাইয়ের বিবরণ / গ্রাহককে জানানোর কারণ',
                                 'Verification evidence / reason visible to customer',
                               )}
-                              <textarea name="reason" minLength={10} maxLength={1000} required rows={2} />
+                              <textarea
+                                name="reason"
+                                minLength={10}
+                                maxLength={1000}
+                                required
+                                rows={2}
+                              />
+                              <span style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+                                {(reviewDecision === 'reject'
+                                  ? [
+                                      t('প্রদত্ত TrxID মেলেনি', 'TrxID not matched in bKash app'),
+                                      t('টাকার পরিমাণ পূর্ণ নয়', 'Received amount does not match order'),
+                                    ]
+                                  : [
+                                      t('bKash অ্যাপে আসল লেনদেন যাচাই সম্পন্ন', 'Matched transfer in bKash app'),
+                                      t('রেফারেন্স ও প্রেরক নম্বর মিলেছে', 'Verified TrxID, amount and sender'),
+                                    ]
+                                ).map((chip) => (
+                                  <button
+                                    key={chip}
+                                    type="button"
+                                    className={s.quiet}
+                                    style={{ padding: '4px 10px', fontSize: 12, minHeight: 28 }}
+                                    onClick={(e) => {
+                                      const ta = e.currentTarget
+                                        .closest('label')
+                                        ?.querySelector('textarea[name="reason"]') as HTMLTextAreaElement | null;
+                                      if (ta) ta.value = chip;
+                                    }}
+                                  >
+                                    {chip}
+                                  </button>
+                                ))}
+                              </span>
                             </label>
                             {reviewDecision === 'verify' && progress?.status === 'reviewing' && (
                               <label className={c.consent}>
@@ -948,7 +982,7 @@ export function SalesDesk({
                       )}
                     </div>
                   ))}
-                  {current.order_id && (
+                  {current.order_id && progress?.access !== 'active' && (
                     <a className={s.button} href={`/admin/orders/?order=${current.order_id}`}>
                       {t(
                         'এই অর্ডার নিশ্চিত করে আয়োজনের পাতা চালু করুন',
@@ -1042,6 +1076,7 @@ export function SalesDesk({
                     progress.status === 'reviewing' &&
                     !paymentPending && (
                       <form
+                        key={current.id}
                         className={`${s.form} ${c.paymentForm}`}
                         onSubmit={(e) => {
                           const v = formValues(e);
@@ -1069,6 +1104,7 @@ export function SalesDesk({
                               autoComplete="tel"
                               minLength={11}
                               maxLength={20}
+                              defaultValue={current.customer_phone ?? ''}
                               placeholder="01XXXXXXXXX"
                               required
                             />
@@ -1084,7 +1120,7 @@ export function SalesDesk({
                               autoComplete="off"
                               spellCheck={false}
                               dir="ltr"
-                              placeholder={t('সফল লেনদেনের TrxID', 'TrxID from the successful transfer')}
+                              placeholder={t('যেমন: BG74K92X1M (সফল লেনদেনের TrxID)', 'e.g. BG74K92X1M (bKash TrxID)')}
                             />
                           </label>
                           <p className={s.muted}>

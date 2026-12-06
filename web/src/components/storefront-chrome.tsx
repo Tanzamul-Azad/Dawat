@@ -229,7 +229,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label={t('নকশা', 'Designs')}>
           <strong>{t('নকশা', 'Designs')}</strong>
-          <a href="/demo/noor-mahal/">{t('নূর মহল (সিনেমা ভিডিও)', 'Noor Mahal (Cinema Video)')}</a>
+          <a href="/demo/?template=garden">{t('মার্বেল বাগান (সিনেমা ভিডিও)', 'Marble Garden (Cinema Video)')}</a>
           <a href="/templates/">{t('সব নকশা', 'All designs')}</a>
           <a href="/pricing/">{t('দাম', 'Pricing')}</a>
         </nav>
@@ -251,14 +251,6 @@ export function SiteFooter() {
         <span className={s.bkash}>
           <i aria-hidden="true" />
           {t('bKash-এ পেমেন্ট', 'Pay with bKash')}
-        </span>
-        <span className={s.payChip}>
-          <i style={{ background: '#eb5e28' }} aria-hidden="true" />
-          {t('Nagad', 'Nagad')}
-        </span>
-        <span className={s.payChip}>
-          <i style={{ background: '#d4a64a' }} aria-hidden="true" />
-          {t('ব্যাংক ট্রান্সফার', 'Bank Transfer')}
         </span>
         <span className={s.payNote}>
           {t('প্রতিটি পেমেন্ট মানুষ দিয়ে মিলিয়ে দেখা হয়।', 'Every payment is checked by a person.')}

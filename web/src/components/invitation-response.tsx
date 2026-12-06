@@ -5,6 +5,7 @@ import { type Guest, type Invitation, type Workspace } from '@/features/workspac
 import { localId } from '@/features/workspace/local-id';
 import {
   eventText,
+  firstGrapheme,
   guestText,
   localNames,
   number,
@@ -223,7 +224,7 @@ export function InvitationResponse({ invitation, guest, events, locale, update, 
                 <div className={s.sealStampWrap}>
                   <WaxSealCrest
                     className={s.sealStamp}
-                    initials={[names[0].slice(0, 1), names[1].slice(0, 1)]}
+                    initials={[firstGrapheme(names[0]), firstGrapheme(names[1])]}
                   />
                 </div>
                 <span className={s.receiptBadge}>

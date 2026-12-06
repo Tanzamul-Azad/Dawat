@@ -5,13 +5,14 @@ import type { SalesPage, SalesRequest, SalesProgress, PaymentSubmission } from '
 import { z } from 'zod';
 
 export async function listSales(staff = false, cursor?: string): Promise<SalesPage> {
-  const { db } = await (staff ? staffSession() : session());
+  const { db, user } = await (staff ? staffSession() : session());
   let query = db
     .from('sales_requests')
     .select('*')
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
     .limit(26);
+  if (!staff) query = query.eq('user_id', user.id);
   if (cursor) {
     const [at, id] = z.tuple([z.iso.datetime({ offset: true }), z.uuid()]).parse(cursor.split('|'));
     query = query.or(`created_at.lt.${at},and(created_at.eq.${at},id.lt.${id})`);
@@ -47,8 +48,8 @@ export async function listSales(staff = false, cursor?: string): Promise<SalesPa
       ];
     });
   }
-  const payments = visible.length
-    ? await db
+  let paymentsQuery = visible.length
+    ? db
         .from('payment_submissions')
         .select('*')
         .in(
@@ -57,7 +58,9 @@ export async function listSales(staff = false, cursor?: string): Promise<SalesPa
         )
         .order('created_at', { ascending: false })
         .limit(250)
-    : { data: [], error: null };
+    : null;
+  if (paymentsQuery && !staff) paymentsQuery = paymentsQuery.eq('user_id', user.id);
+  const payments = paymentsQuery ? await paymentsQuery : { data: [], error: null };
   dbError(payments.error);
   return {
     requests: visible,

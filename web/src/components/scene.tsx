@@ -81,9 +81,11 @@ function initial(name: string) {
 export function SceneBackdrop({
   id,
   phase = 'open',
+  onOpeningEnded,
 }: {
   id: TemplateId;
   phase?: 'closed' | 'opening' | 'open';
+  onOpeningEnded?: () => void;
 }) {
   const layer = useRef<HTMLDivElement>(null);
   const openVid = useRef<HTMLVideoElement>(null);
@@ -101,6 +103,9 @@ export function SceneBackdrop({
         ov.currentTime = 0;
         ov.play?.()?.catch?.(() => {});
       }
+      // Pre-warm the ambient loop while opening plays so handoff is seamless on 4G.
+      const av = ambVid.current;
+      if (av && av.preload === 'none') av.preload = 'auto';
     } else if (phase === 'open') {
       const av = ambVid.current;
       if (av) {
@@ -239,6 +244,7 @@ export function SceneBackdrop({
               muted
               playsInline
               preload="metadata"
+              onEnded={onOpeningEnded}
             />
           </>
         )}

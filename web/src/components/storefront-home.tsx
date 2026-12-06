@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Lenis from 'lenis';
 import { ArrowRight, Flower2, MessageCircle, ShieldCheck, UsersRound } from 'lucide-react';
 import { whatsappLink } from '@/features/production/catalog';
@@ -11,7 +11,7 @@ import { FAQ, FounderNote, PromiseBlock, Reviews } from './storefront-trust';
 import { HowItWorks, JourneyStrip, RsvpDemo } from './storefront-how';
 import { HomepageLiveShowcase } from './storefront-preview';
 import { ComparisonMatrix, WhatsAppShowcase } from './storefront-sections-extra';
-import { NAME_LIMIT, type CoupleNames } from './storefront-names';
+import { NAME_LIMIT, withNames, type CoupleNames } from './storefront-names';
 import { BondHero } from './storefront-hero';
 import s from './storefront-home.module.css';
 import st from './storefront.module.css';
@@ -25,7 +25,11 @@ const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, v
 
 function useSmoothScroll() {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !matchMedia('(pointer: fine)').matches
+    )
+      return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: { offset: -72 } });
     return () => lenis.destroy();
   }, []);
@@ -121,7 +125,15 @@ function EnvelopeMoment() {
   const t = (b: string, e: string) => (bn ? b : e);
   const [names, setNames] = useState<CoupleNames>({ first: '', second: '' });
   const [manualStep, setManualStep] = useState<number | null>(null);
+  const seqTimers = useRef<number[]>([]);
   const couple = [names.first || t('মেহরিন', 'Mehrin'), names.second || t('আরিব', 'Arib')];
+
+  useEffect(() => {
+    return () => {
+      seqTimers.current.forEach((id) => window.clearTimeout(id));
+      seqTimers.current = [];
+    };
+  }, []);
 
   const steps = [
     t('সিলমোহর ভাঙে', 'The gold seal opens'),
@@ -132,10 +144,13 @@ function EnvelopeMoment() {
 
   // Smooth interactive step-through when visitor taps the seal or button
   function playSequence() {
+    seqTimers.current.forEach((id) => window.clearTimeout(id));
     setManualStep(0);
-    window.setTimeout(() => setManualStep(1), 220);
-    window.setTimeout(() => setManualStep(2), 680);
-    window.setTimeout(() => setManualStep(3), 1220);
+    seqTimers.current = [
+      window.setTimeout(() => setManualStep(1), 220),
+      window.setTimeout(() => setManualStep(2), 680),
+      window.setTimeout(() => setManualStep(3), 1220),
+    ];
   }
 
   const manualVars: CSSProperties | undefined =
@@ -243,6 +258,12 @@ function EnvelopeMoment() {
             <button type="button" className={s.envPlayBtn} onClick={playSequence}>
               {manualStep === 3 ? t('আবার খুলে দেখুন', 'Replay opening') : t('খাম খুলে দেখুন', 'Open envelope')}
             </button>
+            <a
+              href={names.first || names.second ? withNames('/templates/', names) : '/templates/'}
+              className={s.envResetBtn}
+            >
+              {t('নকশা দেখুন', 'Browse designs')}
+            </a>
             {manualStep !== null && (
               <button type="button" className={s.envResetBtn} onClick={() => setManualStep(null)}>
                 {t('স্ক্রল মোডে ফিরুন', 'Return to scroll')}

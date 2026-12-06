@@ -1566,6 +1566,10 @@
   --rsvp-accent: #e6cf97;
   --itin-ink: #173f31;
   --itin-fill: #c9a85c38;
+  --reel-ink: #f8efd9;
+  --reel-button: #1a4737;
+  --reel-button-ink: #fff4dc;
+  --reel-button-edge: #e6d3a199;
   --surround: #0b1f18;
 }
 .page[data-template='midnight'] {
@@ -1612,6 +1616,10 @@
   --rsvp-accent: #e2c682;
   --itin-ink: #152a57;
   --itin-fill: #c9ab6436;
+  --reel-ink: #f7edd3;
+  --reel-button: #152a57;
+  --reel-button-ink: #f8efd6;
+  --reel-button-edge: #dcc28299;
   --surround: #050d20;
 }
 .page[data-template='ivory'] {
@@ -1659,6 +1667,10 @@
   --rsvp-accent: #e6cc9c;
   --itin-ink: #732632;
   --itin-fill: #8b9a7d33;
+  --reel-ink: #5a232b;
+  --reel-button: #782330;
+  --reel-button-ink: #fff6ea;
+  --reel-button-edge: #c9a85c88;
   --surround: #3a2a26;
 }
 .page[data-template='holud'] {
@@ -1705,6 +1717,10 @@
   --rsvp-accent: #f5cf84;
   --itin-ink: #73131f;
   --itin-fill: #e2bd6c3b;
+  --reel-ink: #fff1cf;
+  --reel-button: #851d14;
+  --reel-button-ink: #fff4d8;
+  --reel-button-edge: #f8d48f99;
   --surround: #3d0f06;
 }
 
@@ -2483,6 +2499,10 @@
   --rsvp-bg: #5d3237;
   --rsvp-deep: #3d1e22;
   --rsvp-ink: #fff6ee;
+  --reel-ink: #fff7ef;
+  --reel-button: #7d3640;
+  --reel-button-ink: #fff8f0;
+  --reel-button-edge: #f2d5b299;
   --rsvp-accent: #f2d5b2;
   --itin-ink: #7d3640;
   --itin-fill: #d4b09933;
@@ -2648,9 +2668,10 @@
   max-width: 372px;
   margin-inline: auto;
   padding: 12px;
-  background: linear-gradient(145deg, rgb(220 194 130 / 0.6), rgb(14 31 68 / 0.85));
-  clip-path: polygon(9% 0, 91% 0, 100% 7%, 100% 93%, 91% 100%, 9% 100%, 0 93%, 0 7%);
-  filter: drop-shadow(0 24px 36px rgb(2 8 24 / 0.8));
+  border-radius: 6px;
+  border: 1.5px solid rgb(220 194 130 / 0.65);
+  background: linear-gradient(145deg, rgb(220 194 130 / 0.28), rgb(14 31 68 / 0.92));
+  box-shadow: 0 24px 36px rgb(2 8 24 / 0.68);
 }
 .page[data-template='midnight'] .reelPhoto {
   clip-path: polygon(8% 0, 92% 0, 100% 6%, 100% 94%, 92% 100%, 8% 100%, 0 94%, 0 6%);
@@ -2943,9 +2964,11 @@
 .page[data-template='midnight'] .formPaper,
 .page[data-template='midnight'] .wish .form {
   padding: 28px 24px;
-  background: rgb(8 20 48 / 0.86);
-  border: 1.5px solid rgb(220 194 130 / 0.6);
-  clip-path: polygon(5% 0, 95% 0, 100% 4%, 100% 96%, 95% 100%, 5% 100%, 0 96%, 0 4%);
+  background: rgb(8 20 48 / 0.88);
+  border: 1.5px solid rgb(220 194 130 / 0.65);
+  outline: 1px solid rgb(220 194 130 / 0.25);
+  outline-offset: -8px;
+  border-radius: 4px;
 }
 .page[data-template='midnight'] :is(.formPaper, .wish .form) :is(input, textarea, select),
 .page[data-template='midnight'] .rsvp .choices label,
@@ -3110,5 +3133,31 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome,
+  .dateKeepsake,
+  .countdown,
+  .events,
+  .moments,
+  .noPhoto,
+  .rsvp,
+  .wish,
+  .previewPanel {
+    padding: 30px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .chapterNav {
+    gap: 4px 10px;
+    padding: 2px 12px;
+    max-width: calc(100% - 20px);
+  }
+  .chapterNav a {
+    min-height: 40px;
+    font-size: 11px;
   }
 }

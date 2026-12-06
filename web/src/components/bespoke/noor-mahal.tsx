@@ -12,7 +12,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { countdown, number, type Locale } from '@/features/invitation/content';
+import { countdown, firstGrapheme, number, type Locale } from '@/features/invitation/content';
 import s from './noor-mahal.module.css';
 
 const OPENING_VIDEO = '/video/noor-mahal-opening.mp4';
@@ -125,8 +125,8 @@ function downloadIcs(c: Ceremony, couple: string, bn: boolean) {
 }
 
 function monogramOf(a: string, b: string) {
-  const c1 = Array.from(a.trim())[0] ?? 'M';
-  const c2 = Array.from(b.trim())[0] ?? 'A';
+  const c1 = firstGrapheme(a, 'M');
+  const c2 = firstGrapheme(b, 'A');
   return `${c1} · ${c2}`;
 }
 
@@ -219,8 +219,8 @@ export function NoorMahalInvitation({
     }
   }
 
-  function openCinemaDoors() {
-    if (phase !== 'closed') return;
+  function openCinemaDoors(force = false) {
+    if (!force && phase !== 'closed') return;
     startMusic();
     const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (quiet) {
@@ -237,6 +237,7 @@ export function NoorMahalInvitation({
     }
     // Pre-warm ambient loop silently so transition is seamless
     ambientVidRef.current?.load();
+    if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
     fallbackTimer.current = window.setTimeout(finishOpening, 5200);
   }
 
@@ -248,7 +249,7 @@ export function NoorMahalInvitation({
       openVidRef.current.currentTime = 0;
     }
     window.setTimeout(() => {
-      openCinemaDoors();
+      openCinemaDoors(true);
     }, 240);
   }
 
@@ -339,7 +340,7 @@ export function NoorMahalInvitation({
           <button
             type="button"
             className={s.sealBtn}
-            onClick={openCinemaDoors}
+            onClick={() => openCinemaDoors()}
             aria-label={t('সিলমোহরে ট্যাপ করে প্রাসাদের দুয়ার খুলুন', 'Tap the gold seal to open the palace doors')}
           >
             <span className={s.sealMono}>{monogramOf(nameA, nameB)}</span>
@@ -348,7 +349,7 @@ export function NoorMahalInvitation({
 
           <div className={s.coverFoot}>
             <p className={s.coverCouple}>{coupleLine}</p>
-            <button type="button" className={s.coverTapRibbon} onClick={openCinemaDoors}>
+            <button type="button" className={s.coverTapRibbon} onClick={() => openCinemaDoors()}>
               <Sparkles size={14} aria-hidden="true" />
               {t('দুয়ার খুলুন · ভিডিও ও গানসহ', 'Open the Doors · With Cinema & Music')}
             </button>

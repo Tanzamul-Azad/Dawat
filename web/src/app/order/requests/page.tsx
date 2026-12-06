@@ -9,7 +9,8 @@ export default async function Page({
 }: {
   searchParams: Promise<{ template?: string; names?: string }>;
 }) {
-  const { template, names: rawNames } = await searchParams;
+  const { template: rawTemplate, names: rawNames } = await searchParams;
+  const template = rawTemplate === 'noor-mahal' ? 'garden' : rawTemplate;
   const names = couplePrefill(rawNames);
   // Keep the visitor's design and typed names through sign-in.
   const query = [template && `template=${template}`, names && `names=${encodeURIComponent(names)}`]

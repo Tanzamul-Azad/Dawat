@@ -783,6 +783,10 @@
   .root {
     --ky: 52%;
   }
+  .hero {
+    min-height: min(82svh, 640px);
+    padding-bottom: 24px;
+  }
   .kicker span:last-child {
     display: none;
   }
@@ -819,11 +823,20 @@
     border-left: 0;
     border-top: 1px solid var(--line);
   }
+  .envelopeScene {
+    height: auto;
+    padding-block: 44px 52px;
+  }
   .sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    overflow: visible;
+    padding: 0 var(--gutter);
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
     align-content: start;
-    gap: 8px;
+    gap: 22px;
   }
   .envelopeScene .steps ol {
     display: none;
@@ -832,8 +845,9 @@
     margin-top: 16px;
   }
   .envelope {
-    width: min(420px, 84vw);
-    translate: 0 calc(18% + var(--rise) * 26% - var(--zoom) * 30%);
+    width: min(360px, 84vw);
+    translate: none;
+    margin: 18px auto 8px;
   }
   .letter {
     transform: translateY(calc(var(--rise) * -74% + var(--zoom) * 50%)) scale(calc(1 + var(--zoom) * 0.08));

@@ -6,13 +6,14 @@ import { pageSession } from '@/server/auth';
 import { listWeddings } from '@/server/weddings';
 import { redirect } from 'next/navigation';
 import { singleWeddingDestination } from '@/features/production/entry';
+import { deploymentSurface } from '@/features/production/surface';
 export const dynamic = 'force-dynamic';
 export default async function Page({ searchParams }: { searchParams: Promise<{ all?: string }> }) {
   if (isDemo()) return <Experience view="dashboard" />;
   const listRequested = (await searchParams).all === '1';
   const s = await pageSession(`/dashboard/${listRequested ? '?all=1' : ''}`);
   if (!s) return <SetupRequired />;
-  if (!listRequested) {
+  if (!listRequested && deploymentSurface() === 'all') {
     const staff = await s.db.from('staff_roles').select('active').eq('user_id', s.user.id).maybeSingle();
     if (staff.error) throw new Error('Unable to load account access. Please retry.');
     if (staff.data?.active) redirect('/admin/requests/');

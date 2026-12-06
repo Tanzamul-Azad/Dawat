@@ -154,8 +154,8 @@
 }
 
 .iconBtn {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -176,7 +176,8 @@
 }
 
 .langToggle button {
-  padding: 5px 10px;
+  min-height: 40px;
+  padding: 6px 12px;
   border: 0;
   border-radius: 999px;
   background: transparent;

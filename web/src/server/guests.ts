@@ -123,32 +123,30 @@ export async function wishes(
   if (!gate.data) throw new HttpError(404, 'UNAVAILABLE', 'Workspace unavailable.');
   let q = db
     .from('wishes')
-    .select('id,household_id,body,created_at')
+    .select('id,household_id,body,created_at,households!inner(name,hidden)')
     .eq('wedding_id', wid)
-    .order('id')
+    .eq('households.hidden', false)
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
     .limit(26);
-  if (after) q = q.gt('id', after);
+  if (after) {
+    const parts = after.split('|');
+    if (parts.length === 2) q = q.or(`created_at.lt.${parts[0]},and(created_at.eq.${parts[0]},id.lt.${parts[1]})`);
+    else q = q.lt('id', after);
+  }
   const r = await q;
   dbError(r.error);
   const rows = r.data!.slice(0, 25);
-  const names = rows.length
-    ? await db
-        .from('households')
-        .select('id,name')
-        .eq('wedding_id', wid)
-        .in(
-          'id',
-          rows.map((w) => w.household_id),
-        )
-    : { data: [], error: null };
-  dbError(names.error);
   return {
-    rows: rows.map((w) => ({
-      id: w.id,
-      name: names.data!.find((h) => h.id === w.household_id)?.name ?? 'Invited household',
-      body: w.body,
-      createdAt: w.created_at,
-    })),
-    nextCursor: r.data!.length > 25 ? rows.at(-1)!.id : null,
+    rows: rows.map((w) => {
+      const h = Array.isArray(w.households) ? w.households[0] : w.households;
+      return {
+        id: w.id,
+        name: h?.name ?? 'Invited household',
+        body: w.body,
+        createdAt: w.created_at,
+      };
+    }),
+    nextCursor: r.data!.length > 25 ? `${rows.at(-1)!.created_at}|${rows.at(-1)!.id}` : null,
   };
 }

@@ -40,7 +40,10 @@ export function TemplateCard({
   const bn = locale === 'bn';
   const [inlineLive, setInlineLive] = useExclusivePreview(`card-${template.id}`);
   const [cinemaOpen, setCinemaOpen] = useState(false);
-  const demoHref = `/demo/?template=${template.id}`;
+  const demoParams = new URLSearchParams({ template: template.id });
+  if (names.first) demoParams.set('first', names.first);
+  if (names.second) demoParams.set('second', names.second);
+  const demoHref = `/demo/?${demoParams.toString()}`;
   const livePreviewSrc = buildDemoPreviewUrl(template.id, locale, names, true);
   const tilt = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -393,13 +393,6 @@ export function SendQueue({
             )}
           </>
         )}
-        <label>
-          {t('আমন্ত্রণের বার্তা', 'Invitation message')}
-          <textarea rows={6} maxLength={600} value={message} onChange={(e) => setMessage(e.target.value)} />
-        </label>
-        <button className={s.secondary} disabled={busy || !settings} onClick={() => void saveMessage()}>
-          {t('বার্তা সেভ করুন', 'Save message')}
-        </button>
         {row && progress ? (
           <>
             <h3>
@@ -407,7 +400,6 @@ export function SendQueue({
               {new Intl.NumberFormat(locale).format(progress.ids.length)} · {row.name} ·{' '}
               {row.contactPhone || t('নম্বর নেই', 'No number')}
             </h3>
-            <pre className={s.messagePreview}>{text || t('লিংক তৈরি হচ্ছে…', 'Preparing link…')}</pre>
             {text ? (
               <a
                 className={s.button}
@@ -438,9 +430,32 @@ export function SendQueue({
             <button className={s.secondary} disabled={busy} onClick={advance}>
               {t('পরে পাঠাব', 'Send later')}
             </button>
+            <details>
+              <summary>{t('বার্তা ও প্রিভিউ এডিট করুন', 'Edit message & preview')}</summary>
+              <pre className={s.messagePreview}>{text || t('লিংক তৈরি হচ্ছে…', 'Preparing link…')}</pre>
+              <label>
+                {t('আমন্ত্রণের বার্তা', 'Invitation message')}
+                <textarea rows={6} maxLength={600} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </label>
+              <button className={s.secondary} disabled={busy || !settings} onClick={() => void saveMessage()}>
+                {t('বার্তা সেভ করুন', 'Save message')}
+              </button>
+            </details>
           </>
         ) : (
-          progress && <p role="status">{t('এই তালিকা শেষ।', 'This queue is complete.')}</p>
+          <>
+            {progress && <p role="status">{t('এই তালিকা শেষ।', 'This queue is complete.')}</p>}
+            <details>
+              <summary>{t('আমন্ত্রণের বার্তা এডিট করুন', 'Edit invitation message')}</summary>
+              <label>
+                {t('আমন্ত্রণের বার্তা', 'Invitation message')}
+                <textarea rows={6} maxLength={600} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </label>
+              <button className={s.secondary} disabled={busy || !settings} onClick={() => void saveMessage()}>
+                {t('বার্তা সেভ করুন', 'Save message')}
+              </button>
+            </details>
+          </>
         )}
       </div>
     </Modal>

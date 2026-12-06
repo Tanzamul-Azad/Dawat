@@ -556,13 +556,83 @@
   cursor: pointer;
 }
 
+.mobileNamesToggle {
+  display: inline-flex;
+}
+.mobileNamesBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1b0c10;
+  border-bottom: 1px solid #d4a64a38;
+}
+.mobileNamesBar input {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d4a64a55;
+  background: #2b141a;
+  color: #fff6e5;
+  font-size: 13px;
+}
+.mobileNamesBar button {
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 0;
+  background: #d4a64a;
+  color: #261015;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (min-width: 821px) {
+  .mobileNamesToggle,
+  .mobileNamesBar {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .showcaseSection,
   .modalBody {
     grid-template-columns: minmax(0, 1fr);
   }
+  .showcaseSection {
+    gap: 20px;
+  }
   .showcaseTabs {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .showcaseTabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabBtn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+  .tabBtn small {
+    display: none;
+  }
+  .showcaseActions {
+    margin-top: 8px;
+  }
+  .modalBar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .modalHeading span,
+  .desktopOnly,
+  .modalActions > .langSwitch[aria-label*='View'],
+  .modalActions > .langSwitch[aria-label*='ভিউ'] {
+    display: none;
   }
   .modalSidebar {
     display: none;

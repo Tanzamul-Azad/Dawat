@@ -78,8 +78,18 @@ export async function listOrders(
   id?: string,
 ) {
   const { db } = await staffSession();
-  let query = db.from('orders').select('*').order('id').limit(26);
-  if (cursor) query = query.gt('id', cursor);
+  let query = db
+    .from('orders')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(26);
+  if (cursor) {
+    const parts = cursor.split('|');
+    if (parts.length === 2)
+      query = query.or(`created_at.lt.${parts[0]},and(created_at.eq.${parts[0]},id.lt.${parts[1]})`);
+    else query = query.gt('id', cursor);
+  }
   if (id) query = query.eq('id', id);
   if (search)
     query = query.ilike(
@@ -122,6 +132,6 @@ export async function listOrders(
         access: grants.data!.find((g) => g.wedding_id === w?.id)?.state ?? 'inactive',
       };
     }),
-    nextCursor: orders.data!.length > 25 ? rows.at(-1)!.id : null,
+    nextCursor: orders.data!.length > 25 ? `${rows.at(-1)!.created_at}|${rows.at(-1)!.id}` : null,
   };
 }

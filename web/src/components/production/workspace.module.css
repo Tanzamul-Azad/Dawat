@@ -2427,13 +2427,17 @@ label.photoUpload {
     box-shadow: none;
     font-weight: 600;
   }
+  .shell[data-portal='host'] .savebar {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
   .shell[data-portal='host']:has(input:not([type='checkbox'], [type='radio']):focus, textarea:focus)
     .sidebar {
     visibility: hidden;
     pointer-events: none;
   }
   .shell[data-portal='host'] .main {
-    padding: 18px 14px 100px;
+    padding: 18px 14px calc(148px + env(safe-area-inset-bottom));
   }
   .shell[data-portal='host'] .main > .steps {
     margin-top: 18px;

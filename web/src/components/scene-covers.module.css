@@ -1079,6 +1079,11 @@
 .jacket[data-cover='peacock'] .seal {
   margin-top: -12svh;
 }
+@media (max-width: 480px), (max-height: 760px) {
+  .jacket[data-cover='peacock'] .seal {
+    margin-top: 0;
+  }
+}
 .jacket:is([data-cover='doors'], [data-cover='gatefold'], [data-cover='zardozi'], [data-cover='peacock']) .plaque {
   background: color-mix(in srgb, #140b0e 66%, transparent);
   border: 1px solid #e6cb8e66;

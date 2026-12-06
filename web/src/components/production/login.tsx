@@ -36,7 +36,7 @@ function LoginStory() {
 }
 /** The design being ordered when sign-in starts from an order link, or null. */
 function orderFrom(next: string) {
-  const id = /^\/order\/requests\/?\?template=([a-z]+)(?:&names=[^&]*)?$/.exec(next)?.[1];
+  const id = /^\/order\/requests\/?\?template=([a-z0-9-]+)(?:&names=[^&]*)?$/.exec(next)?.[1];
   return id ?? null;
 }
 // When sign-in starts from an order, show what is being ordered and why the email is checked.
@@ -72,6 +72,20 @@ export function Login({ next, available = true }: { next: string; available?: bo
   const [seconds, setSeconds] = useState(0);
   const order = orderFrom(next);
   useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('dawat:otp-pending');
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { email?: string; retryAt?: number; at?: number };
+      if (!saved.email || !saved.at || Date.now() - saved.at > 15 * 60_000) {
+        sessionStorage.removeItem('dawat:otp-pending');
+        return;
+      }
+      setEmail(saved.email);
+      setSent(true);
+      if (saved.retryAt && saved.retryAt > Date.now()) setRetryAt(saved.retryAt);
+    } catch {}
+  }, []);
+  useEffect(() => {
     const tick = () => setSeconds(Math.max(0, Math.ceil((retryAt - Date.now()) / 1000)));
     tick();
     if (retryAt <= Date.now()) return;
@@ -85,11 +99,22 @@ export function Login({ next, available = true }: { next: string; available?: bo
     setError('');
     try {
       if (!sent) {
-        await api('/api/auth/login/', { method: 'POST', body: { email: email.trim() } });
+        const cleanEmail = email.trim();
+        await api('/api/auth/login/', { method: 'POST', body: { email: cleanEmail } });
+        const nextRetry = Date.now() + 60_000;
         setSent(true);
-        setRetryAt(Date.now() + 60_000);
+        setRetryAt(nextRetry);
+        try {
+          sessionStorage.setItem(
+            'dawat:otp-pending',
+            JSON.stringify({ email: cleanEmail, retryAt: nextRetry, at: Date.now() }),
+          );
+        } catch {}
       } else {
         await api('/api/auth/verify/', { method: 'POST', body: { email: email.trim(), token } });
+        try {
+          sessionStorage.removeItem('dawat:otp-pending');
+        } catch {}
         window.location.assign(safeReturnPath(next));
       }
     } catch (e) {
@@ -201,6 +226,9 @@ export function Login({ next, available = true }: { next: string; available?: bo
                   onClick={() => {
                     setSent(false);
                     setToken('');
+                    try {
+                      sessionStorage.removeItem('dawat:otp-pending');
+                    } catch {}
                   }}
                 >
                   {tr('Change email or request a new code')}

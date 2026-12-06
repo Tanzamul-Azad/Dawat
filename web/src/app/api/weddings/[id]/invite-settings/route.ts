@@ -11,7 +11,11 @@ export async function PUT(request: Request, ctx: { params: Promise<{ id: string 
     const wid = uuid.parse((await ctx.params).id);
     const input = await body(request, inviteSettingsInput);
     const { db } = await session();
-    const r = await db.rpc('set_invite_settings', { p_key: uuid.parse(request.headers.get('Idempotency-Key')), p_wedding_id: wid, p_body: input });
+    const r = await db.rpc('set_invite_settings', {
+      p_key: uuid.parse(request.headers.get('Idempotency-Key')),
+      p_wedding_id: wid,
+      p_body: { ...input, hostWhatsapp: input.hostWhatsapp ?? null },
+    });
     dbError(r.error);
     return r.data;
   });

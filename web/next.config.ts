@@ -26,12 +26,30 @@ const config: NextConfig = {
   images: { unoptimized: true },
   // Link-preview images read the Bengali font and template art from disk at request time.
   outputFileTracingIncludes: {
-    '/og/*': ['./assets/og/**/*', './public/brand/*.webp'],
-    '/i/*/og.jpg': ['./assets/og/**/*', './public/brand/*.webp'],
+    '/og/*': [
+      './assets/og/**/*',
+      './public/brand/storefront-hero-match.webp',
+      './public/artwork/noor-mahal-closed-640.webp',
+      './public/artwork/rose-doors-closed-v2-640.webp',
+      './public/artwork/scene-sage-640.webp',
+      './public/artwork/midnight-peacock-closed-v2-640.webp',
+      './public/artwork/ivory-lotus-closed-v2-640.webp',
+      './public/artwork/holud-zardozi-closed-v2-640.webp',
+    ],
+    '/i/*/og.jpg': [
+      './assets/og/**/*',
+      './public/brand/storefront-hero-match.webp',
+      './public/artwork/noor-mahal-closed-640.webp',
+      './public/artwork/rose-doors-closed-v2-640.webp',
+      './public/artwork/scene-sage-640.webp',
+      './public/artwork/midnight-peacock-closed-v2-640.webp',
+      './public/artwork/ivory-lotus-closed-v2-640.webp',
+      './public/artwork/holud-zardozi-closed-v2-640.webp',
+    ],
   },
   outputFileTracingExcludes: {
-    '/og/*': ['./public/{audio,artwork,fonts,licenses}/**/*'],
-    '/i/*/og.jpg': ['./public/{audio,artwork,fonts,licenses}/**/*'],
+    '/og/*': ['./public/{audio,video,fonts,licenses}/**/*'],
+    '/i/*/og.jpg': ['./public/{audio,video,fonts,licenses}/**/*'],
   },
   poweredByHeader: false,
   devIndicators: false,
@@ -44,20 +62,31 @@ const config: NextConfig = {
           { key: 'Referrer-Policy', value: 'no-referrer' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          {
+            key: 'Content-Security-Policy',
+            value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          },
         ],
       },
       {
         source: '/demo',
         headers: [
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          {
+            key: 'Content-Security-Policy',
+            value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+          },
         ],
       },
       {
         source: '/demo/:path*',
         headers: [
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          {
+            key: 'Content-Security-Policy',
+            value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+          },
         ],
       },
     ];

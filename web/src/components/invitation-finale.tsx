@@ -26,7 +26,7 @@ export function InvitationFinale({ templateId, names, locale, onReplay, credit }
     return (
       <footer className={`${f.finale} ${f.rose}`} lang={locale}>
         <div className={`${f.inner} ${f.roseCard}`}>
-          <span className={f.postmark}>{bn ? 'ঢাকা · চিরন্তন ভালোবাসা' : 'DHAKA · FOREVER YOURS'}</span>
+          <span className={f.postmark}>{bn ? 'চিরন্তন ভালোবাসা' : 'FOREVER YOURS'}</span>
           <span className={f.kicker}>{t.closing}</span>
           <h2 className={f.couple}>
             <span>{names[0]}</span>

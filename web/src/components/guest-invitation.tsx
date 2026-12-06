@@ -347,8 +347,23 @@ export function GuestInvitation({
     </>
   );
   const whatsapp = hostWhatsapp && (
-    <p style={{ textAlign: 'center', padding: 24 }}>
-      <a href={`https://wa.me/${hostWhatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">
+    <p style={{ textAlign: 'center', padding: '18px 20px 26px' }}>
+      <a
+        href={`https://wa.me/${hostWhatsapp.replace(/\D/g, '')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 8,
+          minHeight: 44,
+          padding: '10px 20px',
+          borderRadius: 999,
+          border: '1px solid currentColor',
+          textDecoration: 'none',
+          fontWeight: 500,
+        }}
+      >
         {locale === 'bn' ? 'প্রশ্ন থাকলে WhatsApp করুন' : 'Questions? WhatsApp us'}
       </a>
     </p>
@@ -356,20 +371,10 @@ export function GuestInvitation({
   const credit = (
     <details className={s.musicCredit}>
       <summary>{t.musicCredit}</summary>
-      <p lang="en">
-        “Canon in D Major” —{' '}
-        <a
-          href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100301"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Kevin MacLeod (incompetech.com)
-        </a>
-        .{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
-          CC BY 4.0
-        </a>
-        . Two-minute excerpt; compressed with fades.
+      <p>
+        {locale === 'bn'
+          ? '“নূর সাজনা (Noor Sajna)” · সানাই ও সেতার — আমন্ত্রণের মৌলিক আবহসংগীত।'
+          : '“Noor Sajna (নূর সাজনা)” · Sanai & Sitar — original wedding suite.'}
       </p>
     </details>
   );
@@ -381,7 +386,17 @@ export function GuestInvitation({
       data-template={design.id}
       data-motion={motionOff || motionPaused ? 'quiet' : 'full'}
     >
-      {!bespoke && <SceneBackdrop id={design.id} phase={phase} />}
+      {!bespoke && (
+        <SceneBackdrop
+          id={design.id}
+          phase={phase}
+          onOpeningEnded={() => {
+            if (phase !== 'opening') return;
+            if (timer.current) clearTimeout(timer.current);
+            setPhase('open');
+          }}
+        />
+      )}
       {(query.design || !authority) && <div className={s.demoNote}>{query.design ? t.preview : t.demo}</div>}
       {(sampleMode ? sample.storageError : storageError) && (
         <p className={s.feedback} role="alert">

@@ -86,10 +86,10 @@ export function WhatsAppShowcase() {
           <div className={ex.chatBody}>
             <div className={ex.msgOut}>
               <div className={ex.linkCard}>
-                <img src="/artwork/garden-gate-v2-640.webp" alt="" loading="lazy" decoding="async" />
+                <img src="/artwork/noor-mahal-closed-640.webp" alt="" loading="lazy" decoding="async" />
                 <div>
                   <strong>{t('শুভ বিবাহ · মেহরিন ও আরিব', 'Wedding Invitation · Mehrin & Arib')}</strong>
-                  <small>dawat.studio/i/mehrin-arib</small>
+                  <small>dawatcard.com/i/mehrin-arib</small>
                 </div>
               </div>
               <p>{t('আমাদের আনন্দঘন দিনে আপনাদের সপরিবারে আমন্ত্রণ রইল 🌸', "We'd love to celebrate with you 🌸")}</p>

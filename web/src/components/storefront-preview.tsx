@@ -254,10 +254,13 @@ export function CinemaPreviewModal({
   const design: PreviewableDesign = 'orderTemplateId' in template ? template : toPreviewDesign(template);
   const { locale } = useProductLocale();
   const [previewLocale, setPreviewLocale] = useState<'bn' | 'en'>(locale);
-  const [viewMode, setViewMode] = useState<'mobile' | 'full'>(initialMode);
+  const [viewMode, setViewMode] = useState<'mobile' | 'full'>(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 820 ? 'full' : initialMode,
+  );
   const [names, setNames] = useState<CoupleNames>(initialNames ?? { first: '', second: '' });
   const [applied, setApplied] = useState<CoupleNames>(initialNames ?? { first: '', second: '' });
   const [revision, setRevision] = useState(0);
+  const [mobileNamesOpen, setMobileNamesOpen] = useState(false);
   const bn = locale === 'bn';
   const t = (b: string, e: string) => (bn ? b : e);
 
@@ -326,6 +329,16 @@ export function CinemaPreviewModal({
             </div>
             <button
               type="button"
+              className={`${p.replayPill} ${p.mobileNamesToggle}`}
+              onClick={() => setMobileNamesOpen((open) => !open)}
+              aria-expanded={mobileNamesOpen}
+              title={t('নিজেদের নাম বসান', 'Try your names')}
+            >
+              <Sparkles size={14} />
+              <span>{t('নাম', 'Names')}</span>
+            </button>
+            <button
+              type="button"
               className={p.replayPill}
               onClick={() => setRevision((r) => r + 1)}
               title={t('আবার খুলে দেখুন', 'Replay opening')}
@@ -333,7 +346,7 @@ export function CinemaPreviewModal({
               <RotateCcw size={14} />
               <span>{t('আবার দেখুন', 'Replay')}</span>
             </button>
-            <a href={fullPageHref} target="_blank" rel="noreferrer" className={p.replayPill} title={t('নতুন ট্যাবে খুলুন', 'Open in new tab')}>
+            <a href={fullPageHref} target="_blank" rel="noreferrer" className={`${p.replayPill} ${p.desktopOnly}`} title={t('নতুন ট্যাবে খুলুন', 'Open in new tab')}>
               <ExternalLink size={14} />
             </a>
             <a href={orderHref} className={p.modalCta}>
@@ -341,6 +354,34 @@ export function CinemaPreviewModal({
             </a>
           </div>
         </header>
+
+        {mobileNamesOpen && (
+          <form
+            className={p.mobileNamesBar}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setApplied({ ...names });
+              setRevision((r) => r + 1);
+              setMobileNamesOpen(false);
+            }}
+          >
+            <input
+              value={names.first}
+              maxLength={NAME_LIMIT}
+              placeholder={t('প্রথম নাম', 'First name')}
+              aria-label={t('প্রথম নাম', 'First name')}
+              onChange={(e) => setNames((n) => ({ ...n, first: e.target.value }))}
+            />
+            <input
+              value={names.second}
+              maxLength={NAME_LIMIT}
+              placeholder={t('দ্বিতীয় নাম', 'Second name')}
+              aria-label={t('দ্বিতীয় নাম', 'Second name')}
+              onChange={(e) => setNames((n) => ({ ...n, second: e.target.value }))}
+            />
+            <button type="submit">{t('বসান', 'Apply')}</button>
+          </form>
+        )}
 
         {viewMode === 'full' ? (
           <div className={p.fullStage}>
@@ -441,7 +482,7 @@ export function HomepageLiveShowcase() {
   const t = (b: string, e: string) => (bn ? b : e);
   const allDesigns: PreviewableDesign[] = templates.map(toPreviewDesign);
   const [selectedId, setSelectedId] = useState<PreviewableDesign['id']>('garden');
-  const [phoneLive, setPhoneLive] = useState(true);
+  const [phoneLive, setPhoneLive] = useState(false);
   const [modalState, setModalState] = useState<null | 'mobile' | 'full'>(null);
 
   const active = allDesigns.find((item) => item.id === selectedId) ?? allDesigns[0];

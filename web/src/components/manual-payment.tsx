@@ -45,6 +45,41 @@ function CopyDetail({ label, value }: { label: string; value: string }) {
   );
 }
 
+function CopyAmountButton({ amountMinor, locale }: { amountMinor: number; locale: 'bn' | 'en' }) {
+  const [copied, setCopied] = useState(false);
+  const plainAmount = String(Math.round(amountMinor / 100));
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(plainAmount);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => void copy()}
+      aria-label={locale === 'bn' ? 'টাকার পরিমাণ কপি করুন' : 'Copy amount'}
+      style={{
+        marginInlineStart: 8,
+        padding: '2px 8px',
+        borderRadius: 999,
+        border: '1px solid currentColor',
+        background: 'transparent',
+        fontSize: 12,
+        cursor: 'pointer',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 4,
+      }}
+    >
+      {copied ? <Check size={12} /> : <Copy size={12} />}
+      {copied ? (locale === 'bn' ? 'কপি হয়েছে' : 'Copied') : locale === 'bn' ? 'কপি' : 'Copy'}
+    </button>
+  );
+}
+
 export function ManualPayment({
   requestId,
   amountMinor,
@@ -75,6 +110,7 @@ export function ManualPayment({
           {amountMinor !== undefined && (
             <p className={s.amount}>
               {t('মোট পরিশোধযোগ্য', 'Order amount')} <strong>{takaFromPaisa(amountMinor, locale)}</strong>
+              <CopyAmountButton amountMinor={amountMinor} locale={locale} />
             </p>
           )}
         </div>

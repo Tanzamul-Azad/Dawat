@@ -1,6 +1,16 @@
 import type { Guest, Invitation, Workspace } from '@/features/workspace/model';
 
 export type Locale = 'bn' | 'en';
+export function firstGrapheme(value: string, fallback = '') {
+  const trimmed = value.trim();
+  if (!trimmed) return fallback;
+  try {
+    const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    const first = seg.segment(trimmed)[Symbol.iterator]().next().value?.segment;
+    if (first) return first;
+  } catch {}
+  return Array.from(trimmed)[0] ?? fallback;
+}
 export const words = {
   en: {
     demo: 'An invitation to imagine. Fictional people & places.',

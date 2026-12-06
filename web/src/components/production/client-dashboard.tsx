@@ -5,6 +5,7 @@ import { ArrowRight, RefreshCw, LockKeyhole, NotebookPen, UsersRound, Search } f
 import type { WeddingSummary } from '@/features/production/contracts';
 import { api } from '@/features/production/client';
 import { DAWAT_CONTACT_EMAIL, DAWAT_CONTACT_HREF } from '@/features/production/brand';
+import { whatsappLink } from '@/features/production/catalog';
 import { WorkspaceFrame } from './frame';
 import s from './workspace.module.css';
 export function ClientDashboard({ initial, email }: { initial: WeddingSummary[]; email: string }) {
@@ -80,6 +81,18 @@ export function ClientDashboard({ initial, email }: { initial: WeddingSummary[];
                   'Your email is verified. Ask your seller to confirm your order and activate this account. Refresh here after activation.',
                 )}
               </p>
+              <div className={s.actions}>
+                <a className={s.button} href="/order/requests/">
+                  {t('আমার অর্ডার দেখুন', 'My orders')}
+                  <ArrowRight size={14} />
+                </a>
+                <a className={s.secondary} href="/templates/">
+                  {t('নকশা দেখুন', 'Browse designs')}
+                </a>
+                <a className={s.secondary} href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  {t('WhatsApp সহায়তা', 'WhatsApp support')}
+                </a>
+              </div>
               <p className={s.accountHint}>
                 {t('সহায়তা: ', 'Support: ')}
                 <a href={DAWAT_CONTACT_HREF}>{DAWAT_CONTACT_EMAIL}</a>

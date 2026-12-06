@@ -42,7 +42,7 @@ export function ScratchDate({
     if (!width || !height) return;
     element.width = Math.round(width * ratio);
     element.height = Math.round(height * ratio);
-    const ctx = element.getContext('2d');
+    const ctx = element.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
     ctx.scale(ratio, ratio);
     const style = getComputedStyle(element);

@@ -554,6 +554,14 @@ export function WeddingDesk({
                       ? t('Edit invitation', 'আমন্ত্রণ এডিট করুন')
                       : t('Continue setup', 'পরের ধাপে যান')}
                   </button>
+                  <button
+                    className={s.secondary}
+                    disabled={issues.length > 0 || busy}
+                    onClick={() => setPreview(true)}
+                  >
+                    <Eye size={14} />
+                    {t('Preview', 'প্রিভিউ')}
+                  </button>
                   <button className={s.secondary} disabled={busy} onClick={refresh}>
                     <RefreshCw size={14} />
                     {t('Refresh', 'রিফ্রেশ')}
@@ -928,8 +936,8 @@ export function WeddingDesk({
               </p>
               <p>
                 {t(
-                  'Your photographs use the original Jamdani gallery. Only processed photos can be published.',
-                  'আপনার ছবি মূল জামদানি গ্যালারিতেই থাকবে। প্রস্তুত ছবিই প্রকাশ করা যাবে।',
+                  `Your photographs appear with the ${design.en} gallery. Only processed photos can be published.`,
+                  `আপনার ছবি ${design.name} গ্যালারিতেই থাকবে। প্রস্তুত ছবিই প্রকাশ করা যাবে।`,
                 )}
               </p>
               {dirty && <p>{t('Save your draft before publishing.', 'প্রকাশের আগে খসড়া সংরক্ষণ করুন।')}</p>}

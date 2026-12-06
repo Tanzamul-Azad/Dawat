@@ -74,8 +74,20 @@ export async function renderShareImage(card: ShareCard): Promise<Buffer> {
   try {
     return await compose(card);
   } catch {
-    // Text rendering is the fragile part; the template art alone is still a valid preview.
-    return background(card.variant).jpeg({ quality: 82, mozjpeg: true }).timeout({ seconds: 10 }).toBuffer();
+    // Text rendering or template art may be unavailable; degrade safely instead of 500.
+    try {
+      return await background(card.variant).jpeg({ quality: 82, mozjpeg: true }).timeout({ seconds: 10 }).toBuffer();
+    } catch {
+      try {
+        return await background('dawat').jpeg({ quality: 82, mozjpeg: true }).timeout({ seconds: 10 }).toBuffer();
+      } catch {
+        return sharp({
+          create: { width: W, height: H, channels: 3, background: { r: 20, g: 34, b: 30 } },
+        })
+          .jpeg({ quality: 82, mozjpeg: true })
+          .toBuffer();
+      }
+    }
   }
 }
 

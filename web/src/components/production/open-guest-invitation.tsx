@@ -42,9 +42,10 @@ export function OpenGuestInvitation({ initial }: { initial: OpenInvitationPayloa
     }
   }, [initial.householdId]);
   return (
-    <main>
-      <section className={s.panel} style={{ maxWidth: 560, margin: '32px auto', padding: 24 }}>
-        <h1>{locale === 'bn' ? initial.greetingBn : initial.greetingEn}</h1>
+    <div className={s.shell}>
+      <main style={{ padding: '12px 12px 32px' }}>
+        <section className={s.panel} style={{ maxWidth: 560, margin: '12px auto 20px', padding: 18 }}>
+          <h1>{locale === 'bn' ? initial.greetingBn : initial.greetingEn}</h1>
         <p>
           {t(
             'নিজের নাম লিখে আমন্ত্রণ খুলুন। তারপর আসবেন কি না জানিয়ে দিন।',
@@ -89,12 +90,13 @@ export function OpenGuestInvitation({ initial }: { initial: OpenInvitationPayloa
           </button>
         </form>
       </section>
-      <InvitationPreview
-        content={initial.content}
-        scope="open-invitation"
-        mediaBase={mediaBase || undefined}
-        live
-      />
-    </main>
+        <InvitationPreview
+          content={initial.content}
+          scope="open-invitation"
+          mediaBase={mediaBase || undefined}
+          live
+        />
+      </main>
+    </div>
   );
 }

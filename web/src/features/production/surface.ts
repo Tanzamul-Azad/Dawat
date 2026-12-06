@@ -9,7 +9,7 @@ export function routeAllowed(surface: DeploymentSurface, pathname: string): bool
   if (surface === 'all') return true;
   return (
     !/^\/(?:admin|operator|studio|templates|order)(?:\/|$)/.test(pathname) &&
-    !/^\/api\/admin(?:\/|$)/.test(pathname) &&
+    !/^\/api\/(?:admin|sales)(?:\/|$)/.test(pathname) &&
     !/^\/auth\/mfa(?:\/|$)/.test(pathname) &&
     !/^\/api\/auth\/mfa-/.test(pathname)
   );

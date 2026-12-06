@@ -162,6 +162,12 @@ export function WorkspaceFrame({
                     <LayoutGrid size={16} />
                     {seller ? tr('Orders & access') : tr('My weddings')}
                   </WorkspaceLink>
+                  {!seller && (
+                    <WorkspaceLink className={s.quiet} href="/order/requests/">
+                      <NotebookPen size={16} />
+                      {locale === 'bn' ? 'আমার অর্ডার' : 'My orders'}
+                    </WorkspaceLink>
+                  )}
                   <a className={s.quiet} href={DAWAT_CONTACT_HREF}>
                     <Mail size={16} />
                     {locale === 'bn' ? 'সহায়তা ও যোগাযোগ' : 'Help & contact'}

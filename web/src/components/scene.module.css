@@ -651,8 +651,8 @@
 
 .cover[data-template='midnight'] .first {
   justify-content: flex-end;
-  padding-top: clamp(220px, 44svh, 390px);
-  padding-bottom: clamp(54px, 8svh, 88px);
+  padding-top: clamp(190px, 38svh, 350px);
+  padding-bottom: clamp(86px, 13svh, 118px);
 }
 
 .cover[data-template='ivory'] .first {

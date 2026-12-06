@@ -35,8 +35,22 @@ function Clockface({ target, locale }: { target: number; locale: Locale }) {
   useEffect(() => {
     const tick = () => setNow(Date.now());
     tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
+    let timer = document.visibilityState === 'hidden' ? 0 : window.setInterval(tick, 1000);
+    const onVis = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = 0;
+      }
+      if (document.visibilityState !== 'hidden') {
+        tick();
+        timer = window.setInterval(tick, 1000);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      if (timer) window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVis);
+    };
   }, []);
   const left = countdown(target, now ?? target);
   const bn = locale === 'bn';
@@ -92,7 +106,11 @@ export function SagePage({
   const first = events
     .map((event) => eventInstant(event))
     .filter((value): value is number => value !== null)[0];
-  const venue = eventText(primary, locale);
+  const venues = events.filter((event, index, list) => {
+    const tVenue = eventText(event, locale).venue;
+    if (!tVenue) return false;
+    return list.findIndex((item) => eventText(item, locale).venue === tVenue) === index;
+  });
   return (
     <div className={g.page}>
       <section className={g.hero} data-reveal>
@@ -174,24 +192,34 @@ export function SagePage({
         </ol>
       </section>
 
-      <section className={g.block} data-reveal>
-        <span className={g.icon} aria-hidden="true">
-          <MapPin size={18} />
-        </span>
-        <h2 className={g.script}>{t('স্থান', 'Venue')}</h2>
-        <p className={g.venue}>{venue.venue}</p>
-        {venue.address && <p className={g.small}>{venue.address}</p>}
-        <iframe
-          className={g.map}
-          title={t(`${venue.venue} এর ম্যাপ`, `Map for ${venue.venue}`)}
-          src={mapUrl(primary, true)}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-        <a className={g.pill} href={mapUrl(primary)} target="_blank" rel="noopener noreferrer">
-          {t('গুগল ম্যাপে দেখুন', 'View on Google Maps')}
-        </a>
-      </section>
+      {venues.length > 0 && (
+        <section className={g.block} data-reveal>
+          <span className={g.icon} aria-hidden="true">
+            <MapPin size={18} />
+          </span>
+          <h2 className={g.script}>{t('স্থান', 'Venue')}</h2>
+          {venues.map((item) => {
+            const v = eventText(item, locale);
+            return (
+              <div key={item.id} style={{ marginTop: venues.length > 1 ? 18 : 0 }}>
+                {venues.length > 1 && <strong style={{ display: 'block', marginBottom: 4 }}>{v.title}</strong>}
+                <p className={g.venue}>{v.venue}</p>
+                {v.address && <p className={g.small}>{v.address}</p>}
+                <iframe
+                  className={g.map}
+                  title={t(`${v.venue} এর ম্যাপ`, `Map for ${v.venue}`)}
+                  src={mapUrl(item, true)}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a className={g.pill} href={mapUrl(item)} target="_blank" rel="noopener noreferrer">
+                  {t('গুগল ম্যাপে দেখুন', 'View on Google Maps')}
+                </a>
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       <div className={g.reply}>{children}</div>
 
