@@ -1,47 +1,97 @@
-# Wedding invitation product — planning hub
+<p align="center">
+  <a href="https://dawatcard.netlify.app/"><img src="output/portfolio/dawat-portfolio-cover-v1.png" width="720" alt="Dawat: a Bengali wedding invitation on a phone, next to the couple's dashboard"></a>
+</p>
 
-Updated: **21 October 2026 · Client V1**.
+<h1 align="center">Dawat</h1>
 
-**Latest plan: BDT0 for new hosting/services.** [Free-first design, onboarding and delivery](docs/plans/free-first-product-delivery-2026-10-21.md) specifies four product surfaces, direct client handoff, compact Bangla hierarchy, ordered implementation batches and release/usage limits. Netlify Free is the first commercial-compatible hosting candidate to qualify; current Vercel remains personal preview. No migration, new account or paid purchase is claimed by this planning update.
+<p align="center">
+  Digital wedding invitations for Bangladesh, in Bangla first.<br>
+  <a href="https://dawatcard.netlify.app/"><b>Open Dawat</b></a> &nbsp;·&nbsp;
+  <a href="web/README.md">Developer guide</a> &nbsp;·&nbsp;
+  <a href="docs/README.md">Planning docs</a>
+</p>
 
-Current Jamdani invitation is the product foundation. **Backend/auth, wedding isolation, seller workflow, autosave, named links, RSVP/wishes, corrections, private CSV, pause/resume and private photo processing are implemented. Bangla is primary; English is secondary.** [21 October hardening and rehearsal](docs/build-evidence/client-pilot-hardening-2026-10-21.md): 228 tests, typecheck/build/runtime, fresh isolated local HTTP/Auth/Storage and four hosted rollback proofs pass. One/two-event controls, meaningful publication validation, publish-first states, pinned sharing scope and session recovery are fixed. Actual hosted five-photo/RSVP/wish/revocation rehearsal passed on a separate fictional wedding. [Vercel personal preview is live](https://dawat-client-preview.vercel.app/dashboard/): actual customer OTP/session, large photo upload, publish, named RSVP/wish and revocation were verified. Intended seller AAL2, real phones/performance and recovery/operations remain. External commercial handoff is unqualified.
+A couple picks a card, writes their details and publishes it. Every household then gets its own link that shows only the events it is invited to. Guests reply from their phone, and the couple sees who is coming to what.
 
-## Start here
+**Status:** in active development. The app is live, and the remaining launch work is tracked in [task.md](task.md).
 
-| File                                              | Owns                                                                                       |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [memory.md](memory.md)                            | User decisions, verified state, constraints and next-session handoff                       |
-| [plan.md](plan.md)                                | Scope, build order, end-to-end milestone and gates                                         |
-| [architecture.md](architecture.md)                | Stack/migration, identity, tenancy, transactions, cache/media/jobs/recovery                |
-| [website-design.md](website-design.md)            | Mobile couple/seller screens, template preservation, type/layout/motion/states             |
-| [task.md](task.md)                                | Production implementation progress and remaining acceptance gates |
-| [Data/API](docs/specs/client-v1-data-api.md)      | Entities, constraints, metrics, endpoints, revisions/idempotency/export                    |
-| [Corner cases](docs/qa/client-v1-corner-cases.md) | 96 prioritized scenarios across the entire delivery flow                                   |
-| [Release gates](docs/qa/client-v1-release.md)     | Device/performance/security/recovery/commercial evidence                                   |
-| [Decisions](docs/decisions.md)                    | Confirmed choices, defaults, unresolved policy and blocking points                         |
+## What it does
 
-Authority: plan for scope/order; architecture for system rules; design for UX; data/API for contracts; task for execution; memory for context. Update affected files together. Client V1 overrides conflicting older notes. Planned scenarios are not passed tests.
+**For couples**
 
-## First production milestone
+- Edit the card in Bangla or English, with autosave and a preview that matches what guests see
+- Add up to five photos, cropped and stripped of location data on the server
+- Invite households by name, choose their events and set how many people each can bring
+- See replies per event, read private wishes and export the guest list
+- Replace or revoke a link without losing the replies already sent
 
-Seller confirms Order X → separately activates intended verified customer → couple publishes → creates named household/event allowance → guest opens on another phone and replies → correct couple sees it. Wedding Y cannot access X's data via UI, APIs, SQL, objects or exports.
+**For guests**
 
-Public buyer gets no management before confirmation/activation. Guest never enters own name; general invitation is view-only. One template; Bangla/English only. No gateway, realtime service or marketing rewrite is needed merely to start proving this slice.
+- Open a personal link with no account and no name to type
+- Accept or decline each event, and change the answer until the deadline
+- Leave a wish that only the couple can read
 
-## Current implementation evidence
+**For the seller**
 
-- [v6.4 compact layout/music](docs/build-evidence/compact-music-v6-4.md):82 tests at that historical checkpoint, browser screenshots; not rerun by this documentation pass.
-- [v6.3 gallery/opening](docs/build-evidence/gallery-colour-v6-3.md): max-five-photo reel, color/hierarchy, immediate scroll after deliberate opening.
-- [v6.1 performance](docs/build-evidence/template-qualification-v6-1.md): LCP3.46s misses2.5s; not latest-build measurement.
-- [Physical phone sheet](docs/qa/physical-phone-v6-1.md): LAN reachability confirmed; complete device/listening qualification pending.
-- [Named guest delivery](docs/build-evidence/named-guest-delivery.md): 143 tests; actual local OTP/MFA, two-client HTTP/Edge RSVP/wishes, responsive management UI and hosted database proofs. [Source/run guide](web/README.md) covers local/hosted configuration and SMTP handoff.
+- Record an order, confirm its payment and activate the customer's workspace, behind two-factor sign-in
 
-## Retained supporting material
+## How it works
 
-- [Reference walkthrough](docs/reference-walkthrough.md), [page index](docs/reference-evidence/page-index.md), [feature matrix](docs/03-feature-matrix.md), [catalogue](docs/02-template-catalogue.md).
-- [e-Nimontron flow](docs/specs/e-nimontron-client-flow.md), [dashboard video](docs/specs/vendor-dashboard-video-review.md): visible evidence, not competitor backend inspection.
-- [Figma source review](docs/design/figma-source-review.md), [inspiration board](docs/design/inspiration-board.md), [gift study](docs/design/pinterest-gift-reveal-v6.md).
-- [AI Studio prompt](docs/prompts/google-ai-studio-build.md), [Figma/Claude prompt](docs/prompts/figma-ai-claude-design.md), [artwork prompts](docs/prompts/imagegen-card-v5-assets.md). Older broad prompts are supplementary; current scope/architecture wins.
-- [Previous root snapshot](docs/archive/planning-before-client-v1-2026-10-20/INDEX.md), including deferred public-site details and historical task IDs. Old “current/latest” labels are historical.
+```mermaid
+flowchart LR
+    S[Seller confirms order] --> W[Couple's workspace]
+    W --> P[Published card]
+    P --> L[Personal household links]
+    L --> G[Guest replies on a phone]
+    G --> W
+```
 
-The user created free Dawat Staging and approved its migrations. OTP email delivery and real customer login are verified; one audited free test workspace is active and unpublished. No paid upgrade or guest messaging occurred. Hosted database provisioning does not mean the frontend is publicly deployed or launch-qualified.
+Each wedding is isolated in the database with PostgreSQL row-level security, so one couple can't read or change another's data, even by editing IDs in a request. Personal links are exchanged for a short-lived cookie limited to that household.
+
+## Built with
+
+| Area | Tools |
+| --- | --- |
+| App | Next.js 16, React 19, TypeScript, Motion |
+| Backend | Supabase: Auth, PostgreSQL, private Storage |
+| Validation and forms | Zod, React Hook Form |
+| Photos | sharp |
+| Tests | Vitest, Testing Library, PGlite |
+| Hosting | Netlify |
+
+## Run it locally
+
+You need Node.js 22 and Docker Desktop.
+
+```sh
+git clone https://github.com/Tanzamul-Azad/Dawat.git
+cd Dawat/web
+npm ci
+npm run backend:start
+npm run backend:env
+npm run dev
+```
+
+Open http://127.0.0.1:3000. Sign-in codes arrive in the local inbox at http://127.0.0.1:54324, so no real email is sent. The [developer guide](web/README.md) covers the seller account and hosted setup.
+
+## Checks
+
+```sh
+npm run typecheck
+npm test
+npm run build
+```
+
+GitHub Actions runs all three on every push and pull request.
+
+## Find your way around
+
+| Path | What is there |
+| --- | --- |
+| [`web/`](web) | The Next.js app |
+| [`web/supabase/`](web/supabase) | Database migrations, policies and email templates |
+| [`architecture.md`](architecture.md) | Identity, isolation, transactions and recovery |
+| [`website-design.md`](website-design.md) | Screens, type, layout and motion |
+| [`docs/`](docs/README.md) | Plans, specs, decisions and test evidence |
+
+Built by [Tanzamul Azad](https://tanzamul.dev).
